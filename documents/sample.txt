@@ -1,0 +1,4 @@
+
+Plagiarism_Detector/
+    uploads/
+        sample.txt

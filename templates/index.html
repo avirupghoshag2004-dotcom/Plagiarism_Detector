@@ -1,0 +1,84 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Plagiarism Detector</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #eef2f7;
+            text-align: center;
+            padding: 50px 15px;
+        }
+
+        .container {
+            background: white;
+            max-width: 500px;
+            margin: auto;
+            padding: 35px;
+            border-radius: 15px;
+            box-shadow: 0 4px 15px #0002;
+        }
+
+        h1 {
+            color: #2563eb;
+        }
+
+        input {
+            margin: 25px 0;
+            padding: 12px;
+            width: 90%;
+        }
+
+        button {
+            background: #2563eb;
+            color: white;
+            border: none;
+            padding: 14px 25px;
+            border-radius: 7px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #1d4ed8;
+        }
+
+        p {
+            color: #666;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h1>Plagiarism Detector</h1>
+
+        <p>Upload your document to check plagiarism.</p>
+
+        <form action="/" method="POST"
+              enctype="multipart/form-data">
+
+            <input type="file"
+                   name="document"
+                   accept=".txt,.pdf,.docx"
+                   required>
+
+            <br>
+
+            <button type="submit">
+                Upload Document
+            </button>
+
+        </form>
+
+        <p>Supported formats: TXT, PDF, DOCX</p>
+
+    </div>
+
+</body>
+</html>
