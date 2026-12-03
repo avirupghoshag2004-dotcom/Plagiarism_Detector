@@ -1,0 +1,94 @@
+{
+    "status": "completed",
+    "scan_id": "a1966f01db624e23a9f6babb4af5cfca",
+    "data": {
+        "scannedDocument": {
+            "scanId": "a1966f01db624e23a9f6babb4af5cfca",
+            "totalWords": 17,
+            "totalExcluded": 0,
+            "credits": 0,
+            "expectedCredits": 1,
+            "creationTime": "2026-12-03T18:28:57.530076Z",
+            "metadata": {
+                "filename": "text.txt"
+            },
+            "enabled": {
+                "plagiarismDetection": true,
+                "aiDetection": false,
+                "explainableAi": false,
+                "writingFeedback": false,
+                "pdfReport": false,
+                "cheatDetection": false,
+                "referencesValidation": false,
+                "citationsCrossCheck": false,
+                "aiSourceMatch": false,
+                "internalAiSourceMatch": false
+            },
+            "detectedLanguage": "en"
+        },
+        "results": {
+            "score": {
+                "identicalWords": 1,
+                "minorChangedWords": 0,
+                "relatedMeaningWords": 0,
+                "aggregatedScore": 5.9
+            },
+            "internet": [
+                {
+                    "url": "https://example.com/",
+                    "id": "0f115db062",
+                    "title": "Example Domain",
+                    "introduction": "This domain is for use in documentation examples without needing permission. This is not a service; avoid relying on it for testing and m...",
+                    "matchedWords": 1,
+                    "identicalWords": 1,
+                    "similarWords": 0,
+                    "paraphrasedWords": 0,
+                    "totalWords": 172,
+                    "metadata": {
+                        "authors": []
+                    },
+                    "tags": []
+                }
+            ],
+            "database": [],
+            "batch": [],
+            "repositories": [],
+            "internalAIData": []
+        },
+        "notifications": {
+            "alerts": []
+        },
+        "writingFeedback": {
+            "textStatistics": {
+                "sentenceCount": 5,
+                "averageWordLength": 4.7,
+                "averageSentenceLength": 12.8,
+                "readingTimeSeconds": 21.0,
+                "speakingTimeSeconds": 29.5
+            },
+            "score": {
+                "grammarCorrectionsCount": 1,
+                "grammarCorrectionsScore": 93,
+                "grammarScoreWeight": 1.0,
+                "mechanicsCorrectionsCount": 1,
+                "mechanicsCorrectionsScore": 93,
+                "mechanicsScoreWeight": 1.0,
+                "sentenceStructureCorrectionsCount": 1,
+                "sentenceStructureCorrectionsScore": 93,
+                "sentenceStructureScoreWeight": 1.0,
+                "wordChoiceCorrectionsCount": 0,
+                "wordChoiceCorrectionsScore": 100,
+                "wordChoiceScoreWeight": 1.0,
+                "overallScore": 94
+            },
+            "readability": {
+                "score": 95,
+                "readabilityLevel": 1,
+                "readabilityLevelText": "5th Grader",
+                "readabilityLevelDescription": "Very easy to read"
+            }
+        },
+        "status": 0,
+        "developerPayload": ""
+    }
+}
