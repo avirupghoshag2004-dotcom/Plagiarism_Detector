@@ -1,0 +1,111 @@
+{
+    "scan_id": "2c23c19bb3224b9ba006b6a41daf3aaf",
+    "filename": "rescarch_paper.pdf",
+    "status": "completed",
+    "plagiarism_percentage": {
+        "identicalWords": 1,
+        "minorChangedWords": 0,
+        "relatedMeaningWords": 0,
+        "aggregatedScore": 0.0
+    },
+    "total_words": 0,
+    "identical_words": 0,
+    "minor_changed_words": 0,
+    "related_meaning_words": 0,
+    "sources": [],
+    "result": {
+        "scannedDocument": {
+            "scanId": "2c23c19bb3224b9ba006b6a41daf3aaf",
+            "totalWords": 6493,
+            "totalExcluded": 0,
+            "credits": 0,
+            "expectedCredits": 26,
+            "creationTime": "2026-12-04T18:18:25.706756Z",
+            "metadata": {
+                "creationDate": "2018-03-05T09:43:57.0000000Z",
+                "lastModificationDate": "2018-03-12T10:24:10.0000000Z",
+                "author": "agimeno",
+                "filename": "56ee96114b_rescarch_paper.pdf"
+            },
+            "enabled": {
+                "plagiarismDetection": true,
+                "aiDetection": false,
+                "explainableAi": false,
+                "writingFeedback": false,
+                "pdfReport": false,
+                "cheatDetection": false,
+                "referencesValidation": false,
+                "citationsCrossCheck": false,
+                "aiSourceMatch": false,
+                "internalAiSourceMatch": false
+            },
+            "detectedLanguage": "en"
+        },
+        "results": {
+            "score": {
+                "identicalWords": 1,
+                "minorChangedWords": 0,
+                "relatedMeaningWords": 0,
+                "aggregatedScore": 0.0
+            },
+            "internet": [
+                {
+                    "url": "https://example.com/",
+                    "id": "0f115db062",
+                    "title": "Example Domain",
+                    "introduction": "This domain is for use in documentation examples without needing permission. This is not a service; avoid relying on it for testing and m...",
+                    "matchedWords": 1,
+                    "identicalWords": 1,
+                    "similarWords": 0,
+                    "paraphrasedWords": 0,
+                    "totalWords": 172,
+                    "metadata": {
+                        "authors": []
+                    },
+                    "tags": []
+                }
+            ],
+            "database": [],
+            "batch": [],
+            "repositories": [],
+            "internalAIData": []
+        },
+        "notifications": {
+            "alerts": []
+        },
+        "writingFeedback": {
+            "textStatistics": {
+                "sentenceCount": 5,
+                "averageWordLength": 4.7,
+                "averageSentenceLength": 12.8,
+                "readingTimeSeconds": 21.0,
+                "speakingTimeSeconds": 29.5
+            },
+            "score": {
+                "grammarCorrectionsCount": 1,
+                "grammarCorrectionsScore": 93,
+                "grammarScoreWeight": 1.0,
+                "mechanicsCorrectionsCount": 1,
+                "mechanicsCorrectionsScore": 93,
+                "mechanicsScoreWeight": 1.0,
+                "sentenceStructureCorrectionsCount": 1,
+                "sentenceStructureCorrectionsScore": 93,
+                "sentenceStructureScoreWeight": 1.0,
+                "wordChoiceCorrectionsCount": 0,
+                "wordChoiceCorrectionsScore": 100,
+                "wordChoiceScoreWeight": 1.0,
+                "overallScore": 94
+            },
+            "readability": {
+                "score": 95,
+                "readabilityLevel": 1,
+                "readabilityLevelText": "5th Grader",
+                "readabilityLevelDescription": "Very easy to read"
+            }
+        },
+        "status": 0,
+        "developerPayload": ""
+    },
+    "created_at": "2026-12-04T23:48:26.787716",
+    "updated_at": "2026-12-04T23:48:33.200999"
+}

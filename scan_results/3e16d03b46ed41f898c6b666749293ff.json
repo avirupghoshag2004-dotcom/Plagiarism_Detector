@@ -1,0 +1,235 @@
+{
+    "scan_id": "3e16d03b46ed41f898c6b666749293ff",
+    "filename": "WriteGuard_Plgiarism_Test.txt",
+    "saved_filename": "9d3c5cb506_WriteGuard_Plgiarism_Test.txt",
+    "status": "completed",
+    "plagiarism_percentage": 0.5,
+    "total_words": 212.0,
+    "total_characters": 1503,
+    "identical_words": 1.0,
+    "minor_changed_words": 0.0,
+    "related_meaning_words": 0.0,
+    "grammar_errors": [
+        {
+            "message": "Possible spelling mistake found.",
+            "context": "WRITEGUARD PLAGIARISM TEST DOCUMENT ==============...",
+            "error_text": "WRITEGUARD PLAGIARISM TEST DOCUMENT ==============...",
+            "suggestions": [
+                "WireGuard"
+            ],
+            "category": "Possible Typo",
+            "offset": 0,
+            "length": 10
+        },
+        {
+            "message": "Possible spelling mistake found.",
+            "context": "...and plagiarism-checking workflow in the WriteGuard project.  SECTION 1: ORIGINAL SAMPLE PA...",
+            "error_text": "...and plagiarism-checking workflow in the WriteGuard project.  SECTION 1: ORIGINAL SAMPLE PA...",
+            "suggestions": [
+                "Write Guard"
+            ],
+            "category": "Possible Typo",
+            "offset": 175,
+            "length": 10
+        }
+    ],
+    "grammar_error_count": 2.0,
+    "grammar_success": true,
+    "grammar_error_message": "",
+    "sources": [
+        {
+            "type": "internet",
+            "title": "Example Domain",
+            "url": "https://example.com/",
+            "matched_words": 1.0,
+            "identical_words": 1.0,
+            "similar_words": 0.0,
+            "id": "0f115db062"
+        }
+    ],
+    "result": {
+        "scannedDocument": {
+            "scanId": "3e16d03b46ed41f898c6b666749293ff",
+            "totalWords": 212,
+            "totalExcluded": 0,
+            "credits": 0,
+            "expectedCredits": 1,
+            "creationTime": "2026-12-04T19:45:05.486079Z",
+            "metadata": {
+                "filename": "9d3c5cb506_WriteGuard_Plgiarism_Test.txt"
+            },
+            "enabled": {
+                "plagiarismDetection": true,
+                "aiDetection": false,
+                "explainableAi": false,
+                "writingFeedback": false,
+                "pdfReport": false,
+                "cheatDetection": false,
+                "referencesValidation": false,
+                "citationsCrossCheck": false,
+                "aiSourceMatch": false,
+                "internalAiSourceMatch": false
+            },
+            "detectedLanguage": "en"
+        },
+        "results": {
+            "score": {
+                "identicalWords": 1,
+                "minorChangedWords": 0,
+                "relatedMeaningWords": 0,
+                "aggregatedScore": 0.5
+            },
+            "internet": [
+                {
+                    "url": "https://example.com/",
+                    "id": "0f115db062",
+                    "title": "Example Domain",
+                    "introduction": "This domain is for use in documentation examples without needing permission. This is not a service; avoid relying on it for testing and m...",
+                    "matchedWords": 1,
+                    "identicalWords": 1,
+                    "similarWords": 0,
+                    "paraphrasedWords": 0,
+                    "totalWords": 172,
+                    "metadata": {
+                        "authors": []
+                    },
+                    "tags": []
+                }
+            ],
+            "database": [],
+            "batch": [],
+            "repositories": [],
+            "internalAIData": []
+        },
+        "notifications": {
+            "alerts": []
+        },
+        "writingFeedback": {
+            "textStatistics": {
+                "sentenceCount": 5,
+                "averageWordLength": 4.7,
+                "averageSentenceLength": 12.8,
+                "readingTimeSeconds": 21.0,
+                "speakingTimeSeconds": 29.5
+            },
+            "score": {
+                "grammarCorrectionsCount": 1,
+                "grammarCorrectionsScore": 93,
+                "grammarScoreWeight": 1.0,
+                "mechanicsCorrectionsCount": 1,
+                "mechanicsCorrectionsScore": 93,
+                "mechanicsScoreWeight": 1.0,
+                "sentenceStructureCorrectionsCount": 1,
+                "sentenceStructureCorrectionsScore": 93,
+                "sentenceStructureScoreWeight": 1.0,
+                "wordChoiceCorrectionsCount": 0,
+                "wordChoiceCorrectionsScore": 100,
+                "wordChoiceScoreWeight": 1.0,
+                "overallScore": 94
+            },
+            "readability": {
+                "score": 95,
+                "readabilityLevel": 1,
+                "readabilityLevelText": "5th Grader",
+                "readabilityLevelDescription": "Very easy to read"
+            }
+        },
+        "status": 0,
+        "developerPayload": ""
+    },
+    "created_at": "2026-12-05T01:15:06.530564",
+    "raw_webhook": {
+        "scannedDocument": {
+            "scanId": "3e16d03b46ed41f898c6b666749293ff",
+            "totalWords": 212,
+            "totalExcluded": 0,
+            "credits": 0,
+            "expectedCredits": 1,
+            "creationTime": "2026-12-04T19:45:05.486079Z",
+            "metadata": {
+                "filename": "9d3c5cb506_WriteGuard_Plgiarism_Test.txt"
+            },
+            "enabled": {
+                "plagiarismDetection": true,
+                "aiDetection": false,
+                "explainableAi": false,
+                "writingFeedback": false,
+                "pdfReport": false,
+                "cheatDetection": false,
+                "referencesValidation": false,
+                "citationsCrossCheck": false,
+                "aiSourceMatch": false,
+                "internalAiSourceMatch": false
+            },
+            "detectedLanguage": "en"
+        },
+        "results": {
+            "score": {
+                "identicalWords": 1,
+                "minorChangedWords": 0,
+                "relatedMeaningWords": 0,
+                "aggregatedScore": 0.5
+            },
+            "internet": [
+                {
+                    "url": "https://example.com/",
+                    "id": "0f115db062",
+                    "title": "Example Domain",
+                    "introduction": "This domain is for use in documentation examples without needing permission. This is not a service; avoid relying on it for testing and m...",
+                    "matchedWords": 1,
+                    "identicalWords": 1,
+                    "similarWords": 0,
+                    "paraphrasedWords": 0,
+                    "totalWords": 172,
+                    "metadata": {
+                        "authors": []
+                    },
+                    "tags": []
+                }
+            ],
+            "database": [],
+            "batch": [],
+            "repositories": [],
+            "internalAIData": []
+        },
+        "notifications": {
+            "alerts": []
+        },
+        "writingFeedback": {
+            "textStatistics": {
+                "sentenceCount": 5,
+                "averageWordLength": 4.7,
+                "averageSentenceLength": 12.8,
+                "readingTimeSeconds": 21.0,
+                "speakingTimeSeconds": 29.5
+            },
+            "score": {
+                "grammarCorrectionsCount": 1,
+                "grammarCorrectionsScore": 93,
+                "grammarScoreWeight": 1.0,
+                "mechanicsCorrectionsCount": 1,
+                "mechanicsCorrectionsScore": 93,
+                "mechanicsScoreWeight": 1.0,
+                "sentenceStructureCorrectionsCount": 1,
+                "sentenceStructureCorrectionsScore": 93,
+                "sentenceStructureScoreWeight": 1.0,
+                "wordChoiceCorrectionsCount": 0,
+                "wordChoiceCorrectionsScore": 100,
+                "wordChoiceScoreWeight": 1.0,
+                "overallScore": 94
+            },
+            "readability": {
+                "score": 95,
+                "readabilityLevel": 1,
+                "readabilityLevelText": "5th Grader",
+                "readabilityLevelDescription": "Very easy to read"
+            }
+        },
+        "status": 0,
+        "developerPayload": ""
+    },
+    "writing_score": 94,
+    "ai_detection_enabled": false,
+    "plagiarism_detection_enabled": false,
+    "updated_at": "2026-12-05T01:15:13.174167"
+}

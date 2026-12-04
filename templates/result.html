@@ -1,0 +1,961 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>WriteGuard | Analysis Report</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background: #f4f6fb;
+    color: #20263a;
+}
+
+.container {
+    display: flex;
+    min-height: 100vh;
+}
+
+/* SIDEBAR */
+
+.sidebar {
+    width: 245px;
+    background: #171c2e;
+    color: white;
+    padding: 28px 18px;
+    flex-shrink: 0;
+}
+
+.logo {
+    font-size: 25px;
+    margin-bottom: 40px;
+}
+
+.logo span {
+    color: #6c8cff;
+}
+
+.menu-title {
+    font-size: 11px;
+    color: #9299ad;
+    margin: 25px 10px 12px;
+    letter-spacing: 1px;
+}
+
+.sidebar a {
+    display: block;
+    color: #c5cadd;
+    text-decoration: none;
+    padding: 13px 14px;
+    border-radius: 8px;
+    margin-bottom: 7px;
+    font-size: 14px;
+}
+
+.sidebar a:hover,
+.sidebar a.active {
+    background: #293451;
+    color: white;
+}
+
+/* MAIN CONTENT */
+
+.main {
+    flex: 1;
+    padding: 35px;
+    min-width: 0;
+}
+
+.topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+.topbar h1 {
+    font-size: 27px;
+}
+
+.topbar p {
+    color: #7d8498;
+    margin-top: 7px;
+    font-size: 14px;
+}
+
+.new-scan {
+    background: #526ff5;
+    color: white;
+    text-decoration: none;
+    padding: 12px 20px;
+    border-radius: 8px;
+    font-size: 14px;
+}
+
+/* STATUS */
+
+.status {
+    display: inline-block;
+    padding: 7px 13px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: bold;
+    text-transform: uppercase;
+}
+
+.completed {
+    background: #d9f8e7;
+    color: #14834c;
+}
+
+.pending {
+    background: #fff0ca;
+    color: #a56b00;
+}
+
+.error {
+    background: #ffe0e0;
+    color: #c62828;
+}
+
+/* CARDS */
+
+.cards {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 18px;
+    margin-bottom: 25px;
+}
+
+.card {
+    background: white;
+    padding: 23px;
+    border-radius: 13px;
+    box-shadow: 0 3px 15px rgba(0,0,0,0.04);
+}
+
+.card-title {
+    font-size: 13px;
+    color: #858ba0;
+    margin-bottom: 13px;
+}
+
+.card-value {
+    font-size: 29px;
+    font-weight: bold;
+    color: #222a40;
+}
+
+.card-description {
+    font-size: 12px;
+    color: #9298a9;
+    margin-top: 9px;
+}
+
+/* CONTENT BOX */
+
+.section {
+    background: white;
+    padding: 25px;
+    border-radius: 13px;
+    margin-bottom: 22px;
+    box-shadow: 0 3px 15px rgba(0,0,0,0.04);
+}
+
+.section h2 {
+    font-size: 19px;
+    margin-bottom: 20px;
+}
+
+.section-subtitle {
+    font-size: 13px;
+    color: #858ba0;
+    margin-top: -12px;
+    margin-bottom: 20px;
+}
+
+/* DOCUMENT INFO */
+
+.info-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+}
+
+.info-item {
+    border-bottom: 1px solid #edf0f5;
+    padding-bottom: 13px;
+}
+
+.info-label {
+    font-size: 12px;
+    color: #9298a9;
+    margin-bottom: 7px;
+}
+
+.info-value {
+    font-size: 14px;
+    font-weight: bold;
+    word-break: break-word;
+}
+
+/* GRAMMAR */
+
+.grammar-item {
+    border: 1px solid #edf0f5;
+    padding: 17px;
+    border-radius: 9px;
+    margin-bottom: 13px;
+}
+
+.grammar-header {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 12px;
+    flex-wrap: wrap;
+}
+
+.grammar-number {
+    font-size: 13px;
+    font-weight: bold;
+}
+
+.grammar-type {
+    font-size: 11px;
+    background: #eef1ff;
+    color: #526ff5;
+    padding: 5px 9px;
+    border-radius: 15px;
+}
+
+.grammar-row {
+    font-size: 13px;
+    margin-bottom: 9px;
+    line-height: 1.6;
+}
+
+.grammar-row strong {
+    color: #555d73;
+}
+
+.original {
+    color: #d34b4b;
+}
+
+.suggestion {
+    color: #15945b;
+}
+
+.no-errors {
+    padding: 20px;
+    background: #e8f8ef;
+    color: #16804b;
+    border-radius: 8px;
+    font-size: 14px;
+}
+
+/* SOURCES */
+
+.source-item {
+    border: 1px solid #edf0f5;
+    padding: 17px;
+    border-radius: 9px;
+    margin-bottom: 12px;
+}
+
+.source-title {
+    font-size: 15px;
+    font-weight: bold;
+    margin-bottom: 8px;
+}
+
+.source-item a {
+    color: #526ff5;
+    font-size: 13px;
+    word-break: break-all;
+}
+
+.source-meta {
+    color: #858ba0;
+    font-size: 12px;
+    margin-top: 10px;
+}
+
+.no-data {
+    color: #9298a9;
+    font-size: 14px;
+    padding: 15px 0;
+}
+
+/* BUTTONS */
+
+.back-button {
+    display: inline-block;
+    background: #eef1ff;
+    color: #526ff5;
+    text-decoration: none;
+    padding: 11px 18px;
+    border-radius: 8px;
+    margin-top: 5px;
+    font-size: 14px;
+}
+
+@media(max-width: 1000px) {
+    .cards {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .sidebar {
+        width: 210px;
+    }
+}
+
+@media(max-width: 700px) {
+    .container {
+        flex-direction: column;
+    }
+
+    .sidebar {
+        width: 100%;
+    }
+
+    .main {
+        padding: 20px;
+    }
+
+    .cards {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .info-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media(max-width: 430px) {
+    .cards {
+        grid-template-columns: 1fr;
+    }
+}
+</style>
+</head>
+
+<body>
+
+{# =====================================
+   DATA PREPARATION
+===================================== #}
+
+{% set report = result if result is defined and result else {} %}
+
+{% set copyleaks = report.get('result') or {} %}
+
+{% set scanned = copyleaks.get('scannedDocument') or {} %}
+
+{% set analysis = copyleaks.get('results') or {} %}
+
+{% set score_data = analysis.get('score') or {} %}
+
+{% set writing_feedback = copyleaks.get('writingFeedback') or {} %}
+
+{% set writing_score_data = writing_feedback.get('score') or {} %}
+
+{% set enabled = copyleaks.get('enabled') or scanned.get('enabled') or {} %}
+
+{% set grammar_errors = report.get('grammar_errors') or [] %}
+
+{% set grammar_count = report.get('grammar_error_count', grammar_errors|length) %}
+
+{% set sources = report.get('sources') or [] %}
+
+{% set plagiarism_score = report.get('plagiarism_percentage') %}
+
+{% if plagiarism_score is none %}
+    {% set plagiarism_score = score_data.get('aggregatedScore') %}
+{% endif %}
+
+{% set total_words = report.get('total_words', scanned.get('totalWords', 0)) %}
+
+{% set total_characters = report.get('total_characters', 0) %}
+
+{% set identical_words = report.get('identical_words', score_data.get('identicalWords', 0)) %}
+
+{% set minor_words = report.get('minor_changed_words', score_data.get('minorChangedWords', 0)) %}
+
+{% set related_words = report.get('related_meaning_words', score_data.get('relatedMeaningWords', 0)) %}
+
+{% set writing_score = report.get('writing_score', writing_score_data.get('overallScore')) %}
+
+{% set scan_status = report.get('status', 'pending') %}
+
+{% set ai_enabled = report.get('ai_detection_enabled', enabled.get('aiDetection', false)) %}
+
+{% set scan_id = report.get('scan_id', scanned.get('scanId', 'N/A')) %}
+
+{% set document_name = report.get('filename', filename|default('Document')) %}
+
+<div class="container">
+
+    <!-- SIDEBAR -->
+
+    <aside class="sidebar">
+
+        <h2 class="logo">Write<span>Guard.</span></h2>
+
+        <p class="menu-title">WORKSPACE</p>
+
+        <a href="{{ url_for('dashboard') }}">▦ Dashboard</a>
+
+        <a href="{{ url_for('plagiarism') }}" class="active">
+            ✎ Plagiarism Checker
+        </a>
+
+        <a href="{{ url_for('ai_detector') }}">✧ AI Detector</a>
+
+        <a href="{{ url_for('grammar') }}">✓ Grammar Checker</a>
+
+        <a href="{{ url_for('writing_assistant') }}">✧ Writing Assistant</a>
+
+        <p class="menu-title">MANAGEMENT</p>
+
+        <a href="{{ url_for('history') }}">▤ My Documents</a>
+
+    </aside>
+
+
+    <!-- MAIN -->
+
+    <main class="main">
+
+        <div class="topbar">
+
+            <div>
+                <h1>Analysis Report</h1>
+
+                <p>Your document analysis results</p>
+            </div>
+
+            <a href="{{ url_for('plagiarism') }}" class="new-scan">
+                + New Scan
+            </a>
+
+        </div>
+
+
+        <!-- STATUS -->
+
+        <div style="margin-bottom:22px;">
+
+            <span class="status {{ scan_status }}">
+                {{ scan_status }}
+            </span>
+
+        </div>
+
+
+        <!-- SCORE CARDS -->
+
+        <div class="cards">
+
+            <div class="card">
+
+                <p class="card-title">Plagiarism Score</p>
+
+                <div class="card-value">
+
+                    {% if plagiarism_score is not none %}
+                        {{ "%.1f"|format(plagiarism_score|float) }}%
+                    {% else %}
+                        N/A
+                    {% endif %}
+
+                </div>
+
+                <p class="card-description">
+                    Document similarity
+                </p>
+
+            </div>
+
+
+            <div class="card">
+
+                <p class="card-title">Grammar Errors</p>
+
+                <div class="card-value">
+                    {{ grammar_count }}
+                </div>
+
+                <p class="card-description">
+                    Issues detected
+                </p>
+
+            </div>
+
+
+            <div class="card">
+
+                <p class="card-title">Writing Quality</p>
+
+                <div class="card-value">
+
+                    {% if writing_score is not none %}
+                        {{ writing_score }}/100
+                    {% else %}
+                        N/A
+                    {% endif %}
+
+                </div>
+
+                <p class="card-description">
+                    Copyleaks writing feedback
+                </p>
+
+            </div>
+
+
+            <div class="card">
+
+                <p class="card-title">Total Words</p>
+
+                <div class="card-value">
+                    {{ total_words }}
+                </div>
+
+                <p class="card-description">
+                    Words analyzed
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <!-- DOCUMENT INFORMATION -->
+
+        <section class="section">
+
+            <h2>Document Information</h2>
+
+            <div class="info-grid">
+
+                <div class="info-item">
+
+                    <p class="info-label">Document Name</p>
+
+                    <p class="info-value">
+                        {{ document_name }}
+                    </p>
+
+                </div>
+
+
+                <div class="info-item">
+
+                    <p class="info-label">Analysis Status</p>
+
+                    <p class="info-value">
+                        {{ scan_status|capitalize }}
+                    </p>
+
+                </div>
+
+
+                <div class="info-item">
+
+                    <p class="info-label">Scan ID</p>
+
+                    <p class="info-value">
+                        {{ scan_id }}
+                    </p>
+
+                </div>
+
+
+                <div class="info-item">
+
+                    <p class="info-label">Total Characters</p>
+
+                    <p class="info-value">
+                        {{ total_characters }}
+                    </p>
+
+                </div>
+
+
+                <div class="info-item">
+
+                    <p class="info-label">Identical Words</p>
+
+                    <p class="info-value">
+                        {{ identical_words }}
+                    </p>
+
+                </div>
+
+
+                <div class="info-item">
+
+                    <p class="info-label">Minor Changed Words</p>
+
+                    <p class="info-value">
+                        {{ minor_words }}
+                    </p>
+
+                </div>
+
+
+                <div class="info-item">
+
+                    <p class="info-label">Related Meaning Words</p>
+
+                    <p class="info-value">
+                        {{ related_words }}
+                    </p>
+
+                </div>
+
+
+                <div class="info-item">
+
+                    <p class="info-label">AI Detection</p>
+
+                    <p class="info-value">
+
+                        {% if ai_enabled %}
+                            Enabled
+                        {% else %}
+                            Not Enabled
+                        {% endif %}
+
+                    </p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- PENDING MESSAGE -->
+
+        {% if scan_status == 'pending' %}
+
+        <section class="section">
+
+            <h2>Analysis in Progress</h2>
+
+            <p class="no-data">
+                Your document has been submitted successfully.
+                Copyleaks is still processing your document.
+                Please refresh this page after some time.
+            </p>
+
+        </section>
+
+        {% endif %}
+
+
+        <!-- ERROR MESSAGE -->
+
+        {% if scan_status == 'error' %}
+
+        <section class="section">
+
+            <h2>Analysis Failed</h2>
+
+            <p class="no-data">
+                Copyleaks could not complete this scan.
+                Please check the scan submission and webhook configuration.
+            </p>
+
+        </section>
+
+        {% endif %}
+
+
+        <!-- GRAMMAR ERRORS -->
+
+        <section class="section">
+
+            <h2>Grammar Analysis</h2>
+
+            <p class="section-subtitle">
+                {{ grammar_count }} grammar issues detected
+            </p>
+
+
+            {% if grammar_errors %}
+
+                {% for error in grammar_errors %}
+
+                    <div class="grammar-item">
+
+                        <div class="grammar-header">
+
+                            <span class="grammar-number">
+                                Error #{{ loop.index }}
+                            </span>
+
+                            <span class="grammar-type">
+
+                                {% if error is mapping %}
+                                    {{ error.get('type', error.get('category', 'Grammar')) }}
+                                {% else %}
+                                    Grammar
+                                {% endif %}
+
+                            </span>
+
+                        </div>
+
+
+                        {% if error is mapping %}
+
+                            <div class="grammar-row">
+
+                                <strong>Original:</strong>
+
+                                <span class="original">
+
+                                    {{ error.get('original', error.get('text', error.get('incorrect', error.get('context', 'Not available')))) }}
+
+                                </span>
+
+                            </div>
+
+
+                            <div class="grammar-row">
+
+                                <strong>Suggestion:</strong>
+
+                                <span class="suggestion">
+
+                                    {% set replacements = error.get('replacements', []) %}
+
+                                    {% if replacements %}
+                                        {% if replacements is string %}
+                                            {{ replacements }}
+                                        {% else %}
+                                            {% for replacement in replacements %}
+                                                {{ replacement.get('value', replacement) if replacement is mapping else replacement }}{% if not loop.last %}, {% endif %}
+                                            {% endfor %}
+                                        {% endif %}
+                                    {% else %}
+                                        {{ error.get('suggestion', error.get('replacement', 'No suggestion available')) }}
+                                    {% endif %}
+
+                                </span>
+
+                            </div>
+
+
+                            <div class="grammar-row">
+
+                                <strong>Message:</strong>
+
+                                {{ error.get('message', error.get('shortMessage', error.get('rule', 'Grammar issue detected'))) }}
+
+                            </div>
+
+
+                        {% else %}
+
+                            <div class="grammar-row">
+                                {{ error }}
+                            </div>
+
+                        {% endif %}
+
+                    </div>
+
+                {% endfor %}
+
+
+            {% else %}
+
+                <div class="no-errors">
+                    No grammar errors found, or grammar analysis is not available.
+                </div>
+
+            {% endif %}
+
+        </section>
+
+
+        <!-- PLAGIARISM SOURCE -->
+
+        <section class="section">
+
+            <h2>Plagiarism Sources</h2>
+
+            <p class="section-subtitle">
+                Matching sources found in the document
+            </p>
+
+
+            {% if sources %}
+
+                {% for source in sources %}
+
+                    <div class="source-item">
+
+                        <div class="source-title">
+                            {{ source.get('title', 'Unknown Source') }}
+                        </div>
+
+
+                        {% if source.get('url') %}
+
+                            <a href="{{ source.get('url') }}"
+                               target="_blank"
+                               rel="noopener noreferrer">
+
+                                {{ source.get('url') }}
+
+                            </a>
+
+                        {% endif %}
+
+
+                        <div class="source-meta">
+
+                            Source Type:
+                            {{ source.get('type', 'Internet')|capitalize }}
+
+                            &nbsp; | &nbsp;
+
+                            Matched Words:
+                            {{ source.get('matched_words', 0) }}
+
+                        </div>
+
+                    </div>
+
+                {% endfor %}
+
+            {% else %}
+
+                <p class="no-data">
+
+                    {% if scan_status == 'completed' %}
+                        No matching sources were found.
+                    {% else %}
+                        Sources will appear after Copyleaks completes the scan.
+                    {% endif %}
+
+                </p>
+
+            {% endif %}
+
+        </section>
+
+
+        <!-- WRITING FEEDBACK -->
+
+        {% if writing_feedback %}
+
+        <section class="section">
+
+            <h2>Writing Feedback</h2>
+
+            <div class="info-grid">
+
+                <div class="info-item">
+
+                    <p class="info-label">Overall Score</p>
+
+                    <p class="info-value">
+                        {{ writing_score if writing_score is not none else 'N/A' }}/100
+                    </p>
+
+                </div>
+
+
+                {% set readability = writing_feedback.get('readability') or {} %}
+
+                <div class="info-item">
+
+                    <p class="info-label">Readability Score</p>
+
+                    <p class="info-value">
+                        {{ readability.get('score', 'N/A') }}
+                    </p>
+
+                </div>
+
+
+                <div class="info-item">
+
+                    <p class="info-label">Readability Level</p>
+
+                    <p class="info-value">
+                        {{ readability.get('readabilityLevelText', 'N/A') }}
+                    </p>
+
+                </div>
+
+
+                {% set statistics = writing_feedback.get('textStatistics') or {} %}
+
+                <div class="info-item">
+
+                    <p class="info-label">Sentence Count</p>
+
+                    <p class="info-value">
+                        {{ statistics.get('sentenceCount', 'N/A') }}
+                    </p>
+
+                </div>
+
+
+                <div class="info-item">
+
+                    <p class="info-label">Average Sentence Length</p>
+
+                    <p class="info-value">
+                        {{ statistics.get('averageSentenceLength', 'N/A') }}
+                    </p>
+
+                </div>
+
+
+                <div class="info-item">
+
+                    <p class="info-label">Reading Time</p>
+
+                    <p class="info-value">
+                        {{ statistics.get('readingTimeSeconds', 'N/A') }} seconds
+                    </p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        {% endif %}
+
+
+        <a href="{{ url_for('dashboard') }}" class="back-button">
+            ← Back to Dashboard
+        </a>
+
+    </main>
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,53 @@
+{
+    "status": "error",
+    "scan_id": "1a4dc009300446b3a997afb1451b6b59",
+    "data": {
+        "scannedDocument": {
+            "scanId": "1a4dc009300446b3a997afb1451b6b59",
+            "totalWords": 0,
+            "totalExcluded": 0,
+            "credits": 0,
+            "expectedCredits": 0,
+            "creationTime": "2026-12-04T10:31:12.420812Z",
+            "metadata": {
+                "filename": "3e9d15acf5c7495f8f777bf703c9e3fe.pdf"
+            },
+            "enabled": {
+                "plagiarismDetection": true,
+                "aiDetection": false,
+                "explainableAi": false,
+                "writingFeedback": false,
+                "pdfReport": false,
+                "cheatDetection": false,
+                "referencesValidation": false,
+                "citationsCrossCheck": false,
+                "aiSourceMatch": false,
+                "internalAiSourceMatch": false
+            }
+        },
+        "results": {
+            "score": {
+                "identicalWords": 0,
+                "minorChangedWords": 0,
+                "relatedMeaningWords": 0,
+                "aggregatedScore": 0.0
+            },
+            "internet": [],
+            "database": [],
+            "batch": [],
+            "repositories": [],
+            "internalAIData": []
+        },
+        "notifications": {
+            "alerts": []
+        },
+        "status": 1,
+        "error": {
+            "type": "invalid_request_error",
+            "id": "not_enough_text",
+            "code": 11,
+            "message": "The submitted document is empty."
+        },
+        "developerPayload": ""
+    }
+}

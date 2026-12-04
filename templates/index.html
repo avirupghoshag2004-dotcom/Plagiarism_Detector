@@ -2,709 +2,796 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Plagiarism Checker | Copyleaks</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WriteGuard | Plagiarism Checker</title>
 
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-            font-family: Arial, sans-serif;
-        }
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
 
-        body {
-            min-height: 100vh;
-            background: #f3f5fb;
-            color: #20243a;
-        }
+body {
+    background: #f4f5fb;
+    color: #20243a;
+}
 
-        header {
-            background: #171d38;
-            color: white;
-            padding: 22px 8%;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-        }
+/* LAYOUT */
 
-        header h2 { font-size: 23px; }
-        header span { color: #9ba9ff; }
+.app {
+    display: flex;
+    min-height: 100vh;
+}
 
-        .hero {
-            text-align: center;
-            padding: 55px 20px 30px;
-        }
+/* SIDEBAR */
 
-        .hero h1 {
-            font-size: 36px;
-            margin-bottom: 14px;
-        }
+.sidebar {
+    width: 260px;
+    background: #151525;
+    color: white;
+    padding: 25px 18px;
+    position: fixed;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
 
-        .hero p {
-            color: #697089;
-            font-size: 16px;
-            line-height: 1.6;
-        }
+.logo {
+    font-size: 27px;
+    margin-bottom: 40px;
+    padding-left: 10px;
+}
 
-        .container {
-            width: 90%;
-            max-width: 850px;
-            margin: 20px auto 60px;
-        }
+.logo span {
+    color: #8066ff;
+}
 
-        .card {
-            background: white;
-            border-radius: 16px;
-            padding: 30px;
-            box-shadow: 0 8px 30px rgba(20,30,70,0.07);
-            margin-bottom: 22px;
-        }
+.menu-title {
+    color: #77778f;
+    font-size: 11px;
+    margin: 18px 0 12px 12px;
+    letter-spacing: 1px;
+}
 
-        .upload-box {
-            border: 2px dashed #b8c2ee;
-            border-radius: 13px;
-            padding: 38px 20px;
-            text-align: center;
-            background: #fafbff;
-        }
+.sidebar a {
+    display: block;
+    color: #b8b8cc;
+    text-decoration: none;
+    padding: 13px 15px;
+    margin: 4px 0;
+    border-radius: 9px;
+    font-size: 14px;
+    transition: .3s;
+}
 
-        .upload-icon {
-            font-size: 42px;
-            margin-bottom: 15px;
-        }
+.sidebar a:hover {
+    background: #25253d;
+    color: white;
+}
 
-        .upload-box h3 { margin-bottom: 10px; }
+.sidebar a.active {
+    background: #6c5ce7;
+    color: white;
+}
 
-        .upload-box p {
-            color: #7c8399;
-            font-size: 14px;
-            margin-bottom: 20px;
-        }
+.profile {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-top: auto;
+    padding: 15px 10px;
+    border-top: 1px solid #303047;
+}
 
-        input[type="file"] {
-            display: block;
-            max-width: 100%;
-            margin: 0 auto 20px;
-        }
+.avatar {
+    width: 40px;
+    height: 40px;
+    background: #6c5ce7;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+}
 
-        button {
-            background: #4659d9;
-            color: white;
-            border: none;
-            padding: 14px 28px;
-            border-radius: 9px;
-            font-size: 15px;
-            font-weight: bold;
-            cursor: pointer;
-        }
+.profile strong {
+    display: block;
+    font-size: 13px;
+}
 
-        button:hover { background: #3547c0; }
+.profile small {
+    color: #9292aa;
+    font-size: 11px;
+}
 
-        button:disabled {
-            opacity: 0.6;
-            cursor: not-allowed;
-        }
+/* MAIN */
 
-        .message {
-            padding: 15px;
-            border-radius: 9px;
-            margin-bottom: 18px;
-            line-height: 1.5;
-            overflow-wrap: anywhere;
-        }
+.main {
+    margin-left: 260px;
+    width: calc(100% - 260px);
+    padding: 30px;
+}
 
-        .error {
-            background: #fff0f0;
-            color: #a32222;
-            border: 1px solid #ffd0d0;
-        }
+.topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 35px;
+}
 
-        .success {
-            background: #edfff4;
-            color: #18753e;
-            border: 1px solid #c4efd3;
-        }
+.topbar h2 {
+    font-size: 24px;
+}
 
-        .processing { text-align: center; }
+.topbar p {
+    color: #777;
+    margin-top: 7px;
+}
 
-        .spinner {
-            width: 42px;
-            height: 42px;
-            border: 4px solid #e2e6fa;
-            border-top: 4px solid #4659d9;
-            border-radius: 50%;
-            margin: 18px auto;
-            animation: spin 1s linear infinite;
-        }
+/* HERO */
 
-        @keyframes spin {
-            to { transform: rotate(360deg); }
-        }
+.hero {
+    background: linear-gradient(120deg, #6c5ce7, #4659d9);
+    padding: 35px;
+    border-radius: 15px;
+    color: white;
+    margin-bottom: 30px;
+}
 
-        .scan-id {
-            font-size: 13px;
-            color: #747b91;
-            overflow-wrap: anywhere;
-            margin-top: 12px;
-        }
+.hero h1 {
+    font-size: 28px;
+    margin-bottom: 10px;
+}
 
-        .result-heading { margin-bottom: 20px; }
+.hero p {
+    color: #e6e4ff;
+    line-height: 1.6;
+}
 
-        .score {
-            text-align: center;
-            background: #f6f7ff;
-            border-radius: 14px;
-            padding: 28px;
-            margin-bottom: 20px;
-        }
+/* CARD */
 
-        .score-number {
-            font-size: 48px;
-            font-weight: bold;
-            color: #4659d9;
-        }
+.card {
+    background: white;
+    padding: 30px;
+    border-radius: 15px;
+    box-shadow: 0 5px 25px rgba(0,0,0,.05);
+    margin-bottom: 25px;
+}
 
-        .score-label {
-            color: #737b91;
-            margin-top: 6px;
-        }
+.card h2 {
+    margin-bottom: 10px;
+}
 
-        .stats {
-            display: grid;
-            grid-template-columns: repeat(2, 1fr);
-            gap: 14px;
-        }
+.card p {
+    color: #777;
+    line-height: 1.6;
+}
 
-        .stat {
-            background: #f7f8fc;
-            padding: 18px;
-            border-radius: 10px;
-        }
+/* UPLOAD */
 
-        .stat h4 {
-            color: #737b91;
-            font-size: 13px;
-            margin-bottom: 8px;
-        }
+.upload-box {
+    border: 2px dashed #b8c2ee;
+    border-radius: 13px;
+    padding: 40px 20px;
+    text-align: center;
+    background: #fafbff;
+    margin-top: 20px;
+}
 
-        .stat p {
-            font-size: 23px;
-            font-weight: bold;
-        }
+.upload-icon {
+    font-size: 45px;
+    margin-bottom: 15px;
+}
 
-        .sources { margin-top: 25px; }
+.upload-box h3 {
+    margin-bottom: 10px;
+}
 
-        .source-item {
-            border: 1px solid #e7e9f2;
-            border-radius: 10px;
-            padding: 16px;
-            margin-top: 12px;
-            overflow-wrap: anywhere;
-        }
+.upload-box p {
+    font-size: 14px;
+    margin-bottom: 20px;
+}
 
-        .source-item h4 { margin-bottom: 8px; }
+input[type=file] {
+    display: block;
+    margin: 20px auto;
+    max-width: 100%;
+}
 
-        .source-item p {
-            color: #747b91;
-            font-size: 13px;
-            margin-bottom: 7px;
-        }
+button {
+    background: #6c5ce7;
+    color: white;
+    border: none;
+    padding: 13px 25px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: bold;
+}
 
-        .source-item a {
-            color: #4659d9;
-            text-decoration: none;
-            font-size: 13px;
-        }
+button:hover {
+    background: #5142c5;
+}
 
-        .source-item a:hover { text-decoration: underline; }
+button:disabled {
+    opacity: .6;
+}
 
-        .hidden { display: none; }
+/* MESSAGES */
 
-        footer {
-            text-align: center;
-            padding: 25px;
-            color: #858ba0;
-            font-size: 13px;
-        }
+.message {
+    padding: 15px;
+    border-radius: 8px;
+    margin-bottom: 18px;
+    overflow-wrap: anywhere;
+}
 
-        @media (max-width: 600px) {
-            header { padding: 18px 5%; }
-            .hero h1 { font-size: 27px; }
-            .card { padding: 20px; }
-            .stats { grid-template-columns: 1fr; }
-        }
-    </style>
+.error {
+    background: #fff0f0;
+    color: #a32222;
+}
+
+.success {
+    background: #edfff4;
+    color: #18753e;
+}
+
+/* PROCESSING */
+
+.processing {
+    text-align: center;
+}
+
+.spinner {
+    width: 42px;
+    height: 42px;
+    border: 4px solid #e2e6fa;
+    border-top: 4px solid #6c5ce7;
+    border-radius: 50%;
+    margin: 20px auto;
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+
+.scan-id {
+    font-size: 12px;
+    margin-top: 15px;
+    overflow-wrap: anywhere;
+}
+
+/* RESULTS */
+
+.hidden {
+    display: none;
+}
+
+.score {
+    text-align: center;
+    background: #f6f7ff;
+    padding: 25px;
+    border-radius: 12px;
+    margin: 20px 0;
+}
+
+.score-number {
+    font-size: 45px;
+    font-weight: bold;
+    color: #6c5ce7;
+}
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(2,1fr);
+    gap: 15px;
+}
+
+.stat {
+    padding: 18px;
+    background: #f7f8fc;
+    border-radius: 10px;
+}
+
+.stat h4 {
+    color: #777;
+    font-size: 13px;
+    margin-bottom: 10px;
+}
+
+.stat p {
+    font-size: 22px;
+    font-weight: bold;
+    color: #20243a;
+}
+
+.sources {
+    margin-top: 25px;
+}
+
+.source-item {
+    border: 1px solid #e7e9f2;
+    padding: 15px;
+    border-radius: 9px;
+    margin-top: 12px;
+    overflow-wrap: anywhere;
+}
+
+.source-item a {
+    display: inline-block;
+    color: #4659d9;
+    margin-top: 8px;
+}
+
+footer {
+    text-align: center;
+    color: #999;
+    padding: 20px;
+    font-size: 13px;
+}
+
+/* RESPONSIVE */
+
+@media(max-width: 768px) {
+    .sidebar {
+        width: 75px;
+        padding: 20px 7px;
+    }
+
+    .logo {
+        font-size: 15px;
+        padding: 0;
+    }
+
+    .menu-title {
+        font-size: 8px;
+        margin-left: 3px;
+    }
+
+    .sidebar a {
+        font-size: 0;
+        text-align: center;
+        padding: 14px 3px;
+    }
+
+    .profile {
+        justify-content: center;
+    }
+
+    .profile > div:not(.avatar) {
+        display: none;
+    }
+
+    .main {
+        margin-left: 75px;
+        width: calc(100% - 75px);
+        padding: 15px;
+    }
+
+    .stats {
+        grid-template-columns: 1fr;
+    }
+
+    .hero h1 {
+        font-size: 22px;
+    }
+}
+</style>
 </head>
 
 <body>
 
-<header>
-    <h2>Plagiarism<span>Checker</span></h2>
-    <div>Powered by Copyleaks</div>
+<div class="app">
+
+<!-- SIDEBAR -->
+
+<aside class="sidebar">
+
+    <h2 class="logo">Write<span>Guard.</span></h2>
+
+    <p class="menu-title">WORKSPACE</p>
+
+    <a href="{{ url_for('dashboard') }}">▦ Dashboard</a>
+
+    <a href="{{ url_for('plagiarism') }}" class="active">
+        ✎ Plagiarism Checker
+    </a>
+
+    <a href="{{ url_for('ai_detector') }}">✧ AI Detector</a>
+
+    <a href="{{ url_for('grammar') }}">✓ Grammar Checker</a>
+
+    <a href="{{ url_for('writing_assistant') }}">
+        ✧ Writing Assistant
+    </a>
+
+    <p class="menu-title">MANAGEMENT</p>
+
+    <a href="{{ url_for('history') }}">▤ My Documents</a>
+
+    <a href="{{ url_for('history') }}">◷ Scan History</a>
+
+    <div class="profile">
+        <div class="avatar">WG</div>
+        <div>
+            <strong>My Account</strong>
+            <small>Free Plan</small>
+        </div>
+    </div>
+
+</aside>
+
+<!-- MAIN CONTENT -->
+
+<main class="main">
+
+<header class="topbar">
+    <div>
+        <h2>Plagiarism Checker</h2>
+        <p>Check your document originality.</p>
+    </div>
 </header>
 
 <section class="hero">
     <h1>Check Your Document</h1>
     <p>
-        Upload your document and check its similarity
-        against sources scanned by Copyleaks.
+        Upload your document and discover matching content
+        using Copyleaks plagiarism detection.
     </p>
 </section>
 
-<main class="container">
+<!-- FLASH MESSAGES -->
 
-    <!-- FLASH MESSAGES -->
-
-    {% with messages = get_flashed_messages() %}
-        {% if messages %}
-            {% for message in messages %}
-                <div class="message error">{{ message }}</div>
-            {% endfor %}
-        {% endif %}
-    {% endwith %}
-
-    <!-- UPLOAD CARD -->
-
-    <section class="card">
-
-        <form
-            action="{{ url_for('upload_file') }}"
-            method="POST"
-            enctype="multipart/form-data"
-            id="uploadForm"
-        >
-
-            <div class="upload-box">
-
-                <div class="upload-icon">📄</div>
-
-                <h3>Upload Your Document</h3>
-
-                <p>
-                    Supported formats: TXT, PDF and DOCX.
-                    Maximum file size: 10 MB.
-                </p>
-
-                <input
-                    type="file"
-                    name="document"
-                    id="fileInput"
-                    accept=".txt,.pdf,.docx"
-                    required
-                >
-
-                <p id="selectedFile">No file selected</p>
-
-                <button type="submit" id="submitButton">
-                    Check Plagiarism
-                </button>
-
-            </div>
-
-        </form>
-
-    </section>
-
-    <!-- SUBMISSION SUCCESS -->
-
-    {% if scan_submitted and scan_id %}
-
-    <section class="card processing" id="processingCard">
-
-        <div class="message success">
-            Document uploaded and submitted successfully!
-        </div>
-
-        <h3>Scanning Your Document</h3>
-
-        <div class="spinner" id="spinner"></div>
-
-        <p id="statusMessage">
-            Waiting for Copyleaks to complete the scan...
-        </p>
-
-        <p class="scan-id">
-            Scan ID: {{ scan_id }}
-        </p>
-
-    </section>
-
+{% with messages = get_flashed_messages() %}
+    {% if messages %}
+        {% for message in messages %}
+            <div class="message error">{{ message }}</div>
+        {% endfor %}
     {% endif %}
+{% endwith %}
 
-    <!-- SUBMISSION ERROR -->
+<!-- UPLOAD CARD -->
 
-    {% if submission_failed %}
+<section class="card">
 
-    <section class="card">
+    <h2>Upload Document</h2>
 
-        <div class="message error">
-            <h3>Submission Failed</h3>
-            <p>{{ error_message }}</p>
-        </div>
+    <p>Supported formats: TXT, PDF, DOCX | Maximum size: 10 MB</p>
 
-    </section>
+    <form action="{{ url_for('upload_file') }}"
+          method="POST"
+          enctype="multipart/form-data"
+          id="uploadForm">
 
-    {% endif %}
+        <div class="upload-box">
 
-    <!-- RESULT CARD -->
+            <div class="upload-icon">📄</div>
 
-    <section class="card hidden" id="resultCard">
+            <h3>Select Your Document</h3>
 
-        <div class="result-heading">
-            <h2>Plagiarism Report</h2>
-            <p id="resultScanId" class="scan-id"></p>
-        </div>
+            <p id="selectedFile">No file selected</p>
 
-        <div class="score">
-            <div class="score-number" id="plagiarismScore">0%</div>
-            <div class="score-label">
-                Overall Similarity Score
-            </div>
-        </div>
+            <input type="file"
+                   name="document"
+                   id="fileInput"
+                   accept=".txt,.pdf,.docx"
+                   required>
 
-        <div class="stats">
-
-            <div class="stat">
-                <h4>Total Words</h4>
-                <p id="totalWords">0</p>
-            </div>
-
-            <div class="stat">
-                <h4>Identical Words</h4>
-                <p id="identicalWords">0</p>
-            </div>
-
-            <div class="stat">
-                <h4>Minor Changed Words</h4>
-                <p id="minorChangedWords">0</p>
-            </div>
-
-            <div class="stat">
-                <h4>Related Meaning Words</h4>
-                <p id="relatedMeaningWords">0</p>
-            </div>
+            <button type="submit" id="submitButton">
+                Check Plagiarism
+            </button>
 
         </div>
 
-        <div class="sources">
-            <h3>Matched Sources</h3>
-            <div id="sourceList">No sources found.</div>
+    </form>
+
+</section>
+
+<!-- SUBMISSION STATUS -->
+
+{% if scan_submitted and scan_id %}
+
+<section class="card processing" id="processingCard">
+
+    <div class="message success">
+        Document submitted successfully!
+    </div>
+
+    <h3>Scanning Your Document...</h3>
+
+    <div class="spinner" id="spinner"></div>
+
+    <p id="statusMessage">
+        Waiting for Copyleaks results...
+    </p>
+
+    <p class="scan-id">
+        Scan ID: {{ scan_id }}
+    </p>
+
+</section>
+
+{% endif %}
+
+<!-- SUBMISSION ERROR -->
+
+{% if submission_failed %}
+
+<section class="card">
+
+    <div class="message error">
+        <h3>Submission Failed</h3>
+        <p>{{ error_message }}</p>
+    </div>
+
+</section>
+
+{% endif %}
+
+<!-- RESULT CARD -->
+
+<section class="card hidden" id="resultCard">
+
+    <h2>Plagiarism Report</h2>
+
+    <p id="resultScanId" class="scan-id"></p>
+
+    <div class="score">
+        <div class="score-number" id="plagiarismScore">0%</div>
+        <p>Overall Similarity Score</p>
+    </div>
+
+    <div class="stats">
+
+        <div class="stat">
+            <h4>Total Words</h4>
+            <p id="totalWords">0</p>
         </div>
 
-    </section>
+        <div class="stat">
+            <h4>Identical Words</h4>
+            <p id="identicalWords">0</p>
+        </div>
 
-</main>
+        <div class="stat">
+            <h4>Minor Changed Words</h4>
+            <p id="minorChangedWords">0</p>
+        </div>
+
+        <div class="stat">
+            <h4>Related Meaning Words</h4>
+            <p id="relatedMeaningWords">0</p>
+        </div>
+
+    </div>
+
+    <div class="sources">
+        <h3>Matched Sources</h3>
+        <div id="sourceList">No sources found.</div>
+    </div>
+
+</section>
 
 <footer>
-    Plagiarism Checker | Powered by Copyleaks API
+    WriteGuard | Powered by Copyleaks
 </footer>
 
-<!-- SCAN ID DATA FOR JAVASCRIPT -->
+</main>
+</div>
 
 <script type="application/json" id="scan-data">
-    {{ scan_id | default(none) | tojson }}
+{{ scan_id | default(none) | tojson }}
 </script>
 
 <script>
 
-    // ======================================
-    // FILE SELECTION
-    // ======================================
+// FILE SELECTION
 
-    const fileInput = document.getElementById("fileInput");
-    const selectedFile = document.getElementById("selectedFile");
-    const uploadForm = document.getElementById("uploadForm");
-    const submitButton = document.getElementById("submitButton");
+const fileInput = document.getElementById("fileInput");
+const selectedFile = document.getElementById("selectedFile");
 
-    fileInput.addEventListener("change", function () {
+fileInput.addEventListener("change", function() {
 
-        if (this.files.length > 0) {
-            selectedFile.textContent =
-                "Selected: " + this.files[0].name;
-        } else {
-            selectedFile.textContent = "No file selected";
-        }
+    if (this.files.length > 0) {
+        selectedFile.textContent =
+            "Selected: " + this.files[0].name;
+    }
 
-    });
+});
 
 
-    // ======================================
-    // FILE VALIDATION
-    // ======================================
+// FILE VALIDATION
 
-    uploadForm.addEventListener("submit", function (event) {
+document.getElementById("uploadForm").addEventListener(
+"submit", function(event) {
 
-        if (!fileInput.files.length) {
-            event.preventDefault();
-            alert("Please select a document.");
-            return;
-        }
+    if (!fileInput.files.length) {
+        event.preventDefault();
+        alert("Please select a file.");
+        return;
+    }
 
-        const file = fileInput.files[0];
-        const extension = file.name.split(".").pop().toLowerCase();
+    const file = fileInput.files[0];
+    const extension = file.name.split(".").pop().toLowerCase();
 
-        const allowed = ["txt", "pdf", "docx"];
+    if (!["txt", "pdf", "docx"].includes(extension)) {
+        event.preventDefault();
+        alert("Only TXT, PDF and DOCX are allowed.");
+        return;
+    }
 
-        if (!allowed.includes(extension)) {
-            event.preventDefault();
-            alert("Only TXT, PDF and DOCX files are allowed.");
-            return;
-        }
+    if (file.size > 10 * 1024 * 1024) {
+        event.preventDefault();
+        alert("File size must be below 10 MB.");
+        return;
+    }
 
-        if (file.size > 10 * 1024 * 1024) {
-            event.preventDefault();
-            alert("File size must be less than 10 MB.");
-            return;
-        }
+    document.getElementById("submitButton").disabled = true;
+    document.getElementById("submitButton").textContent = "Uploading...";
 
-        submitButton.disabled = true;
-        submitButton.textContent = "Uploading...";
+});
 
-    });
 
+// SCAN STATUS
 
-    // ======================================
-    // READ SCAN ID
-    // ======================================
+const scanId = JSON.parse(
+    document.getElementById("scan-data").textContent
+);
 
-    const scanId = JSON.parse(
-        document.getElementById("scan-data").textContent
-    );
+if (scanId) {
 
+    const processingCard = document.getElementById("processingCard");
+    const resultCard = document.getElementById("resultCard");
+    const statusMessage = document.getElementById("statusMessage");
+    const spinner = document.getElementById("spinner");
 
-    // ======================================
-    // SCAN STATUS AND RESULT POLLING
-    // ======================================
+    document.getElementById("resultScanId").textContent =
+        "Scan ID: " + scanId;
 
-    if (scanId) {
+    let checking = false;
+    let interval = null;
 
-        const processingCard =
-            document.getElementById("processingCard");
+    async function checkStatus() {
 
-        const resultCard =
-            document.getElementById("resultCard");
+        if (checking) return;
 
-        const statusMessage =
-            document.getElementById("statusMessage");
+        checking = true;
 
-        const spinner =
-            document.getElementById("spinner");
+        try {
 
-        document.getElementById("resultScanId").textContent =
-            "Scan ID: " + scanId;
-
-        let pollingInterval = null;
-        let isChecking = false;
-
-
-        async function checkScanStatus() {
-
-            if (isChecking) return;
-
-            isChecking = true;
-
-            try {
-
-                const response = await fetch(
-                    "/scan-status/" + encodeURIComponent(scanId),
-                    {
-                        method: "GET",
-                        headers: {
-                            "Accept": "application/json"
-                        }
-                    }
-                );
-
-                const data = await response.json();
-
-                if (!response.ok) {
-                    throw new Error(
-                        data.error || "Could not check scan status."
-                    );
-                }
-
-
-                // SCAN PROCESSING
-
-                if (
-                    data.status === "processing" ||
-                    data.status === "creditschecked" ||
-                    data.status === "indexed"
-                ) {
-
-                    statusMessage.textContent =
-                        data.message || "Scan is processing...";
-
-                    return;
-                }
-
-
-                // SCAN ERROR
-
-                if (data.status === "error") {
-
-                    spinner.classList.add("hidden");
-
-                    statusMessage.textContent =
-                        data.message || "Copyleaks scan failed.";
-
-                    clearInterval(pollingInterval);
-
-                    return;
-                }
-
-
-                // SCAN COMPLETED
-
-                if (data.status === "completed") {
-
-                    spinner.classList.add("hidden");
-
-                    statusMessage.textContent =
-                        "Scan completed successfully!";
-
-                    processingCard.classList.add("hidden");
-                    resultCard.classList.remove("hidden");
-
-                    displayResults(data);
-
-                    clearInterval(pollingInterval);
-
-                }
-
-            } catch (error) {
-
-                statusMessage.textContent =
-                    "Checking scan status... " + error.message;
-
-            } finally {
-
-                isChecking = false;
-
-            }
-
-        }
-
-
-        // ======================================
-        // DISPLAY RESULTS
-        // ======================================
-
-        function displayResults(data) {
-
-            const score = Number(
-                data.plagiarism_percentage ?? 0
+            const response = await fetch(
+                "/scan-status/" + encodeURIComponent(scanId)
             );
 
-            document.getElementById("plagiarismScore").textContent =
-                score.toFixed(2) + "%";
+            const data = await response.json();
 
-            document.getElementById("totalWords").textContent =
-                data.total_words ?? 0;
+            if (!response.ok) {
+                throw new Error(data.message || "Status unavailable");
+            }
 
-            document.getElementById("identicalWords").textContent =
-                data.identical_words ?? 0;
+            if (data.status === "completed") {
 
-            document.getElementById("minorChangedWords").textContent =
-                data.minor_changed_words ?? 0;
+                clearInterval(interval);
 
-            document.getElementById("relatedMeaningWords").textContent =
-                data.related_meaning_words ?? 0;
+                processingCard.classList.add("hidden");
+                resultCard.classList.remove("hidden");
 
+                displayResults(data);
 
-            const sourceList =
-                document.getElementById("sourceList");
+            } else if (data.status === "error") {
 
-            sourceList.replaceChildren();
+                clearInterval(interval);
+                spinner.classList.add("hidden");
 
-            const sources = Array.isArray(data.sources)
-                ? data.sources
-                : [];
+                statusMessage.textContent =
+                    "Copyleaks scan failed. Please check the server.";
 
+            } else {
 
-            if (sources.length === 0) {
-
-                sourceList.textContent =
-                    "No matched sources found.";
-
-                return;
+                statusMessage.textContent =
+                    "Copyleaks scan is processing...";
 
             }
 
+        } catch (error) {
 
-            sources.forEach(function (source) {
+            statusMessage.textContent =
+                "Waiting for scan result...";
 
-                const item = document.createElement("div");
-                item.className = "source-item";
+        } finally {
 
-                const title = document.createElement("h4");
-                title.textContent =
-                    source.title || "Unknown Source";
-
-                const category = document.createElement("p");
-                category.textContent =
-                    "Category: " + (source.category || "Unknown");
-
-                const matchedWords = document.createElement("p");
-                matchedWords.textContent =
-                    "Matched Words: " + (source.matched_words ?? 0);
-
-                item.appendChild(title);
-                item.appendChild(category);
-                item.appendChild(matchedWords);
-
-
-                if (source.url) {
-
-                    try {
-
-                        const parsedUrl = new URL(source.url);
-
-                        if (
-                            parsedUrl.protocol === "https:" ||
-                            parsedUrl.protocol === "http:"
-                        ) {
-
-                            const link = document.createElement("a");
-
-                            link.href = parsedUrl.href;
-                            link.textContent = "View Source";
-                            link.target = "_blank";
-                            link.rel = "noopener noreferrer";
-
-                            item.appendChild(link);
-
-                        }
-
-                    } catch (error) {
-
-                        console.warn("Invalid source URL");
-
-                    }
-
-                }
-
-                sourceList.appendChild(item);
-
-            });
+            checking = false;
 
         }
 
+    }
 
-        // ======================================
-        // START AUTOMATIC STATUS CHECK
-        // ======================================
 
-        checkScanStatus();
+    // DISPLAY RESULT
 
-        pollingInterval = setInterval(
-            checkScanStatus,
-            5000
-        );
+    function displayResults(data) {
+
+        const score = Number(data.plagiarism_percentage ?? 0);
+
+        document.getElementById("plagiarismScore").textContent =
+            score.toFixed(2) + "%";
+
+        document.getElementById("totalWords").textContent =
+            data.total_words ?? 0;
+
+        document.getElementById("identicalWords").textContent =
+            data.identical_words ?? 0;
+
+        document.getElementById("minorChangedWords").textContent =
+            data.minor_changed_words ?? 0;
+
+        document.getElementById("relatedMeaningWords").textContent =
+            data.related_meaning_words ?? 0;
+
+        const sourceList = document.getElementById("sourceList");
+        sourceList.replaceChildren();
+
+        const sources = Array.isArray(data.sources) ? data.sources : [];
+
+        if (sources.length === 0) {
+            sourceList.textContent = "No matched sources found.";
+            return;
+        }
+
+        sources.forEach(function(source) {
+
+            const item = document.createElement("div");
+            item.className = "source-item";
+
+            const title = document.createElement("h4");
+            title.textContent = source.title || "Unknown Source";
+
+            const words = document.createElement("p");
+            words.textContent =
+                "Matched Words: " + (source.matched_words ?? 0);
+
+            item.appendChild(title);
+            item.appendChild(words);
+
+            if (source.url) {
+
+                try {
+
+                    const parsed = new URL(source.url);
+
+                    if (["https:", "http:"].includes(parsed.protocol)) {
+
+                        const link = document.createElement("a");
+
+                        link.href = parsed.href;
+                        link.textContent = "View Source";
+                        link.target = "_blank";
+                        link.rel = "noopener noreferrer";
+
+                        item.appendChild(link);
+
+                    }
+
+                } catch (error) {
+                    console.log("Invalid source URL");
+                }
+
+            }
+
+            sourceList.appendChild(item);
+
+        });
 
     }
+
+    checkStatus();
+
+    interval = setInterval(checkStatus, 5000);
+
+}
 
 </script>
 

@@ -1,0 +1,17 @@
+WRITEGUARD PLAGIARISM TEST DOCUMENT
+==================================
+
+Purpose:
+This document is created only to test the file-upload and plagiarism-checking workflow in the WriteGuard project.
+
+SECTION 1: ORIGINAL SAMPLE PARAGRAPH
+Technology has changed the way students learn and share information. Online libraries, digital classrooms, and educational websites make it easier to find learning materials. However, students should use these resources responsibly by writing in their own words and giving credit to the original authors.
+
+SECTION 2: REPEATED PARAGRAPH FOR TESTING
+Technology has changed the way students learn and share information. Online libraries, digital classrooms, and educational websites make it easier to find learning materials. However, students should use these resources responsibly by writing in their own words and giving credit to the original authors.
+
+SECTION 3: ADDITIONAL SAMPLE
+Plagiarism means presenting another person's words, ideas, or work as one's own without proper acknowledgement. A good academic report should clearly identify quotations, cite the sources used, and distinguish the writer's own analysis from information taken from other materials.
+
+NOTE:
+The repeated paragraph is intentionally included so you can test whether your application detects matching text within a document. An external plagiarism service may or may not report this as web plagiarism because the repeated text is inside this test file and is not necessarily published online.

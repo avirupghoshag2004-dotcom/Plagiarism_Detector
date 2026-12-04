@@ -1,0 +1,152 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WriteGuard | Dashboard</title>
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+<div class="app">
+
+   <aside class="sidebar">
+
+    <h2 class="logo">Write<span>Guard.</span></h2>
+
+    <p class="menu-title">WORKSPACE</p>
+
+    <a href="{{ url_for('dashboard') }}"
+       class="{% if request.endpoint == 'dashboard' %}active{% endif %}">
+       ▦ Dashboard
+    </a>
+
+    <a href="{{ url_for('plagiarism') }}"
+       class="{% if request.endpoint == 'plagiarism' %}active{% endif %}">
+       ✎ Plagiarism Checker
+    </a>
+
+    <a href="{{ url_for('ai_detector') }}"
+       class="{% if request.endpoint == 'ai_detector' %}active{% endif %}">
+       ✧ AI Detector
+    </a>
+
+    <a href="{{ url_for('grammar') }}"
+       class="{% if request.endpoint == 'grammar' %}active{% endif %}">
+       ✓ Grammar Checker
+    </a>
+
+    <a href="{{ url_for('writing_assistant') }}"
+       class="{% if request.endpoint == 'writing_assistant' %}active{% endif %}">
+       ✧ Writing Assistant
+    </a>
+
+    <p class="menu-title">MANAGEMENT</p>
+
+    <a href="{{ url_for('history') }}"
+       class="{% if request.endpoint == 'history' %}active{% endif %}">
+       ▤ My Documents
+    </a>
+
+    <a href="{{ url_for('history') }}">
+       ◷ Scan History
+    </a>
+
+    <div class="profile">
+        <div class="avatar">WG</div>
+        <div>
+            <strong>My Account</strong>
+            <small>Free Plan</small>
+        </div>
+    </div>
+
+</aside>
+    <main class="main">
+
+        <header class="topbar">
+            <div>
+                <h2>Dashboard</h2>
+                <p>Welcome to your writing workspace.</p>
+            </div>
+            <button class="new-btn">+ New Document</button>
+        </header>
+
+        <section class="welcome">
+            <h1>Write better. Write confidently.</h1>
+            <p>Your all-in-one writing and originality workspace.</p>
+        </section>
+
+        <section class="stats">
+
+            <div class="stat-card">
+                <span>Total Documents</span>
+                <h2>0</h2>
+                <small>Documents uploaded</small>
+            </div>
+
+            <div class="stat-card">
+                <span>Plagiarism Scans</span>
+                <h2>0</h2>
+                <small>Total scans performed</small>
+            </div>
+
+            <div class="stat-card">
+                <span>Grammar Checks</span>
+                <h2>0</h2>
+                <small>Writing improvements</small>
+            </div>
+
+            <div class="stat-card">
+                <span>AI Detection</span>
+                <h2>0</h2>
+                <small>Documents checked</small>
+            </div>
+
+        </section>
+
+        <h2 class="section-title">Writing Tools</h2>
+
+        <section class="tools">
+
+            <div class="tool-card">
+                <div class="tool-icon">📄</div>
+                <h3>Plagiarism Checker</h3>
+                <p>Check your documents for matching content and sources.</p>
+                <button>Check Originality →</button>
+            </div>
+
+            <div class="tool-card">
+                <div class="tool-icon">✧</div>
+                <h3>AI Detector</h3>
+                <p>Analyze text for patterns associated with AI-generated content.</p>
+                <button>Detect AI →</button>
+            </div>
+
+            <div class="tool-card">
+                <div class="tool-icon">✓</div>
+                <h3>Grammar Checker</h3>
+                <p>Improve grammar, spelling and punctuation.</p>
+                <button>Check Grammar →</button>
+            </div>
+
+            <div class="tool-card">
+                <div class="tool-icon">✎</div>
+                <h3>Writing Assistant</h3>
+                <p>Rewrite, summarize and improve your writing.</p>
+                <button>Start Writing →</button>
+            </div>
+
+        </section>
+
+        <section class="recent">
+            <h2>Recent Documents</h2>
+            <p>Your recent documents and scan results will appear here.</p>
+        </section>
+
+    </main>
+</div>
+
+</body>
+</html>
