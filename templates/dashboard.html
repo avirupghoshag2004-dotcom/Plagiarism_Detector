@@ -2,151 +2,586 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>WriteGuard | Dashboard</title>
-    <link rel="stylesheet"
-          href="{{ url_for('static', filename='css/style.css') }}">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>WriteGuard | Dashboard</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background: #f4f6fb;
+    color: #20263a;
+}
+
+.sidebar {
+    position: fixed;
+    width: 250px;
+    height: 100vh;
+    background: #172033;
+    color: white;
+    padding: 30px 20px;
+}
+
+.logo {
+    font-size: 25px;
+    margin-bottom: 45px;
+}
+
+.logo span {
+    color: #6c8cff;
+}
+
+.menu-title {
+    font-size: 11px;
+    color: #9ba8c0;
+    margin: 20px 0 12px;
+}
+
+.sidebar a {
+    display: block;
+    color: #d5dbea;
+    text-decoration: none;
+    padding: 14px;
+    margin: 7px 0;
+    border-radius: 8px;
+}
+
+.sidebar a:hover,
+.sidebar a.active {
+    background: #293957;
+    color: white;
+}
+
+.main {
+    margin-left: 250px;
+    padding: 35px;
+}
+
+.topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    flex-wrap: wrap;
+    margin-bottom: 35px;
+}
+
+.topbar p {
+    color: #7c879d;
+    margin-top: 8px;
+}
+
+.profile {
+    background: white;
+    padding: 13px 18px;
+    border-radius: 10px;
+}
+
+.welcome {
+    background: linear-gradient(120deg, #3457d5, #7189ff);
+    color: white;
+    padding: 30px;
+    border-radius: 15px;
+    margin-bottom: 28px;
+}
+
+.welcome h2 {
+    font-size: 25px;
+    margin-bottom: 10px;
+}
+
+.welcome p {
+    line-height: 1.6;
+    opacity: .9;
+}
+
+.btn {
+    display: inline-block;
+    margin-top: 20px;
+    background: white;
+    color: #3457d5;
+    padding: 12px 20px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.cards {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 18px;
+    margin-bottom: 30px;
+}
+
+.card {
+    background: white;
+    padding: 23px;
+    border-radius: 13px;
+    box-shadow: 0 4px 18px rgba(0,0,0,.03);
+}
+
+.card h4 {
+    font-size: 13px;
+    color: #7c879d;
+    font-weight: normal;
+    margin-bottom: 15px;
+}
+
+.card h2 {
+    font-size: 30px;
+}
+
+.card p {
+    font-size: 12px;
+    color: #8b95a8;
+    margin-top: 9px;
+}
+
+.section {
+    background: white;
+    padding: 25px;
+    border-radius: 13px;
+    margin-bottom: 25px;
+}
+
+.section-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+.section-header h2 {
+    font-size: 19px;
+}
+
+.section-header a {
+    color: #5275ed;
+    text-decoration: none;
+    font-size: 13px;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 550px;
+}
+
+th, td {
+    padding: 16px 12px;
+    text-align: left;
+    border-bottom: 1px solid #edf0f5;
+    font-size: 13px;
+}
+
+th {
+    color: #7c879d;
+    font-weight: normal;
+}
+
+td {
+    color: #34415b;
+}
+
+.status {
+    display: inline-block;
+    padding: 7px 11px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: bold;
+    text-transform: capitalize;
+}
+
+.status.completed {
+    background: #dcf8e8;
+    color: #187544;
+}
+
+.status.pending {
+    background: #fff2cf;
+    color: #956500;
+}
+
+.status.error {
+    background: #ffe2e2;
+    color: #b42318;
+}
+
+.report-link {
+    color: #5275ed;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.empty {
+    text-align: center;
+    padding: 35px 10px;
+    color: #7c879d;
+    line-height: 1.7;
+}
+
+.tools {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+}
+
+.tool-card {
+    background: #f8faff;
+    border: 1px solid #edf0f5;
+    padding: 22px;
+    border-radius: 12px;
+}
+
+.tool-card h3 {
+    font-size: 16px;
+    margin-bottom: 10px;
+}
+
+.tool-card p {
+    color: #7c879d;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.tool-card a {
+    display: inline-block;
+    margin-top: 17px;
+    color: #5275ed;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: bold;
+}
+
+.footer {
+    color: #8b95a8;
+    font-size: 12px;
+    text-align: center;
+    margin-top: 25px;
+}
+
+.table-wrap {
+    overflow-x: auto;
+}
+
+@media(max-width: 1100px) {
+    .cards {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .tools {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media(max-width: 850px) {
+    .sidebar {
+        position: relative;
+        width: 100%;
+        height: auto;
+    }
+
+    .main {
+        margin-left: 0;
+        padding: 20px;
+    }
+}
+
+@media(max-width: 550px) {
+    .cards,
+    .tools {
+        grid-template-columns: 1fr;
+    }
+
+    .welcome h2 {
+        font-size: 21px;
+    }
+}
+</style>
 </head>
+
 <body>
 
-<div class="app">
-
-   <aside class="sidebar">
+<aside class="sidebar">
 
     <h2 class="logo">Write<span>Guard.</span></h2>
 
     <p class="menu-title">WORKSPACE</p>
 
-    <a href="{{ url_for('dashboard') }}"
-       class="{% if request.endpoint == 'dashboard' %}active{% endif %}">
-       ▦ Dashboard
+    <a href="{{ url_for('dashboard') }}" class="active">
+        ▦ Dashboard
     </a>
 
-    <a href="{{ url_for('plagiarism') }}"
-       class="{% if request.endpoint == 'plagiarism' %}active{% endif %}">
-       ✎ Plagiarism Checker
+    <a href="{{ url_for('plagiarism') }}">
+        ✎ Plagiarism Checker
     </a>
 
-    <a href="{{ url_for('ai_detector') }}"
-       class="{% if request.endpoint == 'ai_detector' %}active{% endif %}">
-       ✧ AI Detector
-    </a>
-
-    <a href="{{ url_for('grammar') }}"
-       class="{% if request.endpoint == 'grammar' %}active{% endif %}">
-       ✓ Grammar Checker
-    </a>
-
-    <a href="{{ url_for('writing_assistant') }}"
-       class="{% if request.endpoint == 'writing_assistant' %}active{% endif %}">
-       ✧ Writing Assistant
-    </a>
-
-    <p class="menu-title">MANAGEMENT</p>
-
-    <a href="{{ url_for('history') }}"
-       class="{% if request.endpoint == 'history' %}active{% endif %}">
-       ▤ My Documents
+    <a href="{{ url_for('grammar') }}">
+        ✓ Grammar Checker
     </a>
 
     <a href="{{ url_for('history') }}">
-       ◷ Scan History
+        ◷ Scan History
     </a>
 
-    <div class="profile">
-        <div class="avatar">WG</div>
-        <div>
-            <strong>My Account</strong>
-            <small>Free Plan</small>
-        </div>
-    </div>
+    <p class="menu-title">TOOLS</p>
+
+    <a href="{{ url_for('ai_detector') }}">
+        ✧ AI Detector
+    </a>
+
+    <a href="{{ url_for('writing_assistant') }}">
+        ✍ Writing Assistant
+    </a>
 
 </aside>
-    <main class="main">
 
-        <header class="topbar">
-            <div>
-                <h2>Dashboard</h2>
-                <p>Welcome to your writing workspace.</p>
-            </div>
-            <button class="new-btn">+ New Document</button>
-        </header>
 
-        <section class="welcome">
-            <h1>Write better. Write confidently.</h1>
-            <p>Your all-in-one writing and originality workspace.</p>
-        </section>
+<main class="main">
 
-        <section class="stats">
+    <header class="topbar">
 
-            <div class="stat-card">
-                <span>Total Documents</span>
-                <h2>0</h2>
-                <small>Documents uploaded</small>
-            </div>
+        <div>
+            <h1>Dashboard</h1>
+            <p>Welcome to your WriteGuard workspace</p>
+        </div>
 
-            <div class="stat-card">
-                <span>Plagiarism Scans</span>
-                <h2>0</h2>
-                <small>Total scans performed</small>
-            </div>
+        <div class="profile">
+            WriteGuard User
+        </div>
 
-            <div class="stat-card">
-                <span>Grammar Checks</span>
-                <h2>0</h2>
-                <small>Writing improvements</small>
-            </div>
+    </header>
 
-            <div class="stat-card">
-                <span>AI Detection</span>
-                <h2>0</h2>
-                <small>Documents checked</small>
-            </div>
 
-        </section>
+    <!-- WELCOME SECTION -->
 
-        <h2 class="section-title">Writing Tools</h2>
+    <section class="welcome">
 
-        <section class="tools">
+        <h2>Protect Your Writing with WriteGuard</h2>
 
-            <div class="tool-card">
-                <div class="tool-icon">📄</div>
-                <h3>Plagiarism Checker</h3>
-                <p>Check your documents for matching content and sources.</p>
-                <button>Check Originality →</button>
-            </div>
+        <p>
+            Check plagiarism, identify grammar mistakes and
+            improve your document quality from one place.
+        </p>
 
-            <div class="tool-card">
-                <div class="tool-icon">✧</div>
-                <h3>AI Detector</h3>
-                <p>Analyze text for patterns associated with AI-generated content.</p>
-                <button>Detect AI →</button>
-            </div>
+        <a href="{{ url_for('plagiarism') }}" class="btn">
+            Start New Scan →
+        </a>
 
-            <div class="tool-card">
-                <div class="tool-icon">✓</div>
-                <h3>Grammar Checker</h3>
-                <p>Improve grammar, spelling and punctuation.</p>
-                <button>Check Grammar →</button>
-            </div>
+    </section>
 
-            <div class="tool-card">
-                <div class="tool-icon">✎</div>
-                <h3>Writing Assistant</h3>
-                <p>Rewrite, summarize and improve your writing.</p>
-                <button>Start Writing →</button>
-            </div>
 
-        </section>
+    <!-- STATISTICS -->
 
-        <section class="recent">
+    <section class="cards">
+
+        <div class="card">
+            <h4>Total Scans</h4>
+            <h2>{{ total_scans|default(0) }}</h2>
+            <p>All uploaded documents</p>
+        </div>
+
+        <div class="card">
+            <h4>Completed Scans</h4>
+            <h2>{{ completed_scans|default(0) }}</h2>
+            <p>Successfully processed</p>
+        </div>
+
+        <div class="card">
+            <h4>Pending Scans</h4>
+            <h2>{{ pending_scans|default(0) }}</h2>
+            <p>Currently processing</p>
+        </div>
+
+        <div class="card">
+            <h4>Grammar Checks</h4>
+            <h2>{{ grammar_checks|default(0) }}</h2>
+            <p>Grammar checking activity</p>
+        </div>
+
+    </section>
+
+
+    <!-- RECENT DOCUMENTS -->
+
+    <section class="section">
+
+        <div class="section-header">
+
             <h2>Recent Documents</h2>
-            <p>Your recent documents and scan results will appear here.</p>
-        </section>
 
-    </main>
-</div>
+            <a href="{{ url_for('history') }}">
+                View All →
+            </a>
+
+        </div>
+
+        {% if documents %}
+
+        <div class="table-wrap">
+
+            <table>
+
+                <thead>
+                    <tr>
+                        <th>Document Name</th>
+                        <th>Status</th>
+                        <th>Plagiarism</th>
+                        <th>Words</th>
+                        <th>Report</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    {% for document in documents[:8] %}
+
+                    <tr>
+
+                        <td>
+                            {{ document.get('document_name', 'Unknown') }}
+                        </td>
+
+                        <td>
+                            {% set current_status = document.get('status', 'pending') %}
+
+                            <span class="status {{ current_status }}">
+                                {{ current_status }}
+                            </span>
+                        </td>
+
+                        <td>
+                            {% if document.get('plagiarism_percentage') is not none %}
+                                {{ "%.2f"|format(document.get('plagiarism_percentage')|float) }}%
+                            {% else %}
+                                N/A
+                            {% endif %}
+                        </td>
+
+                        <td>
+                            {{ document.get('total_words', 0) }}
+                        </td>
+
+                        <td>
+                            {% if document.get('scan_id') %}
+                                <a
+                                    class="report-link"
+                                    href="{{ url_for('report', scan_id=document.get('scan_id')) }}"
+                                >
+                                    View
+                                </a>
+                            {% else %}
+                                N/A
+                            {% endif %}
+                        </td>
+
+                    </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+        {% else %}
+
+        <div class="empty">
+
+            <h3>No Documents Yet</h3>
+
+            <p>
+                You have not uploaded any documents.
+                Start your first plagiarism scan.
+            </p>
+
+            <a href="{{ url_for('plagiarism') }}" class="report-link">
+                Upload Document →
+            </a>
+
+        </div>
+
+        {% endif %}
+
+    </section>
+
+
+    <!-- TOOLS -->
+
+    <section class="section">
+
+        <div class="section-header">
+            <h2>Available Tools</h2>
+        </div>
+
+        <div class="tools">
+
+            <div class="tool-card">
+
+                <h3>Plagiarism Checker</h3>
+
+                <p>
+                    Check your document against online sources
+                    using Copyleaks.
+                </p>
+
+                <a href="{{ url_for('plagiarism') }}">
+                    Open Checker →
+                </a>
+
+            </div>
+
+
+            <div class="tool-card">
+
+                <h3>Grammar Checker</h3>
+
+                <p>
+                    Identify grammar and spelling mistakes
+                    in your writing.
+                </p>
+
+                <a href="{{ url_for('grammar') }}">
+                    Open Grammar Checker →
+                </a>
+
+            </div>
+
+
+            <div class="tool-card">
+
+                <h3>AI Detector</h3>
+
+                <p>
+                    Access the AI detection section of
+                    your WriteGuard application.
+                </p>
+
+                <a href="{{ url_for('ai_detector') }}">
+                    Open AI Detector →
+                </a>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <div class="footer">
+        © 2026 WriteGuard. All rights reserved.
+    </div>
+
+</main>
 
 </body>
 </html>

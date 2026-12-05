@@ -1,0 +1,408 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>WriteGuard | Scan History</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background: #f4f6fb;
+    color: #20263a;
+}
+
+.sidebar {
+    position: fixed;
+    width: 250px;
+    height: 100vh;
+    background: #172033;
+    color: white;
+    padding: 30px 20px;
+}
+
+.logo {
+    font-size: 25px;
+    margin-bottom: 45px;
+}
+
+.logo span {
+    color: #6c8cff;
+}
+
+.menu-title {
+    font-size: 11px;
+    color: #9ba8c0;
+    margin: 20px 0 12px;
+}
+
+.sidebar a {
+    display: block;
+    color: #d5dbea;
+    text-decoration: none;
+    padding: 14px;
+    margin: 7px 0;
+    border-radius: 8px;
+}
+
+.sidebar a:hover,
+.sidebar a.active {
+    background: #293957;
+    color: white;
+}
+
+.main {
+    margin-left: 250px;
+    padding: 35px;
+}
+
+.topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-bottom: 30px;
+}
+
+.topbar p {
+    color: #7c879d;
+    margin-top: 8px;
+}
+
+.profile {
+    background: white;
+    padding: 13px 18px;
+    border-radius: 10px;
+}
+
+.summary {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+    margin-bottom: 25px;
+}
+
+.card {
+    background: white;
+    padding: 23px;
+    border-radius: 13px;
+}
+
+.card h4 {
+    color: #7c879d;
+    font-size: 13px;
+    font-weight: normal;
+    margin-bottom: 13px;
+}
+
+.card h2 {
+    font-size: 29px;
+}
+
+.section {
+    background: white;
+    padding: 25px;
+    border-radius: 13px;
+}
+
+.section-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-bottom: 22px;
+}
+
+.section-header h2 {
+    font-size: 19px;
+}
+
+.btn {
+    display: inline-block;
+    background: #5275ed;
+    color: white;
+    padding: 11px 16px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-size: 13px;
+}
+
+.table-wrap {
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 650px;
+}
+
+th, td {
+    padding: 16px 12px;
+    border-bottom: 1px solid #edf0f5;
+    text-align: left;
+    font-size: 13px;
+}
+
+th {
+    color: #7c879d;
+    font-weight: normal;
+}
+
+.status {
+    display: inline-block;
+    padding: 7px 11px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: bold;
+    text-transform: capitalize;
+}
+
+.status.completed {
+    background: #dcf8e8;
+    color: #187544;
+}
+
+.status.pending {
+    background: #fff2cf;
+    color: #956500;
+}
+
+.status.error {
+    background: #ffe2e2;
+    color: #b42318;
+}
+
+.report-link {
+    color: #5275ed;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.empty {
+    text-align: center;
+    padding: 45px 10px;
+    color: #7c879d;
+    line-height: 1.8;
+}
+
+.footer {
+    text-align: center;
+    color: #8b95a8;
+    font-size: 12px;
+    margin-top: 25px;
+}
+
+@media(max-width: 850px) {
+    .sidebar {
+        position: relative;
+        width: 100%;
+        height: auto;
+    }
+
+    .main {
+        margin-left: 0;
+        padding: 20px;
+    }
+}
+
+@media(max-width: 600px) {
+    .summary {
+        grid-template-columns: 1fr;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<aside class="sidebar">
+
+    <h2 class="logo">Write<span>Guard.</span></h2>
+
+    <p class="menu-title">WORKSPACE</p>
+
+    <a href="{{ url_for('dashboard') }}">▦ Dashboard</a>
+
+    <a href="{{ url_for('plagiarism') }}">✎ Plagiarism Checker</a>
+
+    <a href="{{ url_for('grammar') }}">✓ Grammar Checker</a>
+
+    <a href="{{ url_for('history') }}" class="active">◷ Scan History</a>
+
+    <p class="menu-title">TOOLS</p>
+
+    <a href="{{ url_for('ai_detector') }}">✧ AI Detector</a>
+
+    <a href="{{ url_for('writing_assistant') }}">✍ Writing Assistant</a>
+
+</aside>
+
+
+<main class="main">
+
+    <header class="topbar">
+
+        <div>
+            <h1>Scan History</h1>
+            <p>View all your previous document scans</p>
+        </div>
+
+        <div class="profile">WriteGuard User</div>
+
+    </header>
+
+
+    <section class="summary">
+
+        <div class="card">
+            <h4>Total Documents</h4>
+            <h2>{{ documents|length }}</h2>
+        </div>
+
+        <div class="card">
+            <h4>Completed Scans</h4>
+            <h2>
+                {{ documents|selectattr('status', 'equalto', 'completed')|list|length }}
+            </h2>
+        </div>
+
+        <div class="card">
+            <h4>Pending Scans</h4>
+            <h2>
+                {{ documents|selectattr('status', 'equalto', 'pending')|list|length }}
+            </h2>
+        </div>
+
+    </section>
+
+
+    <section class="section">
+
+        <div class="section-header">
+
+            <h2>All Documents</h2>
+
+            <a href="{{ url_for('plagiarism') }}" class="btn">
+                + New Scan
+            </a>
+
+        </div>
+
+
+        {% if documents %}
+
+        <div class="table-wrap">
+
+            <table>
+
+                <thead>
+                    <tr>
+                        <th>Document Name</th>
+                        <th>Scan Status</th>
+                        <th>Plagiarism Score</th>
+                        <th>Total Words</th>
+                        <th>Created At</th>
+                        <th>Report</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    {% for document in documents %}
+
+                    <tr>
+
+                        <td>
+                            {{ document.get('document_name', 'Unknown') }}
+                        </td>
+
+                        <td>
+                            {% set current_status = document.get('status', 'pending') %}
+
+                            <span class="status {{ current_status }}">
+                                {{ current_status }}
+                            </span>
+                        </td>
+
+                        <td>
+                            {% if document.get('plagiarism_percentage') is not none %}
+                                {{ "%.2f"|format(document.get('plagiarism_percentage')|float) }}%
+                            {% else %}
+                                N/A
+                            {% endif %}
+                        </td>
+
+                        <td>
+                            {{ document.get('total_words', 0) }}
+                        </td>
+
+                        <td>
+                            {{ document.get('created_at', 'Unknown') }}
+                        </td>
+
+                        <td>
+                            {% if document.get('scan_id') %}
+
+                                <a
+                                    class="report-link"
+                                    href="{{ url_for('report', scan_id=document.get('scan_id')) }}"
+                                >
+                                    View Report
+                                </a>
+
+                            {% else %}
+                                N/A
+                            {% endif %}
+                        </td>
+
+                    </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+        {% else %}
+
+        <div class="empty">
+
+            <h3>No Scan History Found</h3>
+
+            <p>
+                You have not scanned any documents yet.
+                Upload your first document to get started.
+            </p>
+
+            <a href="{{ url_for('plagiarism') }}" class="report-link">
+                Start Your First Scan →
+            </a>
+
+        </div>
+
+        {% endif %}
+
+    </section>
+
+
+    <div class="footer">
+        © 2026 WriteGuard. All rights reserved.
+    </div>
+
+</main>
+
+</body>
+</html>

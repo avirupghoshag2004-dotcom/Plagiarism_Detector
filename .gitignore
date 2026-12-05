@@ -1,0 +1,35 @@
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+
+# Python cache
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Virtual environment
+venv/
+.venv/
+env/
+
+# Uploaded documents
+documents/*
+!documents/.gitkeep
+
+# Scan results and private reports
+scan_results/*
+!scan_results/.gitkeep
+
+# Temporary files
+*.tmp
+*.log
+
+# Editor settings
+.vscode/
+
+# Operating system files
+.DS_Store
+Thumbs.db
+desktop.ini

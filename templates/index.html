@@ -2,391 +2,258 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>WriteGuard | Plagiarism Checker</title>
-
-<style>
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-    font-family: Arial, sans-serif;
-}
-
-body {
-    background: #f4f5fb;
-    color: #20243a;
-}
-
-/* LAYOUT */
-
-.app {
-    display: flex;
-    min-height: 100vh;
-}
-
-/* SIDEBAR */
-
-.sidebar {
-    width: 260px;
-    background: #151525;
-    color: white;
-    padding: 25px 18px;
-    position: fixed;
-    height: 100vh;
-    display: flex;
-    flex-direction: column;
-}
-
-.logo {
-    font-size: 27px;
-    margin-bottom: 40px;
-    padding-left: 10px;
-}
-
-.logo span {
-    color: #8066ff;
-}
-
-.menu-title {
-    color: #77778f;
-    font-size: 11px;
-    margin: 18px 0 12px 12px;
-    letter-spacing: 1px;
-}
-
-.sidebar a {
-    display: block;
-    color: #b8b8cc;
-    text-decoration: none;
-    padding: 13px 15px;
-    margin: 4px 0;
-    border-radius: 9px;
-    font-size: 14px;
-    transition: .3s;
-}
-
-.sidebar a:hover {
-    background: #25253d;
-    color: white;
-}
-
-.sidebar a.active {
-    background: #6c5ce7;
-    color: white;
-}
-
-.profile {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    margin-top: auto;
-    padding: 15px 10px;
-    border-top: 1px solid #303047;
-}
-
-.avatar {
-    width: 40px;
-    height: 40px;
-    background: #6c5ce7;
-    border-radius: 50%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-weight: bold;
-}
-
-.profile strong {
-    display: block;
-    font-size: 13px;
-}
-
-.profile small {
-    color: #9292aa;
-    font-size: 11px;
-}
-
-/* MAIN */
-
-.main {
-    margin-left: 260px;
-    width: calc(100% - 260px);
-    padding: 30px;
-}
-
-.topbar {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    margin-bottom: 35px;
-}
-
-.topbar h2 {
-    font-size: 24px;
-}
-
-.topbar p {
-    color: #777;
-    margin-top: 7px;
-}
-
-/* HERO */
-
-.hero {
-    background: linear-gradient(120deg, #6c5ce7, #4659d9);
-    padding: 35px;
-    border-radius: 15px;
-    color: white;
-    margin-bottom: 30px;
-}
-
-.hero h1 {
-    font-size: 28px;
-    margin-bottom: 10px;
-}
-
-.hero p {
-    color: #e6e4ff;
-    line-height: 1.6;
-}
-
-/* CARD */
-
-.card {
-    background: white;
-    padding: 30px;
-    border-radius: 15px;
-    box-shadow: 0 5px 25px rgba(0,0,0,.05);
-    margin-bottom: 25px;
-}
-
-.card h2 {
-    margin-bottom: 10px;
-}
-
-.card p {
-    color: #777;
-    line-height: 1.6;
-}
-
-/* UPLOAD */
-
-.upload-box {
-    border: 2px dashed #b8c2ee;
-    border-radius: 13px;
-    padding: 40px 20px;
-    text-align: center;
-    background: #fafbff;
-    margin-top: 20px;
-}
-
-.upload-icon {
-    font-size: 45px;
-    margin-bottom: 15px;
-}
-
-.upload-box h3 {
-    margin-bottom: 10px;
-}
-
-.upload-box p {
-    font-size: 14px;
-    margin-bottom: 20px;
-}
-
-input[type=file] {
-    display: block;
-    margin: 20px auto;
-    max-width: 100%;
-}
-
-button {
-    background: #6c5ce7;
-    color: white;
-    border: none;
-    padding: 13px 25px;
-    border-radius: 8px;
-    cursor: pointer;
-    font-weight: bold;
-}
-
-button:hover {
-    background: #5142c5;
-}
-
-button:disabled {
-    opacity: .6;
-}
-
-/* MESSAGES */
-
-.message {
-    padding: 15px;
-    border-radius: 8px;
-    margin-bottom: 18px;
-    overflow-wrap: anywhere;
-}
-
-.error {
-    background: #fff0f0;
-    color: #a32222;
-}
-
-.success {
-    background: #edfff4;
-    color: #18753e;
-}
-
-/* PROCESSING */
-
-.processing {
-    text-align: center;
-}
-
-.spinner {
-    width: 42px;
-    height: 42px;
-    border: 4px solid #e2e6fa;
-    border-top: 4px solid #6c5ce7;
-    border-radius: 50%;
-    margin: 20px auto;
-    animation: spin 1s linear infinite;
-}
-
-@keyframes spin {
-    to { transform: rotate(360deg); }
-}
-
-.scan-id {
-    font-size: 12px;
-    margin-top: 15px;
-    overflow-wrap: anywhere;
-}
-
-/* RESULTS */
-
-.hidden {
-    display: none;
-}
-
-.score {
-    text-align: center;
-    background: #f6f7ff;
-    padding: 25px;
-    border-radius: 12px;
-    margin: 20px 0;
-}
-
-.score-number {
-    font-size: 45px;
-    font-weight: bold;
-    color: #6c5ce7;
-}
-
-.stats {
-    display: grid;
-    grid-template-columns: repeat(2,1fr);
-    gap: 15px;
-}
-
-.stat {
-    padding: 18px;
-    background: #f7f8fc;
-    border-radius: 10px;
-}
-
-.stat h4 {
-    color: #777;
-    font-size: 13px;
-    margin-bottom: 10px;
-}
-
-.stat p {
-    font-size: 22px;
-    font-weight: bold;
-    color: #20243a;
-}
-
-.sources {
-    margin-top: 25px;
-}
-
-.source-item {
-    border: 1px solid #e7e9f2;
-    padding: 15px;
-    border-radius: 9px;
-    margin-top: 12px;
-    overflow-wrap: anywhere;
-}
-
-.source-item a {
-    display: inline-block;
-    color: #4659d9;
-    margin-top: 8px;
-}
-
-footer {
-    text-align: center;
-    color: #999;
-    padding: 20px;
-    font-size: 13px;
-}
-
-/* RESPONSIVE */
-
-@media(max-width: 768px) {
-    .sidebar {
-        width: 75px;
-        padding: 20px 7px;
-    }
-
-    .logo {
-        font-size: 15px;
-        padding: 0;
-    }
-
-    .menu-title {
-        font-size: 8px;
-        margin-left: 3px;
-    }
-
-    .sidebar a {
-        font-size: 0;
-        text-align: center;
-        padding: 14px 3px;
-    }
-
-    .profile {
-        justify-content: center;
-    }
-
-    .profile > div:not(.avatar) {
-        display: none;
-    }
-
-    .main {
-        margin-left: 75px;
-        width: calc(100% - 75px);
-        padding: 15px;
-    }
-
-    .stats {
-        grid-template-columns: 1fr;
-    }
-
-    .hero h1 {
-        font-size: 22px;
-    }
-}
-</style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WriteGuard | Plagiarism Checker</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #f4f6fb;
+            color: #20263a;
+            min-height: 100vh;
+        }
+
+        .sidebar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 250px;
+            height: 100vh;
+            background: #172033;
+            color: white;
+            padding: 30px 20px;
+        }
+
+        .logo {
+            font-size: 25px;
+            margin-bottom: 45px;
+        }
+
+        .logo span {
+            color: #6c8cff;
+        }
+
+        .menu-title {
+            font-size: 11px;
+            color: #9ba8c0;
+            margin-bottom: 15px;
+            letter-spacing: 1px;
+        }
+
+        .sidebar a {
+            display: block;
+            padding: 14px;
+            margin: 7px 0;
+            color: #d5dbea;
+            text-decoration: none;
+            border-radius: 8px;
+        }
+
+        .sidebar a:hover,
+        .sidebar a.active {
+            background: #293957;
+            color: white;
+        }
+
+        .main {
+            margin-left: 250px;
+            padding: 35px;
+        }
+
+        .topbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 35px;
+        }
+
+        .topbar h1 {
+            font-size: 27px;
+        }
+
+        .topbar p {
+            color: #7c879d;
+            margin-top: 8px;
+        }
+
+        .profile {
+            background: white;
+            padding: 12px 18px;
+            border-radius: 10px;
+            font-weight: bold;
+        }
+
+        .upload-card {
+            background: white;
+            padding: 35px;
+            border-radius: 16px;
+            max-width: 850px;
+            margin: 0 auto;
+            box-shadow: 0 5px 25px rgba(0,0,0,.04);
+        }
+
+        .upload-card h2 {
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            color: #7c879d;
+            margin-bottom: 30px;
+        }
+
+        .drop-area {
+            border: 2px dashed #aab8d5;
+            background: #f8faff;
+            border-radius: 14px;
+            padding: 55px 20px;
+            text-align: center;
+            cursor: pointer;
+            transition: .2s;
+        }
+
+        .drop-area:hover {
+            border-color: #5578f5;
+            background: #f1f5ff;
+        }
+
+        .upload-icon {
+            font-size: 45px;
+            margin-bottom: 15px;
+        }
+
+        .drop-area h3 {
+            margin-bottom: 10px;
+        }
+
+        .drop-area p {
+            color: #8792a8;
+            font-size: 14px;
+        }
+
+        .file-name {
+            margin-top: 18px;
+            color: #4569db;
+            font-weight: bold;
+            overflow-wrap: anywhere;
+        }
+
+        input[type="file"] {
+            display: none;
+        }
+
+        .info {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            flex-wrap: wrap;
+            margin-top: 22px;
+            color: #78849a;
+            font-size: 13px;
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 16px;
+            border: none;
+            border-radius: 10px;
+            background: #5275ed;
+            color: white;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 28px;
+        }
+
+        .submit-btn:hover {
+            background: #3e60d5;
+        }
+
+        .submit-btn:disabled {
+            opacity: .6;
+            cursor: not-allowed;
+        }
+
+        .flash {
+            padding: 14px 18px;
+            border-radius: 9px;
+            margin-bottom: 15px;
+            overflow-wrap: anywhere;
+        }
+
+        .flash.error {
+            background: #ffe9e9;
+            color: #b42318;
+        }
+
+        .flash.success {
+            background: #e5f8ec;
+            color: #16723c;
+        }
+
+        .flash.warning {
+            background: #fff5dc;
+            color: #8a5b00;
+        }
+
+        .features {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+            margin-top: 30px;
+        }
+
+        .feature {
+            background: #f8faff;
+            padding: 20px;
+            border-radius: 12px;
+        }
+
+        .feature h4 {
+            margin-bottom: 8px;
+        }
+
+        .feature p {
+            color: #7c879d;
+            font-size: 13px;
+            line-height: 1.5;
+        }
+
+        @media(max-width: 850px) {
+            .sidebar {
+                position: relative;
+                width: 100%;
+                height: auto;
+            }
+
+            .logo {
+                margin-bottom: 20px;
+            }
+
+            .main {
+                margin-left: 0;
+                padding: 20px;
+            }
+
+            .features {
+                grid-template-columns: 1fr;
+            }
+
+            .topbar {
+                gap: 15px;
+                flex-wrap: wrap;
+            }
+        }
+    </style>
 </head>
 
 <body>
-
-<div class="app">
-
-<!-- SIDEBAR -->
 
 <aside class="sidebar">
 
@@ -400,398 +267,214 @@ footer {
         ✎ Plagiarism Checker
     </a>
 
-    <a href="{{ url_for('ai_detector') }}">✧ AI Detector</a>
-
     <a href="{{ url_for('grammar') }}">✓ Grammar Checker</a>
-
-    <a href="{{ url_for('writing_assistant') }}">
-        ✧ Writing Assistant
-    </a>
-
-    <p class="menu-title">MANAGEMENT</p>
-
-    <a href="{{ url_for('history') }}">▤ My Documents</a>
 
     <a href="{{ url_for('history') }}">◷ Scan History</a>
 
-    <div class="profile">
-        <div class="avatar">WG</div>
-        <div>
-            <strong>My Account</strong>
-            <small>Free Plan</small>
-        </div>
-    </div>
+    <p class="menu-title" style="margin-top:35px;">TOOLS</p>
+
+    <a href="{{ url_for('ai_detector') }}">✧ AI Detector</a>
+
+    <a href="{{ url_for('writing_assistant') }}">
+        ✍ Writing Assistant
+    </a>
 
 </aside>
 
-<!-- MAIN CONTENT -->
 
 <main class="main">
 
-<header class="topbar">
-    <div>
-        <h2>Plagiarism Checker</h2>
-        <p>Check your document originality.</p>
+    <div class="topbar">
+
+        <div>
+            <h1>Plagiarism Checker</h1>
+            <p>Check your document for originality and grammar issues.</p>
+        </div>
+
+        <div class="profile">WriteGuard User</div>
+
     </div>
-</header>
 
-<section class="hero">
-    <h1>Check Your Document</h1>
-    <p>
-        Upload your document and discover matching content
-        using Copyleaks plagiarism detection.
-    </p>
-</section>
 
-<!-- FLASH MESSAGES -->
+    {% with messages = get_flashed_messages(with_categories=true) %}
 
-{% with messages = get_flashed_messages() %}
-    {% if messages %}
-        {% for message in messages %}
-            <div class="message error">{{ message }}</div>
+        {% for category, message in messages %}
+
+            <div class="flash {{ category }}">
+                {{ message }}
+            </div>
+
         {% endfor %}
-    {% endif %}
-{% endwith %}
 
-<!-- UPLOAD CARD -->
+    {% endwith %}
 
-<section class="card">
 
-    <h2>Upload Document</h2>
+    <section class="upload-card">
 
-    <p>Supported formats: TXT, PDF, DOCX | Maximum size: 10 MB</p>
+        <h2>Upload your document</h2>
 
-    <form action="{{ url_for('upload_file') }}"
-          method="POST"
-          enctype="multipart/form-data"
-          id="uploadForm">
+        <p class="subtitle">
+            Upload a document to start your plagiarism analysis.
+        </p>
 
-        <div class="upload-box">
 
-            <div class="upload-icon">📄</div>
+        <form
+            id="uploadForm"
+            action="{{ url_for('upload_file') }}"
+            method="POST"
+            enctype="multipart/form-data"
+        >
 
-            <h3>Select Your Document</h3>
+            <label class="drop-area" for="document">
 
-            <p id="selectedFile">No file selected</p>
+                <div class="upload-icon">☁️</div>
 
-            <input type="file"
-                   name="document"
-                   id="fileInput"
-                   accept=".txt,.pdf,.docx"
-                   required>
+                <h3>Choose a document</h3>
 
-            <button type="submit" id="submitButton">
-                Check Plagiarism
+                <p>
+                    Click here to browse your files
+                </p>
+
+                <p class="file-name" id="fileName">
+                    No file selected
+                </p>
+
+            </label>
+
+
+            <input
+                type="file"
+                id="document"
+                name="document"
+                accept=".txt,.pdf,.docx"
+                required
+            >
+
+
+            <div class="info">
+
+                <span>TXT supported</span>
+
+                <span>PDF supported</span>
+
+                <span>DOCX supported</span>
+
+                <span>Maximum 10 MB</span>
+
+            </div>
+
+
+            <button
+                type="submit"
+                class="submit-btn"
+                id="submitBtn"
+            >
+                Start Analysis →
             </button>
 
+        </form>
+
+
+        <div class="features">
+
+            <div class="feature">
+                <h4>🔍 Plagiarism Scan</h4>
+                <p>
+                    Check document similarity using Copyleaks.
+                </p>
+            </div>
+
+            <div class="feature">
+                <h4>✓ Grammar Check</h4>
+                <p>
+                    Detect grammar and spelling issues.
+                </p>
+            </div>
+
+            <div class="feature">
+                <h4>📊 Detailed Report</h4>
+                <p>
+                    View plagiarism scores and matched sources.
+                </p>
+            </div>
+
         </div>
 
-    </form>
-
-</section>
-
-<!-- SUBMISSION STATUS -->
-
-{% if scan_submitted and scan_id %}
-
-<section class="card processing" id="processingCard">
-
-    <div class="message success">
-        Document submitted successfully!
-    </div>
-
-    <h3>Scanning Your Document...</h3>
-
-    <div class="spinner" id="spinner"></div>
-
-    <p id="statusMessage">
-        Waiting for Copyleaks results...
-    </p>
-
-    <p class="scan-id">
-        Scan ID: {{ scan_id }}
-    </p>
-
-</section>
-
-{% endif %}
-
-<!-- SUBMISSION ERROR -->
-
-{% if submission_failed %}
-
-<section class="card">
-
-    <div class="message error">
-        <h3>Submission Failed</h3>
-        <p>{{ error_message }}</p>
-    </div>
-
-</section>
-
-{% endif %}
-
-<!-- RESULT CARD -->
-
-<section class="card hidden" id="resultCard">
-
-    <h2>Plagiarism Report</h2>
-
-    <p id="resultScanId" class="scan-id"></p>
-
-    <div class="score">
-        <div class="score-number" id="plagiarismScore">0%</div>
-        <p>Overall Similarity Score</p>
-    </div>
-
-    <div class="stats">
-
-        <div class="stat">
-            <h4>Total Words</h4>
-            <p id="totalWords">0</p>
-        </div>
-
-        <div class="stat">
-            <h4>Identical Words</h4>
-            <p id="identicalWords">0</p>
-        </div>
-
-        <div class="stat">
-            <h4>Minor Changed Words</h4>
-            <p id="minorChangedWords">0</p>
-        </div>
-
-        <div class="stat">
-            <h4>Related Meaning Words</h4>
-            <p id="relatedMeaningWords">0</p>
-        </div>
-
-    </div>
-
-    <div class="sources">
-        <h3>Matched Sources</h3>
-        <div id="sourceList">No sources found.</div>
-    </div>
-
-</section>
-
-<footer>
-    WriteGuard | Powered by Copyleaks
-</footer>
+    </section>
 
 </main>
-</div>
 
-<script type="application/json" id="scan-data">
-{{ scan_id | default(none) | tojson }}
-</script>
 
 <script>
 
-// FILE SELECTION
+    const fileInput = document.getElementById("document");
 
-const fileInput = document.getElementById("fileInput");
-const selectedFile = document.getElementById("selectedFile");
+    const fileName = document.getElementById("fileName");
 
-fileInput.addEventListener("change", function() {
+    const uploadForm = document.getElementById("uploadForm");
 
-    if (this.files.length > 0) {
-        selectedFile.textContent =
-            "Selected: " + this.files[0].name;
-    }
-
-});
+    const submitBtn = document.getElementById("submitBtn");
 
 
-// FILE VALIDATION
+    fileInput.addEventListener("change", function () {
 
-document.getElementById("uploadForm").addEventListener(
-"submit", function(event) {
+        if (this.files.length > 0) {
 
-    if (!fileInput.files.length) {
-        event.preventDefault();
-        alert("Please select a file.");
-        return;
-    }
+            const file = this.files[0];
 
-    const file = fileInput.files[0];
-    const extension = file.name.split(".").pop().toLowerCase();
+            const allowedExtensions = [
+                "txt", "pdf", "docx"
+            ];
 
-    if (!["txt", "pdf", "docx"].includes(extension)) {
-        event.preventDefault();
-        alert("Only TXT, PDF and DOCX are allowed.");
-        return;
-    }
+            const extension = file.name
+                .split(".")
+                .pop()
+                .toLowerCase();
 
-    if (file.size > 10 * 1024 * 1024) {
-        event.preventDefault();
-        alert("File size must be below 10 MB.");
-        return;
-    }
+            if (!allowedExtensions.includes(extension)) {
 
-    document.getElementById("submitButton").disabled = true;
-    document.getElementById("submitButton").textContent = "Uploading...";
+                alert("Only TXT, PDF and DOCX files are allowed.");
 
-});
+                this.value = "";
 
+                fileName.textContent = "No file selected";
 
-// SCAN STATUS
-
-const scanId = JSON.parse(
-    document.getElementById("scan-data").textContent
-);
-
-if (scanId) {
-
-    const processingCard = document.getElementById("processingCard");
-    const resultCard = document.getElementById("resultCard");
-    const statusMessage = document.getElementById("statusMessage");
-    const spinner = document.getElementById("spinner");
-
-    document.getElementById("resultScanId").textContent =
-        "Scan ID: " + scanId;
-
-    let checking = false;
-    let interval = null;
-
-    async function checkStatus() {
-
-        if (checking) return;
-
-        checking = true;
-
-        try {
-
-            const response = await fetch(
-                "/scan-status/" + encodeURIComponent(scanId)
-            );
-
-            const data = await response.json();
-
-            if (!response.ok) {
-                throw new Error(data.message || "Status unavailable");
+                return;
             }
 
-            if (data.status === "completed") {
+            if (file.size > 10 * 1024 * 1024) {
 
-                clearInterval(interval);
+                alert("File size must be below 10 MB.");
 
-                processingCard.classList.add("hidden");
-                resultCard.classList.remove("hidden");
+                this.value = "";
 
-                displayResults(data);
+                fileName.textContent = "No file selected";
 
-            } else if (data.status === "error") {
-
-                clearInterval(interval);
-                spinner.classList.add("hidden");
-
-                statusMessage.textContent =
-                    "Copyleaks scan failed. Please check the server.";
-
-            } else {
-
-                statusMessage.textContent =
-                    "Copyleaks scan is processing...";
-
+                return;
             }
 
-        } catch (error) {
-
-            statusMessage.textContent =
-                "Waiting for scan result...";
-
-        } finally {
-
-            checking = false;
-
+            fileName.textContent = file.name;
         }
 
-    }
+    });
 
 
-    // DISPLAY RESULT
+    uploadForm.addEventListener("submit", function (event) {
 
-    function displayResults(data) {
+        if (!fileInput.files.length) {
 
-        const score = Number(data.plagiarism_percentage ?? 0);
+            event.preventDefault();
 
-        document.getElementById("plagiarismScore").textContent =
-            score.toFixed(2) + "%";
+            alert("Please select a document first.");
 
-        document.getElementById("totalWords").textContent =
-            data.total_words ?? 0;
-
-        document.getElementById("identicalWords").textContent =
-            data.identical_words ?? 0;
-
-        document.getElementById("minorChangedWords").textContent =
-            data.minor_changed_words ?? 0;
-
-        document.getElementById("relatedMeaningWords").textContent =
-            data.related_meaning_words ?? 0;
-
-        const sourceList = document.getElementById("sourceList");
-        sourceList.replaceChildren();
-
-        const sources = Array.isArray(data.sources) ? data.sources : [];
-
-        if (sources.length === 0) {
-            sourceList.textContent = "No matched sources found.";
             return;
         }
 
-        sources.forEach(function(source) {
+        submitBtn.disabled = true;
 
-            const item = document.createElement("div");
-            item.className = "source-item";
+        submitBtn.textContent = "Uploading and checking...";
 
-            const title = document.createElement("h4");
-            title.textContent = source.title || "Unknown Source";
-
-            const words = document.createElement("p");
-            words.textContent =
-                "Matched Words: " + (source.matched_words ?? 0);
-
-            item.appendChild(title);
-            item.appendChild(words);
-
-            if (source.url) {
-
-                try {
-
-                    const parsed = new URL(source.url);
-
-                    if (["https:", "http:"].includes(parsed.protocol)) {
-
-                        const link = document.createElement("a");
-
-                        link.href = parsed.href;
-                        link.textContent = "View Source";
-                        link.target = "_blank";
-                        link.rel = "noopener noreferrer";
-
-                        item.appendChild(link);
-
-                    }
-
-                } catch (error) {
-                    console.log("Invalid source URL");
-                }
-
-            }
-
-            sourceList.appendChild(item);
-
-        });
-
-    }
-
-    checkStatus();
-
-    interval = setInterval(checkStatus, 5000);
-
-}
+    });
 
 </script>
 

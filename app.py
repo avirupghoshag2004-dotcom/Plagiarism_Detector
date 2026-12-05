@@ -1,25 +1,17 @@
 
 import os
-import sys
 import re
+import sys
 import json
 import uuid
 import subprocess
-import traceback
-
 from pathlib import Path
 from datetime import datetime
 
 from flask import (
-    Flask,
-    render_template,
-    request,
-    redirect,
-    url_for,
-    flash,
-    jsonify
+    Flask, render_template, request, redirect,
+    url_for, flash, jsonify
 )
-
 from werkzeug.utils import secure_filename
 from dotenv import load_dotenv
 
@@ -27,35 +19,33 @@ from grammar_checker import check_grammar
 
 
 # ==========================================
-# 1. CONFIGURATION
+# CONFIGURATION
 # ==========================================
 
 BASE_DIR = Path(__file__).resolve().parent
-
 load_dotenv(BASE_DIR / ".env")
 
 app = Flask(__name__)
 
 app.secret_key = os.getenv(
     "SECRET_KEY",
-    "writeguard-development-secret"
+    "writeguard-development-secret-change-this"
 )
 
 app.config["MAX_CONTENT_LENGTH"] = 10 * 1024 * 1024
 
-DOCUMENTS_DIR = BASE_DIR / "documents"
-RESULTS_DIR = BASE_DIR / "scan_results"
+UPLOAD_DIR = BASE_DIR / "documents"
+RESULT_DIR = BASE_DIR / "scan_results"
+TEMPLATE_DIR = BASE_DIR / "templates"
 
-SUBMIT_SCRIPT = BASE_DIR / "submit_test.py"
+UPLOAD_DIR.mkdir(exist_ok=True)
+RESULT_DIR.mkdir(exist_ok=True)
 
 ALLOWED_EXTENSIONS = {"txt", "pdf", "docx"}
 
-DOCUMENTS_DIR.mkdir(exist_ok=True)
-RESULTS_DIR.mkdir(exist_ok=True)
-
 
 # ==========================================
-# 2. HELPER FUNCTIONS
+# FILE HELPERS
 # ==========================================
 
 def allowed_file(filename):
@@ -67,202 +57,55 @@ def allowed_file(filename):
 
 
 def save_result(scan_id, data):
+    result_path = RESULT_DIR / f"{scan_id}.json"
+    temp_path = RESULT_DIR / f"{scan_id}.tmp"
 
-    result_file = RESULTS_DIR / f"{scan_id}.json"
-
-    with open(result_file, "w", encoding="utf-8") as file:
+    with open(temp_path, "w", encoding="utf-8") as file:
         json.dump(data, file, indent=4, ensure_ascii=False)
+
+    os.replace(temp_path, result_path)
 
 
 def get_result(scan_id):
-
-    result_file = RESULTS_DIR / f"{scan_id}.json"
-
-    if not result_file.exists():
+    if not re.fullmatch(r"[a-fA-F0-9-]{32,36}", scan_id):
         return None
 
-    with open(result_file, "r", encoding="utf-8") as file:
-        return json.load(file)
+    result_path = RESULT_DIR / f"{scan_id}.json"
+
+    if not result_path.exists():
+        return None
+
+    try:
+        with open(result_path, "r", encoding="utf-8") as file:
+            return json.load(file)
+    except (json.JSONDecodeError, OSError):
+        return None
 
 
 def safe_number(value, default=0):
-
     try:
-
-        if value is None or isinstance(value, bool):
+        if value is None:
             return default
-
-        number = float(value)
-
-        if not (number == number):
-            return default
-
-        if number in (float("inf"), float("-inf")):
-            return default
-
-        return number
-
+        return float(value)
     except (ValueError, TypeError):
         return default
 
 
-def extract_scan_id(output):
-
-    patterns = [
-        r"Scan ID:\s*([a-fA-F0-9-]+)",
-        r"scan_id\s*[:=]\s*['\"]?([a-fA-F0-9-]+)",
-        r"scanId\s*[:=]\s*['\"]?([a-fA-F0-9-]+)"
-    ]
-
-    for pattern in patterns:
-
-        match = re.search(pattern, output, re.IGNORECASE)
-
-        if match:
-            return match.group(1)
-
-    return None
-
-
-def normalize_grammar(grammar_result):
-
-    if not isinstance(grammar_result, dict):
-        grammar_result = {}
-
-    errors = (
-        grammar_result.get("grammar_errors")
-        or grammar_result.get("errors")
-        or []
-    )
-
-    if not isinstance(errors, list):
-        errors = []
-
-    error_count = grammar_result.get(
-        "grammar_error_count",
-        grammar_result.get("total_errors", len(errors))
-    )
-
-    success = grammar_result.get(
-        "grammar_success",
-        grammar_result.get("success", True)
-    )
-
-    error_message = grammar_result.get(
-        "grammar_error_message",
-        grammar_result.get("error", "")
-    )
-
-    return {
-        "grammar_errors": errors,
-        "grammar_error_count": safe_number(
-            error_count,
-            len(errors)
-        ),
-        "grammar_success": bool(success),
-        "grammar_error_message": error_message
-    }
-
-
-def get_copyleaks_data(payload):
-
-    """
-    Handles both possible response structures:
-
-    1. payload.scannedDocument
-    2. payload.result.scannedDocument
-    """
-
-    if not isinstance(payload, dict):
-        return {}
-
-    nested = payload.get("result")
-
-    if isinstance(nested, dict):
-
-        if (
-            "scannedDocument" in nested
-            or "results" in nested
-            or "writingFeedback" in nested
-        ):
-            return nested
-
-    return payload
-
-
-def collect_sources(results):
-
-    sources = []
-
-    source_types = [
-        "internet",
-        "database",
-        "batch",
-        "repositories"
-    ]
-
-    for source_type in source_types:
-
-        source_list = results.get(source_type) or []
-
-        if not isinstance(source_list, list):
-            continue
-
-        for source in source_list:
-
-            if not isinstance(source, dict):
-                continue
-
-            sources.append({
-
-                "type": source_type,
-
-                "title": source.get(
-                    "title",
-                    "Unknown Source"
-                ),
-
-                "url": source.get("url", ""),
-
-                "matched_words": safe_number(
-                    source.get(
-                        "matchedWords",
-                        source.get("matched_words", 0)
-                    )
-                ),
-
-                "identical_words": safe_number(
-                    source.get("identicalWords", 0)
-                ),
-
-                "similar_words": safe_number(
-                    source.get("similarWords", 0)
-                ),
-
-                "id": source.get("id", "")
-
-            })
-
-    return sources
-
-
 # ==========================================
-# 3. DOCUMENT TEXT EXTRACTION
+# DOCUMENT TEXT EXTRACTION
 # ==========================================
 
-def extract_document_text(file_path):
+def extract_text(file_path):
 
     extension = file_path.suffix.lower()
 
     if extension == ".txt":
-
         return file_path.read_text(
             encoding="utf-8",
             errors="ignore"
         )
 
-    elif extension == ".pdf":
-
+    if extension == ".pdf":
         from PyPDF2 import PdfReader
 
         reader = PdfReader(str(file_path))
@@ -272,27 +115,107 @@ def extract_document_text(file_path):
             for page in reader.pages
         )
 
-    elif extension == ".docx":
-
+    if extension == ".docx":
         from docx import Document
 
         document = Document(str(file_path))
 
-        return "\n".join(
+        paragraphs = [
             paragraph.text
             for paragraph in document.paragraphs
-        )
+        ]
+
+        for table in document.tables:
+            for row in table.rows:
+                paragraphs.append(
+                    " ".join(cell.text for cell in row.cells)
+                )
+
+        return "\n".join(paragraphs)
 
     return ""
 
 
 # ==========================================
-# 4. HOME & DASHBOARD
+# COPYLEAKS HELPERS
+# ==========================================
+
+def extract_scan_id(output):
+
+    patterns = [
+        r"Scan ID:\s*([a-fA-F0-9-]+)",
+        r"scan_id\s*=\s*([a-fA-F0-9-]+)",
+        r"scanId:\s*([a-fA-F0-9-]+)"
+    ]
+
+    for pattern in patterns:
+        match = re.search(pattern, output)
+
+        if match:
+            return match.group(1)
+
+    return None
+
+
+def get_copyleaks_data(payload):
+
+    if not isinstance(payload, dict):
+        return {}
+
+    result = payload.get("result")
+
+    if isinstance(result, dict):
+        return result
+
+    return payload
+
+
+def collect_sources(data):
+
+    sources = []
+
+    for category in [
+        "internet",
+        "database",
+        "batch",
+        "repositories"
+    ]:
+
+        items = data.get(category, [])
+
+        if isinstance(items, dict):
+            items = list(items.values())
+
+        if not isinstance(items, list):
+            continue
+
+        for item in items:
+
+            if not isinstance(item, dict):
+                continue
+
+            sources.append({
+                "title": (
+                    item.get("title")
+                    or item.get("name")
+                    or "Matched Source"
+                ),
+                "url": item.get("url", ""),
+                "matched_words": item.get("matchedWords", 0),
+                "identical_words": item.get("identicalWords", 0),
+                "similar_words": item.get("similarWords", 0),
+                "id": item.get("id", "")
+            })
+
+    return sources
+
+
+# ==========================================
+# DASHBOARD
 # ==========================================
 
 @app.route("/")
-def home():
-
+def index():
     return redirect(url_for("dashboard"))
 
 
@@ -301,15 +224,21 @@ def dashboard():
 
     documents = []
 
-    for file in RESULTS_DIR.glob("*.json"):
+    for path in RESULT_DIR.glob("*.json"):
 
         try:
+            with open(path, "r", encoding="utf-8") as file:
+                data = json.load(file)
 
-            with open(file, "r", encoding="utf-8") as f:
-                documents.append(json.load(f))
+            documents.append(data)
 
-        except (OSError, json.JSONDecodeError):
+        except (json.JSONDecodeError, OSError):
             continue
+
+    documents.sort(
+        key=lambda item: item.get("created_at", ""),
+        reverse=True
+    )
 
     total_scans = len(documents)
 
@@ -323,123 +252,107 @@ def dashboard():
         if item.get("status") == "pending"
     )
 
-    documents.sort(
-        key=lambda item: item.get("created_at", ""),
-        reverse=True
+    grammar_checks = sum(
+        1 for item in documents
+        if item.get("grammar_checked")
     )
 
     return render_template(
         "dashboard.html",
+        documents=documents[:5],
         total_scans=total_scans,
         completed_scans=completed_scans,
         pending_scans=pending_scans,
-        documents=documents[:5]
+        grammar_checks=grammar_checks
     )
 
 
 # ==========================================
-# 5. PLAGIARISM CHECKER PAGE
+# UPLOAD PAGE
 # ==========================================
 
 @app.route("/plagiarism")
 def plagiarism():
 
-    return render_template(
-        "index.html",
-        scan_id=None,
-        scan_submitted=False,
-        submission_failed=False
-    )
+    return render_template("index.html")
 
 
 # ==========================================
-# 6. DOCUMENT UPLOAD + ANALYSIS
+# UPLOAD DOCUMENT
 # ==========================================
 
 @app.route("/upload", methods=["POST"])
 def upload_file():
 
+    uploaded_file = request.files.get("document")
+
+    if not uploaded_file or not uploaded_file.filename:
+        flash("Please select a document.", "error")
+        return redirect(url_for("plagiarism"))
+
+    if not allowed_file(uploaded_file.filename):
+        flash("Only TXT, PDF and DOCX files are supported.", "error")
+        return redirect(url_for("plagiarism"))
+
+    original_name = secure_filename(uploaded_file.filename)
+
+    if not original_name:
+        flash("Invalid filename.", "error")
+        return redirect(url_for("plagiarism"))
+
+    scan_id = uuid.uuid4().hex
+
+    filename = f"{scan_id}_{original_name}"
+    file_path = UPLOAD_DIR / filename
+
+    uploaded_file.save(file_path)
+
     try:
-
-        uploaded_file = request.files.get("document")
-
-        if not uploaded_file or uploaded_file.filename == "":
-
-            flash("Please select a document.", "error")
-
-            return redirect(url_for("plagiarism"))
-
-        if not allowed_file(uploaded_file.filename):
-
-            flash(
-                "Only TXT, PDF and DOCX files are allowed.",
-                "error"
-            )
-
-            return redirect(url_for("plagiarism"))
-
-        original_filename = secure_filename(
-            uploaded_file.filename
-        )
-
-        unique_filename = (
-            uuid.uuid4().hex[:10] + "_" + original_filename
-        )
-
-        file_path = DOCUMENTS_DIR / unique_filename
-
-        uploaded_file.save(file_path)
-
-        print("\nDOCUMENT UPLOADED:", original_filename)
-
-        # ----------------------------------
-        # EXTRACT TEXT
-        # ----------------------------------
-
-        document_text = extract_document_text(file_path)
+        document_text = extract_text(file_path)
 
         if not document_text.strip():
-
-            raise ValueError(
-                "No readable text found in the document."
+            flash(
+                "No readable text found. Scanned PDFs may require OCR.",
+                "error"
             )
+            return redirect(url_for("plagiarism"))
 
         total_words = len(document_text.split())
 
-        characters = len(document_text)
+        grammar_data = check_grammar(document_text)
 
-        print("TOTAL WORDS:", total_words)
+        scan_data = {
+            "scan_id": scan_id,
+            "document_name": original_name,
+            "file_path": str(file_path),
+            "status": "pending",
+            "plagiarism_percentage": None,
+            "total_words": total_words,
+            "total_characters": len(document_text),
+            "identical_words": 0,
+            "minor_changed_words": 0,
+            "related_meaning_words": 0,
+            "sources": [],
+            "grammar_errors": grammar_data.get("errors", []),
+            "grammar_count": grammar_data.get("total_errors", 0),
+            "grammar_success": grammar_data.get("success", False),
+            "grammar_checked": True,
+            "writing_score": None,
+            "created_at": datetime.now().isoformat(),
+            "updated_at": datetime.now().isoformat()
+        }
 
-        # ----------------------------------
-        # GRAMMAR CHECKER
-        # ----------------------------------
+        # Save BEFORE submitting, preventing webhook race condition.
+        save_result(scan_id, scan_data)
 
-        print("\nRUNNING GRAMMAR CHECKER...")
-
-        raw_grammar_result = check_grammar(document_text)
-
-        grammar_data = normalize_grammar(
-            raw_grammar_result
-        )
-
-        print("GRAMMAR ERROR COUNT:")
-        print(grammar_data["grammar_error_count"])
-
-        # ----------------------------------
-        # COPYLEAKS SUBMISSION
-        # ----------------------------------
-
-        if not SUBMIT_SCRIPT.exists():
-
-            raise FileNotFoundError(
-                "submit_test.py not found."
-            )
+        submit_script = BASE_DIR / "submit_test.py"
 
         process = subprocess.run(
             [
                 sys.executable,
-                str(SUBMIT_SCRIPT),
-                str(file_path)
+                str(submit_script),
+                str(file_path),
+                scan_id
             ],
             capture_output=True,
             text=True,
@@ -447,125 +360,57 @@ def upload_file():
             cwd=str(BASE_DIR)
         )
 
-        output = process.stdout or ""
-
-        error_output = process.stderr or ""
-
-        print("\nCOPYLEAKS OUTPUT:")
-        print(output)
-
         if process.returncode != 0:
 
-            print("\nCOPYLEAKS ERROR:")
-            print(error_output)
-
-            return render_template(
-                "index.html",
-                scan_id=None,
-                scan_submitted=False,
-                submission_failed=True,
-                error_message=(
-                    error_output
-                    or output
-                    or "Copyleaks submission failed."
-                )
+            scan_data["status"] = "error"
+            scan_data["error"] = (
+                process.stderr.strip()
+                or "Copyleaks submission failed."
             )
 
-        # ----------------------------------
-        # GET SCAN ID
-        # ----------------------------------
+            save_result(scan_id, scan_data)
 
-        scan_id = extract_scan_id(output)
+            flash(scan_data["error"], "error")
 
-        if not scan_id:
+            return redirect(url_for("report", scan_id=scan_id))
 
-            return render_template(
-                "index.html",
-                scan_id=None,
-                scan_submitted=False,
-                submission_failed=True,
-                error_message="Copyleaks Scan ID not found."
-            )
-
-        # ----------------------------------
-        # SAVE INITIAL RESULT
-        # ----------------------------------
-
-        scan_data = {
-
-            "scan_id": scan_id,
-
-            "filename": original_filename,
-
-            "saved_filename": unique_filename,
-
-            "status": "pending",
-
-            "plagiarism_percentage": None,
-
-            "total_words": total_words,
-
-            "total_characters": characters,
-
-            "identical_words": 0,
-
-            "minor_changed_words": 0,
-
-            "related_meaning_words": 0,
-
-            "grammar_errors": grammar_data[
-                "grammar_errors"
-            ],
-
-            "grammar_error_count": grammar_data[
-                "grammar_error_count"
-            ],
-
-            "grammar_success": grammar_data[
-                "grammar_success"
-            ],
-
-            "grammar_error_message": grammar_data[
-                "grammar_error_message"
-            ],
-
-            "sources": [],
-
-            "result": None,
-
-            "created_at": datetime.now().isoformat()
-
-        }
+        scan_data["submission_message"] = process.stdout.strip()
 
         save_result(scan_id, scan_data)
 
-        print("\nINITIAL RESULT SAVED:", scan_id)
-
-        return redirect(
-            url_for("report", scan_id=scan_id)
-        )
+        return redirect(url_for("report", scan_id=scan_id))
 
     except subprocess.TimeoutExpired:
 
-        flash("Copyleaks submission timed out.", "error")
+        scan_data = get_result(scan_id) or {
+            "scan_id": scan_id,
+            "document_name": original_name
+        }
 
-        return redirect(url_for("plagiarism"))
+        scan_data["status"] = "error"
+        scan_data["error"] = "Copyleaks submission timed out."
+
+        save_result(scan_id, scan_data)
+
+        return redirect(url_for("report", scan_id=scan_id))
 
     except Exception as error:
 
-        traceback.print_exc()
+        scan_data = get_result(scan_id) or {
+            "scan_id": scan_id,
+            "document_name": original_name
+        }
 
-        return render_template(
-            "index.html",
-            scan_id=None,
-            scan_submitted=False,
-            submission_failed=True,
-            error_message=str(error)
-        )
+        scan_data["status"] = "error"
+        scan_data["error"] = str(error)
+
+        save_result(scan_id, scan_data)
+
+        return redirect(url_for("report", scan_id=scan_id))
 
 
 # ==========================================
-# 7. COMPLETE ANALYSIS REPORT
+# RESULT PAGE
 # ==========================================
 
 @app.route("/report/<scan_id>")
@@ -573,239 +418,129 @@ def report(scan_id):
 
     result = get_result(scan_id)
 
-    if result is None:
-
-        flash("Report not found.", "error")
-
+    if not result:
+        flash("Scan report not found.", "error")
         return redirect(url_for("dashboard"))
 
     return render_template(
         "result.html",
         result=result,
-        filename=result.get("filename", "Document")
+        scan_id=scan_id
     )
 
 
 # ==========================================
-# 8. COPYLEAKS WEBHOOK
+# COPYLEAKS WEBHOOK
 # ==========================================
 
+@app.route("/webhook/<status>/<scan_id>", methods=["POST"])
 @app.route("/webhook/<status>", methods=["POST"])
-def copyleaks_webhook(status):
+def copyleaks_webhook(status, scan_id=None):
 
-    try:
+    payload = request.get_json(silent=True) or {}
 
-        payload = request.get_json(silent=True) or {}
-
-        if not isinstance(payload, dict):
-            payload = {}
-
-        print("\n========== WEBHOOK RECEIVED ==========")
-
-        print("STATUS:", status)
-
-        print(json.dumps(payload, indent=4))
-
-        # ----------------------------------
-        # GET COPYLEAKS DATA
-        # ----------------------------------
-
-        copyleaks_data = get_copyleaks_data(payload)
-
-        scanned_document = (
-            copyleaks_data.get("scannedDocument") or {}
-        )
-
-        if not isinstance(scanned_document, dict):
-            scanned_document = {}
-
+    if not scan_id:
         scan_id = (
             payload.get("scanId")
             or payload.get("scan_id")
-            or copyleaks_data.get("scanId")
-            or scanned_document.get("scanId")
         )
 
-        if not scan_id:
-
-            return jsonify({
-                "success": False,
-                "message": "Scan ID missing"
-            }), 400
-
-        scan_data = get_result(scan_id)
-
-        if scan_data is None:
-
-            scan_data = {
-                "scan_id": scan_id,
-                "filename": "Unknown",
-                "created_at": datetime.now().isoformat(),
-                "grammar_errors": [],
-                "grammar_error_count": 0,
-                "grammar_success": False
-            }
-
-        normalized_status = status.lower()
-
-        # ----------------------------------
-        # COMPLETED WEBHOOK
-        # ----------------------------------
-
-        if normalized_status == "completed":
-
-            results = copyleaks_data.get("results") or {}
-
-            if not isinstance(results, dict):
-                results = {}
-
-            score_data = results.get("score") or {}
-
-            if not isinstance(score_data, dict):
-                score_data = {}
-
-            # ----------------------------------
-            # PLAGIARISM SCORE
-            # ----------------------------------
-
-            percentage = score_data.get("aggregatedScore")
-
-            if percentage is not None:
-
-                scan_data["plagiarism_percentage"] = safe_number(
-                    percentage
-                )
-
-            # ----------------------------------
-            # DOCUMENT WORD COUNT
-            # ----------------------------------
-
-            if scanned_document.get("totalWords") is not None:
-
-                scan_data["total_words"] = safe_number(
-                    scanned_document.get("totalWords")
-                )
-
-            # ----------------------------------
-            # WORD STATISTICS
-            # ----------------------------------
-
-            scan_data["identical_words"] = safe_number(
-                score_data.get("identicalWords")
-            )
-
-            scan_data["minor_changed_words"] = safe_number(
-                score_data.get("minorChangedWords")
-            )
-
-            scan_data["related_meaning_words"] = safe_number(
-                score_data.get("relatedMeaningWords")
-            )
-
-            # ----------------------------------
-            # SOURCE INFORMATION
-            # ----------------------------------
-
-            scan_data["sources"] = collect_sources(results)
-
-            # ----------------------------------
-            # SAVE COMPLETE COPYLEAKS RESPONSE
-            # ----------------------------------
-
-            scan_data["result"] = copyleaks_data
-
-            # Preserve original webhook too
-            scan_data["raw_webhook"] = payload
-
-            # ----------------------------------
-            # WRITING FEEDBACK
-            # ----------------------------------
-
-            writing_feedback = (
-                copyleaks_data.get("writingFeedback") or {}
-            )
-
-            if isinstance(writing_feedback, dict):
-
-                writing_score = (
-                    writing_feedback.get("score") or {}
-                )
-
-                if isinstance(writing_score, dict):
-
-                    scan_data["writing_score"] = (
-                        writing_score.get("overallScore")
-                    )
-
-            # ----------------------------------
-            # ENABLED FEATURES
-            # ----------------------------------
-
-            enabled = copyleaks_data.get("enabled") or {}
-
-            if isinstance(enabled, dict):
-
-                scan_data["ai_detection_enabled"] = bool(
-                    enabled.get("aiDetection", False)
-                )
-
-                scan_data["plagiarism_detection_enabled"] = bool(
-                    enabled.get("plagiarismDetection", False)
-                )
-
-            scan_data["status"] = "completed"
-
-        # ----------------------------------
-        # ERROR WEBHOOK
-        # ----------------------------------
-
-        elif normalized_status == "error":
-
-            scan_data["status"] = "error"
-
-            scan_data["error"] = payload
-
-        # ----------------------------------
-        # OTHER WEBHOOK STATUS
-        # ----------------------------------
-
-        else:
-
-            scan_data["status"] = normalized_status
-
-        scan_data["updated_at"] = datetime.now().isoformat()
-
-        save_result(scan_id, scan_data)
-
-        print("\n========== RESULT SAVED ==========")
-
-        print(json.dumps(scan_data, indent=4))
-
+    if not scan_id:
         return jsonify({
-
-            "success": True,
-
-            "scan_id": scan_id,
-
-            "status": scan_data["status"]
-
-        }), 200
-
-    except Exception as error:
-
-        traceback.print_exc()
-
-        return jsonify({
-
             "success": False,
+            "message": "Scan ID missing"
+        }), 400
 
-            "error": str(error)
+    existing = get_result(scan_id)
 
-        }), 500
+    if existing is None:
+        return jsonify({
+            "success": False,
+            "message": "Unknown scan ID"
+        }), 404
+
+    data = get_copyleaks_data(payload)
+
+    status = status.lower()
+
+    existing["updated_at"] = datetime.now().isoformat()
+
+    if status == "completed":
+
+        results = data.get("results", {})
+
+        score_data = results.get("score", {})
+
+        if isinstance(score_data, dict):
+            score = score_data.get("aggregatedScore")
+        else:
+            score = None
+
+        existing["plagiarism_percentage"] = (
+            safe_number(score, None)
+        )
+
+        existing["total_words"] = data.get(
+            "totalWords",
+            existing.get("total_words", 0)
+        )
+
+        existing["identical_words"] = data.get(
+            "identicalWords", 0
+        )
+
+        existing["minor_changed_words"] = data.get(
+            "minorChangedWords", 0
+        )
+
+        existing["related_meaning_words"] = data.get(
+            "relatedMeaningWords", 0
+        )
+
+        existing["sources"] = collect_sources(data)
+
+        existing["result"] = data
+        existing["raw_webhook"] = payload
+
+        writing_feedback = data.get(
+            "writingFeedback", {}
+        )
+
+        if isinstance(writing_feedback, dict):
+            existing["writing_score"] = (
+                writing_feedback.get("score", {}).get(
+                    "overallScore"
+                )
+            )
+
+        existing["status"] = "completed"
+
+    elif status == "error":
+
+        existing["status"] = "error"
+        existing["error"] = (
+            data.get("message")
+            or data.get("error")
+            or "Copyleaks scan failed."
+        )
+
+        existing["raw_webhook"] = payload
+
+    else:
+
+        existing["webhook_status"] = status
+
+    save_result(scan_id, existing)
+
+    return jsonify({
+        "success": True,
+        "scan_id": scan_id,
+        "status": existing["status"]
+    })
 
 
 # ==========================================
-# 9. SCAN STATUS API
+# SCAN STATUS API
 # ==========================================
 
 @app.route("/scan-status/<scan_id>")
@@ -813,21 +548,25 @@ def scan_status(scan_id):
 
     result = get_result(scan_id)
 
-    if result is None:
-
+    if not result:
         return jsonify({
-
             "success": False,
-
             "message": "Scan not found"
-
         }), 404
 
-    return jsonify(result)
+    return jsonify({
+        "success": True,
+        "scan_id": scan_id,
+        "status": result.get("status"),
+        "plagiarism_percentage": result.get(
+            "plagiarism_percentage"
+        ),
+        "error": result.get("error")
+    })
 
 
 # ==========================================
-# 10. HISTORY
+# HISTORY
 # ==========================================
 
 @app.route("/history")
@@ -835,16 +574,13 @@ def history():
 
     documents = []
 
-    for file in RESULTS_DIR.glob("*.json"):
+    for path in RESULT_DIR.glob("*.json"):
 
         try:
+            with open(path, "r", encoding="utf-8") as file:
+                documents.append(json.load(file))
 
-            with open(file, "r", encoding="utf-8") as f:
-
-                documents.append(json.load(f))
-
-        except (OSError, json.JSONDecodeError):
-
+        except (json.JSONDecodeError, OSError):
             continue
 
     documents.sort(
@@ -852,86 +588,47 @@ def history():
         reverse=True
     )
 
-    if (BASE_DIR / "templates" / "history.html").exists():
-
-        return render_template(
-            "history.html",
-            documents=documents
-        )
-
-    flash("My Documents page is coming soon.")
-
-    return redirect(url_for("dashboard"))
+    return render_template(
+        "history.html",
+        documents=documents
+    )
 
 
 # ==========================================
-# 11. OTHER WORKSPACE PAGES
+# OTHER PAGES
 # ==========================================
-
-@app.route("/ai-detector")
-def ai_detector():
-
-    flash("AI Detector page is not created yet.")
-
-    return redirect(url_for("dashboard"))
-
 
 @app.route("/grammar")
 def grammar():
-
-    flash("Grammar Checker is available through Document Analysis.")
-
     return redirect(url_for("plagiarism"))
+
+
+@app.route("/ai-detector")
+def ai_detector():
+    return redirect(url_for("dashboard"))
 
 
 @app.route("/writing-assistant")
 def writing_assistant():
-
-    flash("Writing Assistant page is not created yet.")
-
     return redirect(url_for("dashboard"))
 
 
-# ==========================================
-# 12. TEST ROUTES
-# ==========================================
-
-@app.route("/test")
-def test():
-
+@app.route("/health")
+def health():
     return jsonify({
-
-        "status": "running",
-
-        "application": "WriteGuard"
-
-    })
-
-
-@app.route("/test-webhook")
-def test_webhook():
-
-    return jsonify({
-
-        "status": "working",
-
-        "message": "WriteGuard webhook endpoint is available"
-
+        "success": True,
+        "application": "WriteGuard",
+        "status": "running"
     })
 
 
 # ==========================================
-# 13. ERROR HANDLERS
+# ERROR HANDLERS
 # ==========================================
 
 @app.errorhandler(404)
 def not_found(error):
-
-    return jsonify({
-
-        "error": "Page not found"
-
-    }), 404
+    return "Page not found", 404
 
 
 @app.errorhandler(413)
@@ -943,28 +640,13 @@ def file_too_large(error):
 
 
 # ==========================================
-# 14. RUN APPLICATION
+# RUN APPLICATION
 # ==========================================
 
 if __name__ == "__main__":
 
-    print("====================================")
-    print("       WRITEGUARD STARTED")
-    print("====================================")
-
-    print("Dashboard:")
-    print("http://127.0.0.1:5000/dashboard")
-
-    print("Plagiarism Checker:")
-    print("http://127.0.0.1:5000/plagiarism")
-
-    print("Webhook:")
-    print("/webhook/{STATUS}")
-
-    print("====================================")
-
     app.run(
-        host="0.0.0.0",
-        port=5000,
+        host="127.0.0.1",
+        port=int(os.getenv("PORT", "5000")),
         debug=False
     )
