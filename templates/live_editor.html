@@ -1,0 +1,517 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WriteGuard | Live Writing Editor</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            display: flex;
+            min-height: 100vh;
+            background: #f4f6fb;
+            color: #20263a;
+        }
+
+        .sidebar {
+            width: 245px;
+            flex-shrink: 0;
+            background: #171d32;
+            color: white;
+            padding: 28px 18px;
+        }
+
+        .logo {
+            font-size: 25px;
+            font-weight: bold;
+            margin: 0 0 38px 10px;
+        }
+
+        .logo span {
+            color: #8295ff;
+        }
+
+        .nav a {
+            display: block;
+            color: #cbd0df;
+            text-decoration: none;
+            padding: 13px 14px;
+            margin-bottom: 8px;
+            border-radius: 8px;
+            font-size: 14px;
+        }
+
+        .nav a:hover,
+        .nav a.active {
+            background: #303b61;
+            color: white;
+        }
+
+        .main {
+            flex: 1;
+            min-width: 0;
+            padding: 35px;
+        }
+
+        .header {
+            margin-bottom: 25px;
+        }
+
+        .header h1 {
+            font-size: 27px;
+        }
+
+        .header p {
+            color: #81899b;
+            font-size: 13px;
+            margin-top: 8px;
+        }
+
+        .card {
+            background: white;
+            border: 1px solid #e8eaf1;
+            border-radius: 13px;
+            padding: 22px;
+            margin-bottom: 20px;
+        }
+
+        input[type="text"] {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #dfe3ed;
+            border-radius: 8px;
+            outline: none;
+            margin-bottom: 15px;
+            font-size: 14px;
+        }
+
+        textarea {
+            width: 100%;
+            min-height: 380px;
+            resize: vertical;
+            padding: 18px;
+            border: 1px solid #dfe3ed;
+            border-radius: 9px;
+            outline: none;
+            font-size: 15px;
+            line-height: 1.8;
+        }
+
+        textarea:focus,
+        input:focus {
+            border-color: #5369e8;
+        }
+
+        .toolbar {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 14px;
+        }
+
+        button {
+            border: none;
+            border-radius: 7px;
+            padding: 11px 16px;
+            background: #5369e8;
+            color: white;
+            cursor: pointer;
+            font-size: 13px;
+        }
+
+        button:disabled {
+            opacity: .6;
+            cursor: wait;
+        }
+
+        .secondary {
+            background: #e9ecf5;
+            color: #303950;
+        }
+
+        .stats {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 22px;
+            color: #727c91;
+            font-size: 12px;
+            margin-top: 15px;
+        }
+
+        .status {
+            color: #69738a;
+            font-size: 12px;
+            margin-top: 14px;
+        }
+
+        .issue {
+            border: 1px solid #edf0f5;
+            border-radius: 8px;
+            padding: 14px;
+            margin-top: 10px;
+        }
+
+        .wrong {
+            color: #d74747;
+            text-decoration: underline wavy;
+        }
+
+        .suggestion {
+            color: #16865a;
+            font-weight: bold;
+        }
+
+        .empty {
+            color: #8790a2;
+            font-size: 13px;
+            padding: 15px 0;
+        }
+
+        @media(max-width: 750px) {
+            body {
+                display: block;
+            }
+
+            .sidebar {
+                width: 100%;
+                padding: 18px;
+            }
+
+            .logo {
+                margin-bottom: 15px;
+            }
+
+            .nav {
+                display: flex;
+                overflow-x: auto;
+                gap: 5px;
+            }
+
+            .nav a {
+                white-space: nowrap;
+            }
+
+            .main {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<aside class="sidebar">
+    <div class="logo">Write<span>Guard.</span></div>
+
+    <nav class="nav">
+        <a href="/dashboard">Dashboard</a>
+        <a href="/">Plagiarism Checker</a>
+        <a href="/ai-detector">AI Detector</a>
+        <a href="/grammar">Grammar Checker</a>
+        <a href="/writing-assistant">Writing Assistant</a>
+        <a href="/live-editor" class="active">Live Writing Editor</a>
+        <a href="/documents">My Documents</a>
+        <a href="/history">Scan History</a>
+    </nav>
+</aside>
+
+<main class="main">
+
+    <header class="header">
+        <h1>Live Writing Editor</h1>
+        <p>Write, edit, check grammar and save your documents.</p>
+    </header>
+
+    <section class="card">
+
+        <input
+            type="text"
+            id="documentTitle"
+            placeholder="Enter document title..."
+            value="Untitled Document"
+        >
+
+        <div class="toolbar">
+            <button class="secondary" onclick="insertFormat('**')">
+                Bold
+            </button>
+
+            <button class="secondary" onclick="insertFormat('*')">
+                Italic
+            </button>
+
+            <button class="secondary" onclick="insertFormat('__')">
+                Underline
+            </button>
+
+            <button class="secondary" onclick="clearEditor()">
+                Clear Text
+            </button>
+        </div>
+
+        <textarea
+            id="editor"
+            placeholder="Start writing here..."
+            spellcheck="true"
+        ></textarea>
+
+        <div class="stats">
+            <span>Words: <strong id="wordCount">0</strong></span>
+            <span>Characters: <strong id="charCount">0</strong></span>
+            <span>Characters without spaces:
+                <strong id="charNoSpace">0</strong>
+            </span>
+        </div>
+
+        <div class="toolbar" style="margin-top:20px;">
+            <button id="checkBtn" onclick="checkGrammar()">
+                Check Grammar
+            </button>
+
+            <button id="saveBtn" onclick="saveDocument()">
+                Save Document
+            </button>
+        </div>
+
+        <p class="status" id="status">
+            Ready to write.
+        </p>
+
+    </section>
+
+    <section class="card">
+        <h3>Grammar Analysis</h3>
+
+        <div id="grammarResults">
+            <p class="empty">
+                Click Check Grammar to analyze your writing.
+            </p>
+        </div>
+    </section>
+
+</main>
+
+<script>
+    const editor = document.getElementById("editor");
+    const titleInput = document.getElementById("documentTitle");
+    const statusText = document.getElementById("status");
+
+    function updateCounts() {
+        const text = editor.value;
+        const trimmed = text.trim();
+
+        const words = trimmed
+            ? trimmed.split(/\s+/).length
+            : 0;
+
+        document.getElementById("wordCount").textContent = words;
+        document.getElementById("charCount").textContent = text.length;
+        document.getElementById("charNoSpace").textContent =
+            text.replace(/\s/g, "").length;
+    }
+
+    editor.addEventListener("input", updateCounts);
+
+    function insertFormat(marker) {
+        const start = editor.selectionStart;
+        const end = editor.selectionEnd;
+        const selected = editor.value.substring(start, end);
+
+        if (!selected) {
+            statusText.textContent =
+                "Select some text first to apply formatting.";
+            return;
+        }
+
+        const replacement = marker + selected + marker;
+
+        editor.setRangeText(replacement, start, end, "select");
+        editor.focus();
+        updateCounts();
+    }
+
+    function clearEditor() {
+        if (!confirm("Are you sure you want to clear the editor?")) {
+            return;
+        }
+
+        editor.value = "";
+        updateCounts();
+
+        document.getElementById("grammarResults").innerHTML =
+            '<p class="empty">Click Check Grammar to analyze your writing.</p>';
+
+        statusText.textContent = "Editor cleared.";
+    }
+
+    function escapeHTML(value) {
+        return String(value ?? "").replace(/[&<>"']/g, function (char) {
+            return {
+                "&": "&amp;",
+                "<": "&lt;",
+                ">": "&gt;",
+                '"': "&quot;",
+                "'": "&#039;"
+            }[char];
+        });
+    }
+
+    function getIssues(data) {
+        if (Array.isArray(data)) return data;
+        if (Array.isArray(data.errors)) return data.errors;
+        if (Array.isArray(data.issues)) return data.issues;
+        if (Array.isArray(data.grammar_errors)) return data.grammar_errors;
+        return [];
+    }
+
+    async function checkGrammar() {
+        const text = editor.value.trim();
+
+        if (!text) {
+            statusText.textContent = "Please write something first.";
+            return;
+        }
+
+        const button = document.getElementById("checkBtn");
+        button.disabled = true;
+        button.textContent = "Checking...";
+
+        try {
+            const response = await fetch("/api/live-check", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify({ text: text })
+            });
+
+            const data = await response.json();
+
+            if (!response.ok || data.success === false) {
+                throw new Error(
+                    data.error || data.message || "Grammar check failed."
+                );
+            }
+
+            const issues = getIssues(data);
+            renderIssues(issues);
+
+            statusText.textContent =
+                "Grammar check completed. Issues found: " + issues.length;
+
+        } catch (error) {
+            statusText.textContent = "Error: " + error.message;
+        } finally {
+            button.disabled = false;
+            button.textContent = "Check Grammar";
+        }
+    }
+
+    function renderIssues(issues) {
+        const container = document.getElementById("grammarResults");
+
+        if (!issues.length) {
+            container.innerHTML =
+                '<p class="empty">No grammar issues returned.</p>';
+            return;
+        }
+
+        container.innerHTML = issues.map(function (issue, index) {
+            const original = issue.original ||
+                issue.original_text || "Not available";
+
+            const suggestions = issue.suggestions ||
+                (issue.suggestion ? [issue.suggestion] : []) ||
+                (issue.suggested_text ? [issue.suggested_text] : []);
+
+            const suggestion = Array.isArray(suggestions)
+                ? suggestions[0]
+                : suggestions;
+
+            const explanation = issue.message ||
+                issue.explanation || "No explanation available.";
+
+            const category = issue.category ||
+                issue.issue_type || issue.type || "Grammar";
+
+            return `
+                <div class="issue">
+                    <strong>Issue ${index + 1} — ${escapeHTML(category)}</strong>
+
+                    <p style="margin-top:10px;">
+                        Incorrect:
+                        <span class="wrong">${escapeHTML(original)}</span>
+                    </p>
+
+                    <p style="margin-top:8px;">
+                        Suggested:
+                        <span class="suggestion">
+                            ${escapeHTML(suggestion || "No suggestion")}
+                        </span>
+                    </p>
+
+                    <p style="margin-top:8px;color:#7b8396;font-size:13px;">
+                        ${escapeHTML(explanation)}
+                    </p>
+                </div>
+            `;
+        }).join("");
+    }
+
+    async function saveDocument() {
+        const text = editor.value;
+        const title = titleInput.value.trim() || "Untitled Document";
+
+        if (!text.trim()) {
+            statusText.textContent = "Cannot save an empty document.";
+            return;
+        }
+
+        const button = document.getElementById("saveBtn");
+        button.disabled = true;
+        button.textContent = "Saving...";
+
+        try {
+            const response = await fetch("/api/live-save", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify({
+                    title: title,
+                    text: text
+                })
+            });
+
+            const data = await response.json();
+
+            if (!response.ok || data.success === false) {
+                throw new Error(
+                    data.error || data.message || "Save failed."
+                );
+            }
+
+            statusText.textContent =
+                data.message || "Document saved successfully.";
+
+        } catch (error) {
+            statusText.textContent = "Error: " + error.message;
+        } finally {
+            button.disabled = false;
+            button.textContent = "Save Document";
+        }
+    }
+
+    updateCounts();
+</script>
+
+</body>
+</html>

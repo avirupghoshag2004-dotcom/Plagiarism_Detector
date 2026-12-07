@@ -1,0 +1,584 @@
+%PDF-1.4
+%‚„œ”
+1 0 obj
+<<
+/Producer (pypdf)
+>>
+endobj
+2 0 obj
+<<
+/Type /Pages
+/Count 4
+/Kids [ 4 0 R 12 0 R 17 0 R 22 0 R ]
+>>
+endobj
+3 0 obj
+<<
+/Type /Catalog
+/Pages 2 0 R
+>>
+endobj
+4 0 obj
+<<
+/Contents 5 0 R
+/MediaBox [ 0 0 595.2756 841.8898 ]
+/Resources <<
+/Font 6 0 R
+/ProcSet [ /ImageB /ImageC /ImageI /PDF /Text ]
+>>
+/Rotate 0
+/Trans <<
+>>
+/Type /Page
+/Parent 2 0 R
+>>
+endobj
+5 0 obj
+[ 10 0 R 11 0 R ]
+endobj
+6 0 obj
+<<
+/F1 7 0 R
+/F1-0 9 0 R
+/F1-1 14 0 R
+/F2 8 0 R
+>>
+endobj
+7 0 obj
+<<
+/BaseFont /Helvetica
+/Encoding /WinAnsiEncoding
+/Name /F1
+/Subtype /Type1
+/Type /Font
+>>
+endobj
+8 0 obj
+<<
+/BaseFont /Helvetica-Bold
+/Encoding /WinAnsiEncoding
+/Name /F2
+/Subtype /Type1
+/Type /Font
+>>
+endobj
+9 0 obj
+<<
+/BaseFont /Helvetica
+/Encoding /WinAnsiEncoding
+/Name /F1
+/Subtype /Type1
+/Type /Font
+>>
+endobj
+10 0 obj
+<<
+/Length 4466
+>>
+stream
+q
+1 0 0 1 0 0 cm  BT /F1 12 Tf 14.4 TL ET
+q
+1 0 0 1 68.3622 754.1969 cm
+q
+BT 1 0 0 1 0 5 Tm 44.22559 0 Td 25 TL /F2 20 Tf .12549 .14902 .227451 rg (WriteGuard \226 Grammar & Spelling Test) Tj T* -44.22559 0 Td ET
+Q
+Q
+q
+1 0 0 1 68.3622 733.1969 cm
+q
+.407843 .439216 .52549 rg
+BT 1 0 0 1 0 4 Tm /F1 9 Tf 13 TL 64.45409 0 Td (Sample PDF for testing spelling, grammar, punctuation and capitalization detection) Tj T* -64.45409 0 Td ET
+Q
+Q
+q
+1 0 0 1 68.3622 698.1969 cm
+q
+.388235 .356863 1 rg
+BT 1 0 0 1 0 4 Tm /F2 13 Tf 17 TL (Instructions) Tj T* ET
+Q
+Q
+q
+1 0 0 1 68.3622 640.1969 cm
+q
+.12549 .14902 .227451 rg
+BT 1 0 0 1 0 40.5 Tm /F1 10.5 Tf 17 TL (Upload this PDF to your WriteGuard application. It intentionally contains several writing mistakes.) Tj T* (The purpose is to check whether the application can extract the text, identify issues, show their) Tj T* (locations, suggest corrections and create a separate corrected PDF.) Tj T* ET
+Q
+Q
+q
+1 0 0 1 68.3622 613.1969 cm
+q
+.388235 .356863 1 rg
+BT 1 0 0 1 0 4 Tm /F2 13 Tf 17 TL (1. Student Introduction) Tj T* ET
+Q
+Q
+q
+1 0 0 1 68.3622 555.1969 cm
+q
+.12549 .14902 .227451 rg
+BT 1 0 0 1 0 40.5 Tm /F1 10.5 Tf 17 TL (my name is rahul sen and i am a student of computer science. I lives in kolkata and studying in a) Tj T* (engineering college. I has a strong interest in programming, database and web development.) Tj T* (Every day i practice java and sql because it help me to improve my technical skill.) Tj T* ET
+Q
+Q
+q
+1 0 0 1 68.3622 528.1969 cm
+q
+.388235 .356863 1 rg
+BT 1 0 0 1 0 4 Tm /F2 13 Tf 17 TL (2. A Short Report About Technology) Tj T* ET
+Q
+Q
+q
+1 0 0 1 68.3622 470.1969 cm
+q
+.12549 .14902 .227451 rg
+BT 1 0 0 1 0 40.5 Tm /F1 10.5 Tf 17 TL (Technology have changed the way people communicate, learn and work. Many student uses) Tj T* (computers for complete there assignments. However, some people does not check there writing) Tj T* (before submitting it. This can create confusing sentences and reduce the quality of a report) Tj T* ET
+Q
+Q
+q
+1 0 0 1 68.3622 443.1969 cm
+q
+.388235 .356863 1 rg
+BT 1 0 0 1 0 4 Tm /F2 13 Tf 17 TL (3. Project Description) Tj T* ET
+Q
+Q
+q
+1 0 0 1 68.3622 368.1969 cm
+q
+.12549 .14902 .227451 rg
+BT 1 0 0 1 0 57.5 Tm /F1 10.5 Tf 17 TL (Our project is a document checking system. It analyse a uploaded file and find speling mistakes,) Tj T* (grammer errors and punctuation problem. The system should shows the wrong words inside the) Tj T* (document, and gives a correct suggestion. Users can apply each correction or replace all) Tj T* (suggestion at once.) Tj T* ET
+Q
+Q
+q
+1 0 0 1 68.3622 341.1969 cm
+q
+.388235 .356863 1 rg
+BT 1 0 0 1 0 4 Tm /F2 13 Tf 17 TL (4. Punctuation and Capitalization) Tj T* ET
+Q
+Q
+q
+1 0 0 1 68.3622 283.1969 cm
+q
+.12549 .14902 .227451 rg
+BT 1 0 0 1 0 40.5 Tm /F1 10.5 Tf 17 TL (there are many useful programming languages such as java, python and c. do you know why) Tj T* (writing clearly is important. good documentation helps the team understand a project, find errors,) Tj T* (and maintain the software. please review this paragraph carefully) Tj T* ET
+Q
+Q
+q
+1 0 0 1 68.3622 256.1969 cm
+q
+.388235 .356863 1 rg
+BT 1 0 0 1 0 4 Tm /F2 13 Tf 17 TL (5. Repeated and Awkward Sentences) Tj T* ET
+Q
+Q
+q
+1 0 0 1 68.3622 198.1969 cm
+q
+.12549 .14902 .227451 rg
+BT 1 0 0 1 0 40.5 Tm /F1 10.5 Tf 17 TL (The application are useful for students. The application are useful for teachers. It can helps users) Tj T* (to find mistake quickly. If a user correct the document, the corrected version should be saved as a) Tj T* (new file and the original file must not be deleted.) Tj T* ET
+Q
+Q
+q
+1 0 0 1 68.3622 181.1969 cm
+Q
+q
+1 0 0 1 68.3622 154.1969 cm
+q
+.388235 .356863 1 rg
+BT 1 0 0 1 0 4 Tm /F2 13 Tf 17 TL (Testing checklist) Tj T* ET
+Q
+Q
+q
+1 0 0 1 79.37008 66.19685 cm
+q
+.388235 .356863 1 rg
+n 0 81 436.5354 -27 re f*
+.972549 .976471 .988235 rg
+n 0 54 436.5354 -54 re f*
+1 1 1 rg
+BT /F2 9 Tf 13 TL ET
+BT 1 0 0 1 8 65 Tm (Test area) Tj T* ET
+BT 1 0 0 1 127.0551 65 Tm (Expected check) Tj T* ET
+0 0 0 rg
+BT /F1 9 Tf 13 TL ET
+BT 1 0 0 1 8 38 Tm (Spelling) Tj T* ET
+BT 1 0 0 1 127.0551 38 Tm (speling, grammer) Tj T* ET
+BT 1 0 0 1 8 11 Tm (Grammar) Tj T* ET
+BT 1 0 0 1 127.0551 11 Tm (I lives, Technology have, It can helps) Tj T* ET
+q
+1 J
+1 j
+.87451 .890196 .933333 RG
+.5 w
+n 0 81 m 436.5354 81 l S
+n 0 0 m 0 81 l S
+n 436.5354 0 m 436.5354 81 l S
+n 0 0 m 436.5354 0 l S
+n 0 54 m 436.5354 54 l S
+n 0 27 m 436.5354 27 l S
+n 119.0551 0 m 119.0551 81 l S
+Q
+Q
+Q
+ 
+
+Q
+
+endstream
+endobj
+11 0 obj
+<<
+/Length 1409
+>>
+stream
+q
+0.0 0.0 595.2756 841.8898 re
+W
+n
+1 0 0 1 0 0 cm
+BT
+/F1-0 12 Tf
+14.4 TL
+ET
+0 0 0 RG
+0.8 w
+n
+112.5878 756.7969 m
+221.4878 756.7969 l
+S
+n
+307.3713 735.6969 m
+371.4153 735.6969 l
+S
+n
+196.1472 679.1969 m
+245.1717 679.1969 l
+S
+n
+134.2917 594.1969 m
+156.4677 594.1969 l
+S
+n
+196.7457 594.1969 m
+202.5837 594.1969 l
+S
+n
+370.6572 594.1969 m
+392.2452 594.1969 l
+S
+n
+412.0902 594.1969 m
+443.0232 594.1969 l
+S
+n
+68.3622 577.1969 m
+74.2002 577.1969 l
+S
+n
+182.7597 577.1969 m
+196.7667 577.1969 l
+S
+n
+123.2142 560.1969 m
+129.0522 560.1969 l
+S
+n
+216.5907 560.1969 m
+227.6787 560.1969 l
+S
+n
+284.2947 560.1969 m
+304.1292 560.1969 l
+S
+n
+235.2042 530.6369 m
+302.8822 530.6369 l
+S
+n
+68.3622 509.1969 m
+131.3937 509.1969 l
+S
+n
+425.5302 509.1969 m
+482.7342 509.1969 l
+S
+n
+189.7422 492.1969 m
+213.6717 492.1969 l
+S
+n
+394.5762 492.1969 m
+414.4212 492.1969 l
+S
+n
+295.3722 424.1969 m
+328.6362 424.1969 l
+S
+n
+331.5552 424.1969 m
+337.3932 424.1969 l
+S
+n
+445.3752 424.1969 m
+479.2167 424.1969 l
+S
+n
+77.6967 407.1969 m
+119.1192 407.1969 l
+S
+n
+367.1397 407.1969 m
+391.6467 407.1969 l
+S
+n
+206.6472 305.1969 m
+227.0802 305.1969 l
+S
+n
+202.5942 288.1969 m
+231.7737 288.1969 l
+S
+n
+476.9067 237.1969 m
+499.0827 237.1969 l
+S
+n
+228.8442 220.1969 m
+255.6822 220.1969 l
+S
+n
+215.9292 102.6968 m
+239.9412 102.6968 l
+S
+n
+247.9422 102.6968 m
+282.7902 102.6968 l
+S
+n
+87.37008 75.69685 m
+94.37208 75.69685 l
+S
+n
+215.4252 75.69685 m
+234.4332 75.69685 l
+S
+Q
+
+endstream
+endobj
+12 0 obj
+<<
+/Contents 13 0 R
+/MediaBox [ 0 0 595.2756 841.8898 ]
+/Resources <<
+/Font 6 0 R
+/ProcSet [ /ImageB /ImageC /ImageI /PDF /Text ]
+>>
+/Rotate 0
+/Trans <<
+>>
+/Type /Page
+/Parent 2 0 R
+>>
+endobj
+13 0 obj
+[ 15 0 R 16 0 R ]
+endobj
+14 0 obj
+<<
+/BaseFont /Helvetica
+/Encoding /WinAnsiEncoding
+/Name /F1
+/Subtype /Type1
+/Type /Font
+>>
+endobj
+15 0 obj
+<<
+/Length 1403
+>>
+stream
+q
+1 0 0 1 0 0 cm  BT /F1 12 Tf 14.4 TL ET
+q
+1 0 0 1 79.37008 671.1969 cm
+q
+.388235 .356863 1 rg
+n 0 108 436.5354 -27 re f*
+.972549 .976471 .988235 rg
+n 0 81 436.5354 -81 re f*
+1 1 1 rg
+BT /F2 9 Tf 13 TL ET
+BT 1 0 0 1 8 92 Tm (Test area) Tj T* ET
+BT 1 0 0 1 127.0551 92 Tm (Expected check) Tj T* ET
+0 0 0 rg
+BT /F1 9 Tf 13 TL ET
+BT 1 0 0 1 8 65 Tm (Capitalization) Tj T* ET
+BT 1 0 0 1 127.0551 65 Tm (my name, i, there are, do you know) Tj T* ET
+BT 1 0 0 1 8 38 Tm (Punctuation) Tj T* ET
+BT 1 0 0 1 127.0551 38 Tm (Missing full stops and question mark) Tj T* ET
+BT 1 0 0 1 8 11 Tm (Corrected PDF) Tj T* ET
+BT 1 0 0 1 127.0551 11 Tm (A separate corrected copy should be generated) Tj T* ET
+q
+1 J
+1 j
+.87451 .890196 .933333 RG
+.5 w
+n 0 108 m 436.5354 108 l S
+n 0 81 m 0 108 l S
+n 0 0 m 0 81 l S
+n 436.5354 81 m 436.5354 108 l S
+n 436.5354 0 m 436.5354 81 l S
+n 0 0 m 436.5354 0 l S
+n 0 81 m 436.5354 81 l S
+n 119.0551 81 m 119.0551 108 l S
+n 0 54 m 436.5354 54 l S
+n 0 27 m 436.5354 27 l S
+n 119.0551 0 m 119.0551 81 l S
+Q
+Q
+Q
+q
+1 0 0 1 68.3622 659.1969 cm
+Q
+q
+1 0 0 1 68.3622 629.1969 cm
+q
+.407843 .439216 .52549 rg
+BT 1 0 0 1 0 15.5 Tm /F1 8.5 Tf 12 TL -0.012645 Tw (Note: This is an intentionally incorrect test document, not a corrected report. The actual detection and annotated/corrected) Tj T* 0 Tw (PDF generation must be performed by your WriteGuard Flask backend after upload.) Tj T* ET
+Q
+Q
+ 
+
+Q
+
+endstream
+endobj
+16 0 obj
+<<
+/Length 137
+>>
+stream
+q
+0.0 0.0 595.2756 841.8898 re
+W
+n
+1 0 0 1 0 0 cm
+BT
+/F1-1 12 Tf
+14.4 TL
+ET
+0 0 0 RG
+0.8 w
+n
+245.0347 631.1969 m
+285.1887 631.1969 l
+S
+Q
+
+endstream
+endobj
+17 0 obj
+<<
+/Contents 18 0 R
+/MediaBox [ 0 0 595.2756 841.8898 ]
+/Resources <<
+/Font 19 0 R
+/ProcSet [ /PDF /Text /ImageB /ImageC /ImageI ]
+>>
+/Rotate 0
+/Trans <<
+>>
+/Type /Page
+/Parent 2 0 R
+>>
+endobj
+18 0 obj
+<<
+/Filter [ /ASCII85Decode /FlateDecode ]
+/Length 1629
+>>
+stream
+Gb!#\=``=U&:W67fLI7:+N-^1O%Gh:l/Ze-c1E;8L^5G#Gpjg!=T.n5n,Q$_Zt)hi`oF<,mUEpA]@_bU&3p6*rk$;Q?7t44CCHTGEXeBZ#0V5[C,u/GCNM7LN$r>'Je.sW,/CG*Aj9lUL`+2E+NuMT+Ws)Siu$!Pp2\gf\A&H<)*ECC!65S$:^8]SgM!YE<73&],+%Pse0TKCgVVSjYl#!SViJZmfr'HbplL7E#.IDXiXIMpaF.@G-[Z0jL!FciNOCp1Glep0ZV2:!*Jn57p7$YKRhdbV#pdKib#Efs/P6S7_q<?tX:PZ@E4Z(JpKnRX?697o(n>,6\O5^13JJ4S&T\;LnKEUR\f]T)1n.Y9p@/\r.$24fLM%k8UL=%BjD`.TjPO%^+aX6W"\g9)n!,bV24uqU,B869aMNN)B2r!sd-L'f]c.EeG5K<qARq5>Sb+g9eBP_D46cLH]\O*PKbr?=Vt+W'm`@)]V&@M7k#RmT=]cB'=fLt#UqF6Z3/+.cE`IN^oh&Cnj:C>39qB1WL96SlXV-n'\<:'-*luDA4,4CX%Pd68#OeKpI8e5imo==[TM+7YAf/8.:^#&3k;P38i2=oJXNsbQ9OUeVJtX;(4`9sN:Bi9^L+jX+BQ":aCa9@T(PufR&WmlK1)+]e"_;]hdLdT6D1(GIpdI^"Q+;OTQ;`_D6GpoSb_+7mS6LpYJh*U%"[8$q'*MGP%Iii>`(&>^^(;J20;,DOT;CgVV3'7%Z@njm-nreE-<CKfVXA?`9'26!"S0FHeeH^s;=/NtPa+9]d0W;K@heH`:&:53jqZ270h!ck^aASHnMCOW/C+!sF.d_jj%3r2,_[^`J#\uTW`RoO44'"k?Fs'Ef1%%Mr%(L&j!1,SnfU8m&7j5N1nn=8>aI5LDu=jEJ/d0`^@CgKnS*UYnW:tWBd8Rkdft0G[)(K^cJOq!V-pjgmZm\(-.m/36Wph&.Y2naH/CMGiiZ'n<LW3#Et$]>^u8^%f6_bCdg"g!9s9WJPg'L2Nh<Lk<Hn?cB)S#eUKk/E^WWaf1=cDr@b:&m;g)jkS;#edGOF5Q^/GO0eVs`SJQN[gV?b"g$`i#KK6q_+E7>TXo!E<%'dpTc^^t,<QH]2kN6-;\l#G][mu@5,01Oc$o\GsqNl$)DA;!b2h/0f952!qq*$IqLkr+P*oa9m54-%,.J?JCt\dWpR.>i@<l3*b:imDJ:%Qan&`-I=#)$pe=3Xdtb?.f6.`4Q8Rm8DU:gcoa>R_'fr3Oc/N^Ou>gKcH`1jh5a,jkr<@^!XAa_5a!h=)&]Y8?h;uY]UX-iFp/+`5i+q\u7M+<UNl&]pf,`TkJZmm<6C8LuZGsqg[KC%H>>\YDTX8D@.oKo0T<I/,rJN/uh$"a5_M$.N]!G:C/bjf\$f/lA6or%!C="\d@k>W7a=bnKd\R]qd'OAI>I^b9VJ'J%So#->Ad\_4T.\bAR.;$2!9A4O[l@o?@U9JNrjV+HN/cjF9^Go'<)6H1[>NoE\e2dE$6+H8N(F:1t_"Z3M_&b.EcWf/%P.bIQ`km-^LM:?g%E""ca-O.OD*5`>i?(U0$Pon)<8TG.):!"lY@abftjVhPAYA+.@lpKgH\g]YQPrM#K7UHQj#""UDUg]~>
+endstream
+endobj
+19 0 obj
+<<
+/F1 20 0 R
+/F2 21 0 R
+>>
+endobj
+20 0 obj
+<<
+/BaseFont /Helvetica
+/Encoding /WinAnsiEncoding
+/Name /F1
+/Subtype /Type1
+/Type /Font
+>>
+endobj
+21 0 obj
+<<
+/BaseFont /Helvetica-Bold
+/Encoding /WinAnsiEncoding
+/Name /F2
+/Subtype /Type1
+/Type /Font
+>>
+endobj
+22 0 obj
+<<
+/Contents 23 0 R
+/MediaBox [ 0 0 595.2756 841.8898 ]
+/Resources <<
+/Font 19 0 R
+/ProcSet [ /PDF /Text /ImageB /ImageC /ImageI ]
+>>
+/Rotate 0
+/Trans <<
+>>
+/Type /Page
+/Parent 2 0 R
+>>
+endobj
+23 0 obj
+<<
+/Filter [ /ASCII85Decode /FlateDecode ]
+/Length 2397
+>>
+stream
+Gb!l"h/h=/&qAM?YqJ&rlduV17B-$#e##hdSR1oabe<'@-<Cfu&7>LbMXI[_=\th\2`>r*#j'?W4LW%ZnD!&CYuiQn#XSe?EdruSi5ZQpHP&OX_eKWX)PjV6'n0K650qqH&S+J;a;/b*d38m[4H,r3AtN_P18,f"s'K\V&jhsU+f(#YaKf@[2fT*A@K##@L(('-&N=gAnK1UO>@n*c2fJims0naC^CW^OA?`)lfo$\fqRC^DrsDi.I>r`1eaKa=N^2IHhOXa"U**+72"?Cr>4W2i9Rt)8p-IVM&I*Nln;-taR-%gEP=6B@db*`BIG\j!BIm6U6.?=Kr4drDm_dR'"IGSi>^F<K_u+et>&=jde4,She65Go8GF%BafCJBS:]Fo7[.kMd*sr<Jf+tdYjG/uh\;GTKP/"1?YWVA9TS,d)l2D9BSJNCs$OH_ERIWf8&TNY<F`+?g0b4KDR[DH.X>O5>aICOPJCAdlDX!5=p'C=e@/q8,+I@8iX5kiDj[/]pr"^&Fpi5EDj3!S<Zmc^\PR9UfdDH\C1K>Zj*5U)_[CGM%<IomFQmYjIk^'f4-M;&F(m22'%GWh!9QTJ?\@/Iha47^H,*2>&r^DURR9X0-NBXjT`@H_E=Eb$Jp&+?9Ntg/U]IZ[f=%^,FCC+AKi:'1RSUYBpk.A-iMFF6=r/F97O(q^/YLZe'@/\@*6s%OR3<s+'l6a.8Jq@S31BGTqS;&#F#ZPZL\4@s7"=K]-9Sg=iSH95B/*)*noQVfJ%CU$2jupdH\:+JW/(3A#5?$hU'oWd\*Yr!N82*OT/-:%N72kr*=Ya=1%[t7e"80=Vr&TW$B)#c6>cF8qDd[Lrp[PqDYLR8*qlT7NAWJL,qtYfNo8]b3hn^-5&^#tq%"hH?u/c9*3Rm>F)Tf`LGH@>BVFle!XI!*Y.u/\#-<F2Y0qMoW('s6/+@IR-u!p_)B-NTk'ImqcE/$)2#Q1ad12C9T+h";[$4f+]8eh_T6TTe6\VU9!::O^mHW-7O!$BPSD8AckhloU<$NlE8`VBOgk7sQ:R:5b<]dg;eWp>Q<->g4#B$1MNFp%EkcUUY<()Q0fCK1R"-#:rYgA@jZ;0WP*fbB-GWC0dn;#+2'72MT#Q,`/\2uZNJ=Jqr^\L`JbKUfOQ5dZbG(^+qdr_r%>i9Ua5Kr(9@Qa\*X!7DP]q_.^!m-*[9Ua.c6$BDq5+NmM5@$a"I"=d[r\-9qa.OL9p^')]nu'ZENl0!17XpM3X*2C;UH^lp1KLMdU+I.kSYI\@]7iN1kD!b/DE4@"FOcm&%ufIsnu"e$_AD3Q<ccFertg"rZ?$+ta;^tu5qh^4\(Yj)#,Oak+OJsKUpBBFIou4%l1"`ZZki<?o)38^Rf*!#aS1Eo$Y1J?"TAD9)?'0Kkt`[frVdpFJUX![oGbgL_JK[n"FbiHN[B8PJrr:=6>;FuE$[O8<\q=]D;YYOXo_-UIF]-^>T#PP<u+nD,Lb]Yb]_:Y5#^I3Y?l3o:k+F29V)f%TKKTOH<[k+3Z7tYeXm3`J+BSJFSXDEpB"u[V`u(^l,hjJqn_3i2u(kjn#&nMi]fqf2uR1Dl&Q0u6N!bD(1/sn&+AeU:8"5:hHsk,r&tK(d/Lb+3=CuYG24ZWe`inaC'o4S7+m_k@IIBHKd?&NmYbrFYDgq9lH)gHZt#^#lGJ,5)u7-n3K/9+bnF]RB8<t+W5Gl_Osg(rpsp1&kaF[#o0.PN-;+00oLotn7I`s6p?ePc-gG2=ZP-nu;0F9YqP*%Ee7Y&87o@]9K:8?EhA=G_7"(8ufnoQ-e3&WJ4r-";;'1^bSZ%T<btcd'^!uC:@:'_?7+%_VU1Pe<X$P!*e5q9kSZ$H^234KG`FfDL.6_CS:Y!!EI=pt"J'[pde)TZ[kH9;tG.ugSr1j2Wr?WToBQP`<c%BOJ`tYemhB@li%\IB"\4iZ2!C;r>;*KaXNq5)crXdM@j"$(D='`0+Q-$%,g+mBA9(kf%G63i3F7B2eSplXh*8^:E$`:JjK..Kdj@km3**,uE%kZhY5`%A@&sRL=I*!oANOI4I9=WfiMmZq3c87Hp(t<cBGi\Mkae3V;h4WYiKcf_"(N_(MSPa-CP=)'B!gf.<\8!S]=BhN$2,`6CG\a!%QirDG<mmYA?Za7\GN^LRb6[-oM1;hbK66U;eYo/QbS\(V7;E:]?FOYs5tS>:h%gO0*2k.2n4P?X_6)>lVh+W3'B-tqb^DZ_e:]QnbWPW<B#1:]nenX`#&g"lDgm"@NYK@rkO7W!+uba*)R@&OVag'29!=l%)km/A2jqACr]ujK"da*r'^`G'ntoUo[U*H07qlo9:oLB0p]]5@>&t-V=a.rQ?J<,JWY(QS'M:3I"Msf3Tft:d)qgU5$+_.[0;'jqalV[!YqZ&6r5X_j~>
+endstream
+endobj
+xref
+0 24
+0000000000 65535 f 
+0000000015 00000 n 
+0000000054 00000 n 
+0000000134 00000 n 
+0000000183 00000 n 
+0000000382 00000 n 
+0000000415 00000 n 
+0000000481 00000 n 
+0000000588 00000 n 
+0000000700 00000 n 
+0000000807 00000 n 
+0000005326 00000 n 
+0000006788 00000 n 
+0000006989 00000 n 
+0000007023 00000 n 
+0000007131 00000 n 
+0000008587 00000 n 
+0000008776 00000 n 
+0000008978 00000 n 
+0000010700 00000 n 
+0000010744 00000 n 
+0000010852 00000 n 
+0000010965 00000 n 
+0000011167 00000 n 
+trailer
+<<
+/Size 24
+/Root 3 0 R
+/Info 1 0 R
+>>
+startxref
+13657
+%%EOF

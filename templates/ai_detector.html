@@ -1,0 +1,358 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WriteGuard | AI Detector</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            display: flex;
+            min-height: 100vh;
+            background: #f4f6fb;
+            color: #20263a;
+        }
+
+        .sidebar {
+            width: 245px;
+            flex-shrink: 0;
+            background: #171d32;
+            color: white;
+            padding: 28px 18px;
+        }
+
+        .logo {
+            font-size: 25px;
+            font-weight: bold;
+            margin: 0 0 38px 10px;
+        }
+
+        .logo span {
+            color: #8295ff;
+        }
+
+        .nav a {
+            display: block;
+            color: #cbd0df;
+            text-decoration: none;
+            padding: 13px 14px;
+            margin-bottom: 8px;
+            border-radius: 8px;
+            font-size: 14px;
+        }
+
+        .nav a:hover,
+        .nav a.active {
+            background: #303b61;
+            color: white;
+        }
+
+        .main {
+            flex: 1;
+            min-width: 0;
+            padding: 35px;
+        }
+
+        .header {
+            margin-bottom: 25px;
+        }
+
+        .header h1 {
+            font-size: 27px;
+        }
+
+        .header p {
+            color: #81899b;
+            font-size: 13px;
+            margin-top: 8px;
+        }
+
+        .card {
+            background: white;
+            border: 1px solid #e8eaf1;
+            border-radius: 13px;
+            padding: 25px;
+            margin-bottom: 22px;
+        }
+
+        .card h3 {
+            margin-bottom: 17px;
+            font-size: 17px;
+        }
+
+        textarea {
+            width: 100%;
+            min-height: 230px;
+            resize: vertical;
+            padding: 16px;
+            border: 1px solid #dfe3ed;
+            border-radius: 9px;
+            outline: none;
+            font-size: 14px;
+            line-height: 1.7;
+        }
+
+        textarea:focus {
+            border-color: #5369e8;
+        }
+
+        .actions {
+            display: flex;
+            gap: 12px;
+            margin-top: 16px;
+            flex-wrap: wrap;
+        }
+
+        button {
+            border: none;
+            border-radius: 7px;
+            padding: 12px 19px;
+            background: #5369e8;
+            color: white;
+            cursor: pointer;
+            font-size: 13px;
+        }
+
+        button:disabled {
+            opacity: .6;
+            cursor: wait;
+        }
+
+        .clear {
+            background: #e9ecf5;
+            color: #303950;
+        }
+
+        .message {
+            margin-top: 14px;
+            color: #69738a;
+            font-size: 13px;
+        }
+
+        .result {
+            display: none;
+            text-align: center;
+        }
+
+        .score {
+            font-size: 48px;
+            font-weight: bold;
+            margin: 15px 0;
+            color: #5369e8;
+        }
+
+        .result-label {
+            font-size: 15px;
+            color: #69738a;
+        }
+
+        .disclaimer {
+            color: #81899b;
+            font-size: 12px;
+            line-height: 1.6;
+            margin-top: 20px;
+        }
+
+        @media(max-width: 750px) {
+            body {
+                display: block;
+            }
+
+            .sidebar {
+                width: 100%;
+                padding: 18px;
+            }
+
+            .logo {
+                margin-bottom: 15px;
+            }
+
+            .nav {
+                display: flex;
+                overflow-x: auto;
+                gap: 5px;
+            }
+
+            .nav a {
+                white-space: nowrap;
+            }
+
+            .main {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<aside class="sidebar">
+    <div class="logo">Write<span>Guard.</span></div>
+
+    <nav class="nav">
+        <a href="/dashboard">Dashboard</a>
+        <a href="/">Plagiarism Checker</a>
+        <a href="/ai-detector" class="active">AI Detector</a>
+        <a href="/grammar">Grammar Checker</a>
+        <a href="/writing-assistant">Writing Assistant</a>
+        <a href="/live-editor">Live Writing Editor</a>
+        <a href="/documents">My Documents</a>
+        <a href="/history">Scan History</a>
+    </nav>
+</aside>
+
+<main class="main">
+
+    <header class="header">
+        <h1>AI Content Detector</h1>
+        <p>Analyze text for possible AI-generated writing patterns.</p>
+    </header>
+
+    <section class="card">
+        <h3>Enter Your Content</h3>
+
+        <textarea id="inputText"
+            placeholder="Paste your content here to analyze..."></textarea>
+
+        <div class="actions">
+            <button id="detectBtn" onclick="detectAI()">
+                Detect AI Content
+            </button>
+
+            <button class="clear" onclick="clearAll()">
+                Clear
+            </button>
+        </div>
+
+        <p class="message" id="message">
+            Enter text and click Detect AI Content.
+        </p>
+    </section>
+
+    <section class="card result" id="resultCard">
+        <h3>Detection Result</h3>
+
+        <div class="score" id="score">N/A</div>
+
+        <p class="result-label" id="resultLabel">
+            Result not available
+        </p>
+
+        <p class="disclaimer">
+            AI detection is probabilistic and may produce false positives
+            or false negatives. This result should not be treated as
+            definitive proof that content was written by AI or a human.
+        </p>
+    </section>
+
+</main>
+
+<script>
+    const input = document.getElementById("inputText");
+    const message = document.getElementById("message");
+    const detectBtn = document.getElementById("detectBtn");
+    const resultCard = document.getElementById("resultCard");
+
+    function escapeHTML(value) {
+        return String(value ?? "").replace(/[&<>"']/g, function (char) {
+            return {
+                "&": "&amp;",
+                "<": "&lt;",
+                ">": "&gt;",
+                '"': "&quot;",
+                "'": "&#039;"
+            }[char];
+        });
+    }
+
+    async function detectAI() {
+        const text = input.value.trim();
+
+        if (!text) {
+            message.textContent = "Please enter some text first.";
+            return;
+        }
+
+        detectBtn.disabled = true;
+        detectBtn.textContent = "Analyzing...";
+        message.textContent = "Analyzing your content. Please wait...";
+        resultCard.style.display = "none";
+
+        try {
+            const response = await fetch("/ai-detector", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify({ text: text })
+            });
+
+            const data = await response.json();
+
+            if (!response.ok || data.success === false) {
+                throw new Error(
+                    data.error || data.message || "AI detection failed."
+                );
+            }
+
+            const rawScore =
+                data.ai_probability ??
+                data.ai_percentage ??
+                data.ai_score ??
+                data.ai_generated_percentage ??
+                data.percentage ??
+                data.score;
+
+            const score = Number(rawScore);
+
+            if (rawScore === undefined || !Number.isFinite(score)) {
+                throw new Error(
+                    "The server did not return a valid AI detection score."
+                );
+            }
+
+            if (score < 0 || score > 100) {
+                throw new Error("The returned score is outside 0–100.");
+            }
+
+            const label =
+                data.label ||
+                data.prediction ||
+                data.result ||
+                data.status ||
+                "Detection result";
+
+            document.getElementById("score").textContent =
+                score.toFixed(1) + "%";
+
+            document.getElementById("resultLabel").textContent =
+                label;
+
+            resultCard.style.display = "block";
+            message.textContent = "Analysis completed.";
+
+        } catch (error) {
+            message.textContent = "Error: " + error.message;
+        } finally {
+            detectBtn.disabled = false;
+            detectBtn.textContent = "Detect AI Content";
+        }
+    }
+
+    function clearAll() {
+        input.value = "";
+        resultCard.style.display = "none";
+        message.textContent = "Text cleared.";
+    }
+</script>
+
+</body>
+</html>

@@ -1,28 +1,52 @@
 
-# WriteGuard - Plagiarism & Grammar Checker
+# WriteGuard
 
-WriteGuard is a Flask-based document analysis application designed to check plagiarism and identify grammar and spelling issues.
+### AI-Powered Writing Analysis and Plagiarism Detection Platform
+
+WriteGuard is a web-based writing analysis platform designed to help users check plagiarism, identify grammar and spelling mistakes, and improve their writing quality.
 
 ## Features
 
-- Upload TXT, PDF and DOCX documents
-- Online plagiarism scanning using Copyleaks API
-- Grammar and spelling checking using LanguageTool
-- Scan status tracking
-- Matched source information
-- Analysis report page
-- Dashboard with scan statistics
-- Scan history
+- User Dashboard
+- Plagiarism Checker
+- Copyleaks Integration
+- Free Web Search
+- Grammar and Spelling Checker
+- AI Detector Interface
+- Writing Assistant
+- Live Writing Editor
+- My Documents
+- Scan History
+- PDF Analysis Report
+- Annotated PDF Report
 
-## Technologies Used
+> Note: Some features may require additional API configuration or backend integration. Only implemented and verified features should be considered complete.
 
-- Python
-- Flask
+## Technology Stack
+
+### Frontend
 - HTML
 - CSS
 - JavaScript
+- Bootstrap (if used in the interface)
+
+### Backend
+- Python
+- Flask
+- REST APIs
+
+### Database
+- MySQL
+
+### External Services
 - Copyleaks API
 - LanguageTool API
+- DuckDuckGo Search
+
+### PDF Processing
+- pypdf
+- ReportLab
+- python-docx
 
 ## Project Structure
 
@@ -30,140 +54,124 @@ WriteGuard is a Flask-based document analysis application designed to check plag
 Plagiarism_Detector/
 │
 ├── app.py
-├── submit_test.py
+├── config.py
+├── database.py
 ├── grammar_checker.py
+├── plagiarism_engine.py
+├── copyleaks_api.py
+├── copyleaks_export.py
+├── pdf_annotator.py
+├── pdf_report.py
+├── webhook.py
+├── submit_test.py
 ├── requirements.txt
-├── .env
 ├── .env.example
 ├── .gitignore
-├── README.md
 │
 ├── documents/
-│
 ├── scan_results/
+├── uploads/
 │
-└── templates/
-    ├── index.html
-    ├── dashboard.html
-    ├── result.html
-    └── history.html
+├── templates/
+└── static/
+    ├── css/
+    ├── js/
+    └── images/
 ```
-
-## Requirements
-
-- Python 3.10 or newer
-- Copyleaks API account
-- Internet connection
-- ngrok account for receiving webhook callbacks during local development
 
 ## Installation
 
-### 1. Clone the repository
+### 1. Clone the Repository
 
 ```bash
 git clone YOUR_GITHUB_REPOSITORY_URL
 cd Plagiarism_Detector
 ```
 
-### 2. Create a virtual environment
+### 2. Create a Virtual Environment
 
 ```bash
 python -m venv venv
 ```
 
-### 3. Activate the virtual environment
+### 3. Activate the Environment
 
-Windows PowerShell:
+Windows:
 
-```powershell
-.\venv\Scripts\Activate.ps1
+```bash
+venv\Scripts\activate
 ```
 
-### 4. Install dependencies
+### 4. Install Dependencies
 
 ```bash
 python -m pip install -r requirements.txt
 ```
 
-### 5. Configure environment variables
+### 5. Configure Environment Variables
 
 Create a `.env` file in the project root.
 
-Add:
+Use `.env.example` as a reference and enter your own credentials.
 
-```dotenv
-SECRET_KEY=your_random_secret_key
+Never upload `.env` to GitHub.
 
-COPYLEAKS_EMAIL=your_registered_email@example.com
-COPYLEAKS_API_KEY=your_copyleaks_api_key
+### 6. Configure MySQL
 
-COPYLEAKS_WEBHOOK_BASE_URL=https://your-ngrok-domain.ngrok-free.app
+Create the database:
 
-COPYLEAKS_SANDBOX=false
+```sql
+CREATE DATABASE writeguard_db;
 ```
 
-Replace the example values with your own credentials and webhook URL.
+Configure the database username and password in `.env`.
 
-Never upload your `.env` file or API credentials to GitHub.
+The required tables must also exist before running the application.
 
-## Copyleaks Webhook Setup
-
-1. Start your Flask application.
-2. Start an ngrok tunnel pointing to port 5000.
-3. Copy the HTTPS ngrok URL.
-4. Set it as `COPYLEAKS_WEBHOOK_BASE_URL` in `.env`.
-5. Restart Flask after changing the environment variable.
-6. Submit a document and wait for the Copyleaks webhook response.
-
-The webhook endpoint used by this application is:
-
-```text
-/webhook/<status>/<scan_id>
-```
-
-Keep your ngrok tunnel running while a local scan is waiting for its callback.
-
-## Run the Application
+### 7. Run the Application
 
 ```bash
 python app.py
 ```
 
-Open your browser:
+Open in your browser:
 
 ```text
 http://127.0.0.1:5000
 ```
 
-## Supported File Formats
+## Environment Variables
 
-| File Format | Extension |
-|---|---|
-| Text | .txt |
-| PDF | .pdf |
-| Word Document | .docx |
+The application may use the following settings:
 
-## Important Notes
-
-- A plagiarism result is available only after Copyleaks successfully processes the document and returns its results.
-- Pending scans may take time to complete.
-- Grammar checking requires an internet connection.
-- The public LanguageTool service may have request and text-length limits.
-- Real Copyleaks scans may consume account credits.
-- Sandbox mode is intended for testing.
+- SECRET_KEY
+- MYSQL_HOST
+- MYSQL_PORT
+- MYSQL_USER
+- MYSQL_PASSWORD
+- MYSQL_DATABASE
+- COPYLEAKS_EMAIL
+- COPYLEAKS_API_KEY
+- COPYLEAKS_WEBHOOK_BASE_URL
+- ENABLE_COPYLEAKS
+- ENABLE_FREE_WEB_SEARCH
 
 ## Security
 
-- Keep API credentials private.
-- Do not commit `.env`.
-- Do not upload private documents or scan results.
-- Use HTTPS for public deployment.
-- Add appropriate authentication and webhook verification before production deployment.
+- Keep API keys and passwords in `.env`.
+- Do not commit private documents.
+- Do not expose database credentials.
+- Use HTTPS for production deployment.
 
-## Disclaimer
+## Project Status
 
-WriteGuard is a document analysis tool. Plagiarism similarity results should be reviewed manually and do not independently establish academic misconduct.
+This project is under development.
 
-## Author
+Implemented and incomplete features should be documented separately after integration and testing.
 
-WriteGuard Project
+## Developer
+
+**Project Name:** WriteGuard  
+**Presenter:** Avirup Ghosh  
+**College:** Seacom Engineering College  
+**Team Size:** 4

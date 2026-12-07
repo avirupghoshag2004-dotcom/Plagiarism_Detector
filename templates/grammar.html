@@ -1,0 +1,482 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WriteGuard | Grammar Checker</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            display: flex;
+            min-height: 100vh;
+            background: #f4f6fb;
+            color: #20263a;
+        }
+
+        .sidebar {
+            width: 245px;
+            flex-shrink: 0;
+            background: #171d32;
+            color: white;
+            padding: 28px 18px;
+        }
+
+        .logo {
+            font-size: 25px;
+            font-weight: bold;
+            margin: 0 0 38px 10px;
+        }
+
+        .logo span {
+            color: #8295ff;
+        }
+
+        .nav a {
+            display: block;
+            color: #cbd0df;
+            text-decoration: none;
+            padding: 13px 14px;
+            margin-bottom: 8px;
+            border-radius: 8px;
+            font-size: 14px;
+        }
+
+        .nav a:hover,
+        .nav a.active {
+            background: #303b61;
+            color: white;
+        }
+
+        .main {
+            flex: 1;
+            min-width: 0;
+            padding: 35px;
+        }
+
+        .header {
+            margin-bottom: 25px;
+        }
+
+        .header h1 {
+            font-size: 27px;
+        }
+
+        .header p {
+            color: #81899b;
+            font-size: 13px;
+            margin-top: 8px;
+        }
+
+        .card {
+            background: white;
+            border: 1px solid #e8eaf1;
+            border-radius: 13px;
+            padding: 25px;
+            margin-bottom: 22px;
+        }
+
+        .card h3 {
+            margin-bottom: 17px;
+            font-size: 17px;
+        }
+
+        textarea {
+            width: 100%;
+            min-height: 230px;
+            resize: vertical;
+            padding: 16px;
+            border: 1px solid #dfe3ed;
+            border-radius: 9px;
+            outline: none;
+            font-size: 14px;
+            line-height: 1.7;
+        }
+
+        textarea:focus {
+            border-color: #5369e8;
+        }
+
+        .actions {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-top: 16px;
+            flex-wrap: wrap;
+        }
+
+        button {
+            border: none;
+            border-radius: 7px;
+            padding: 12px 19px;
+            background: #5369e8;
+            color: white;
+            cursor: pointer;
+            font-size: 13px;
+        }
+
+        button:disabled {
+            opacity: .6;
+            cursor: wait;
+        }
+
+        .clear {
+            background: #e9ecf5;
+            color: #303950;
+        }
+
+        .message {
+            margin-top: 14px;
+            font-size: 13px;
+            color: #69738a;
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+            margin-bottom: 22px;
+        }
+
+        .stat {
+            background: white;
+            border: 1px solid #e8eaf1;
+            border-radius: 11px;
+            padding: 20px;
+        }
+
+        .stat p {
+            color: #858da0;
+            font-size: 12px;
+            margin-bottom: 9px;
+        }
+
+        .stat h2 {
+            font-size: 25px;
+        }
+
+        .issue {
+            border: 1px solid #edf0f5;
+            border-radius: 9px;
+            padding: 16px;
+            margin-bottom: 12px;
+        }
+
+        .issue-top {
+            display: flex;
+            justify-content: space-between;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-bottom: 10px;
+        }
+
+        .tag {
+            background: #fff0f0;
+            color: #d34d4d;
+            padding: 5px 9px;
+            border-radius: 5px;
+            font-size: 11px;
+        }
+
+        .wrong {
+            color: #d74747;
+            text-decoration: underline wavy;
+            text-underline-offset: 4px;
+            font-weight: bold;
+        }
+
+        .suggestion {
+            color: #16865a;
+            font-weight: bold;
+        }
+
+        .explanation {
+            color: #737c90;
+            font-size: 13px;
+            line-height: 1.6;
+            margin-top: 9px;
+        }
+
+        .empty {
+            padding: 22px;
+            color: #8790a2;
+            text-align: center;
+            font-size: 13px;
+        }
+
+        @media(max-width: 750px) {
+            body {
+                display: block;
+            }
+
+            .sidebar {
+                width: 100%;
+                padding: 18px;
+            }
+
+            .logo {
+                margin-bottom: 15px;
+            }
+
+            .nav {
+                display: flex;
+                overflow-x: auto;
+                gap: 5px;
+            }
+
+            .nav a {
+                white-space: nowrap;
+            }
+
+            .main {
+                padding: 20px;
+            }
+
+            .stats {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<aside class="sidebar">
+    <div class="logo">Write<span>Guard.</span></div>
+
+    <nav class="nav">
+        <a href="/dashboard">Dashboard</a>
+        <a href="/">Plagiarism Checker</a>
+        <a href="/ai-detector">AI Detector</a>
+        <a href="/grammar" class="active">Grammar Checker</a>
+        <a href="/writing-assistant">Writing Assistant</a>
+        <a href="/live-editor">Live Writing Editor</a>
+        <a href="/documents">My Documents</a>
+        <a href="/history">Scan History</a>
+    </nav>
+</aside>
+
+<main class="main">
+
+    <header class="header">
+        <h1>Grammar Checker</h1>
+        <p>Check spelling, grammar, punctuation and writing mistakes.</p>
+    </header>
+
+    <section class="card">
+        <h3>Enter Your Text</h3>
+
+        <textarea id="inputText"
+            placeholder="Type or paste your text here..."></textarea>
+
+        <div class="actions">
+            <button id="checkBtn" onclick="checkGrammar()">
+                Check Grammar
+            </button>
+
+            <button class="clear" onclick="clearAll()">
+                Clear
+            </button>
+        </div>
+
+        <p class="message" id="message">
+            Your text will be checked using the configured grammar service.
+        </p>
+    </section>
+
+    <section class="stats">
+        <div class="stat">
+            <p>Total Issues</p>
+            <h2 id="totalIssues">0</h2>
+        </div>
+
+        <div class="stat">
+            <p>Spelling / Grammar</p>
+            <h2 id="grammarIssues">0</h2>
+        </div>
+
+        <div class="stat">
+            <p>Words Checked</p>
+            <h2 id="wordCount">0</h2>
+        </div>
+    </section>
+
+    <section class="card">
+        <h3>Grammar Analysis Results</h3>
+        <div id="results">
+            <div class="empty">
+                Your grammar analysis results will appear here.
+            </div>
+        </div>
+    </section>
+
+</main>
+
+<script>
+    const input = document.getElementById("inputText");
+    const message = document.getElementById("message");
+    const checkBtn = document.getElementById("checkBtn");
+
+    input.addEventListener("input", function () {
+        const text = input.value.trim();
+        document.getElementById("wordCount").textContent =
+            text ? text.split(/\s+/).length : 0;
+    });
+
+    function escapeHTML(value) {
+        return String(value ?? "").replace(/[&<>"']/g, function (char) {
+            return {
+                "&": "&amp;",
+                "<": "&lt;",
+                ">": "&gt;",
+                '"': "&quot;",
+                "'": "&#039;"
+            }[char];
+        });
+    }
+
+    function getIssues(data) {
+        if (Array.isArray(data)) return data;
+
+        if (Array.isArray(data.errors)) return data.errors;
+        if (Array.isArray(data.issues)) return data.issues;
+        if (Array.isArray(data.grammar_errors)) return data.grammar_errors;
+
+        return [];
+    }
+
+    async function checkGrammar() {
+        const text = input.value.trim();
+
+        if (!text) {
+            message.textContent = "Please enter some text first.";
+            return;
+        }
+
+        checkBtn.disabled = true;
+        checkBtn.textContent = "Checking...";
+        message.textContent = "Analyzing your text. Please wait...";
+
+        try {
+            const response = await fetch("/grammar", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify({ text: text })
+            });
+
+            const data = await response.json();
+
+            if (!response.ok) {
+                throw new Error(data.error || data.message ||
+                    "Grammar checking failed.");
+            }
+
+            if (data.success === false) {
+                throw new Error(data.error || "Grammar service failed.");
+            }
+
+            const issues = getIssues(data);
+
+            document.getElementById("totalIssues").textContent =
+                issues.length;
+
+            document.getElementById("grammarIssues").textContent =
+                issues.length;
+
+            renderIssues(issues);
+
+            message.textContent = issues.length
+                ? "Analysis completed. Review the detected issues below."
+                : "No issues were returned by the grammar service.";
+
+        } catch (error) {
+            message.textContent = "Error: " + error.message;
+
+            document.getElementById("results").innerHTML =
+                '<div class="empty">Unable to complete grammar analysis. Please try again.</div>';
+
+        } finally {
+            checkBtn.disabled = false;
+            checkBtn.textContent = "Check Grammar";
+        }
+    }
+
+    function renderIssues(issues) {
+        const container = document.getElementById("results");
+
+        if (!issues.length) {
+            container.innerHTML =
+                '<div class="empty">No grammar issues found.</div>';
+            return;
+        }
+
+        container.innerHTML = issues.map(function (issue, index) {
+            const original = issue.original ||
+                issue.original_text || issue.context?.text || "Not available";
+
+            const suggestions = issue.suggestions ||
+                (issue.suggestion ? [issue.suggestion] : []) ||
+                (issue.suggested_text ? [issue.suggested_text] : []);
+
+            const suggestion = Array.isArray(suggestions)
+                ? suggestions[0]
+                : suggestions;
+
+            const category = issue.category ||
+                issue.issue_type || issue.type || "Grammar";
+
+            const explanation = issue.message ||
+                issue.explanation || "No explanation available.";
+
+            return `
+                <div class="issue">
+                    <div class="issue-top">
+                        <strong>Issue ${index + 1}</strong>
+                        <span class="tag">${escapeHTML(category)}</span>
+                    </div>
+
+                    <p>
+                        Incorrect:
+                        <span class="wrong">${escapeHTML(original)}</span>
+                    </p>
+
+                    <p style="margin-top:10px;">
+                        Suggested:
+                        <span class="suggestion">
+                            ${escapeHTML(suggestion || "No suggestion available")}
+                        </span>
+                    </p>
+
+                    <p class="explanation">
+                        ${escapeHTML(explanation)}
+                    </p>
+                </div>
+            `;
+        }).join("");
+    }
+
+    function clearAll() {
+        input.value = "";
+
+        document.getElementById("totalIssues").textContent = "0";
+        document.getElementById("grammarIssues").textContent = "0";
+        document.getElementById("wordCount").textContent = "0";
+
+        document.getElementById("results").innerHTML =
+            '<div class="empty">Your grammar analysis results will appear here.</div>';
+
+        message.textContent = "Text cleared.";
+    }
+</script>
+
+</body>
+</html>

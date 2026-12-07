@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>WriteGuard | Plagiarism Checker</title>
+    <title>WriteGuard | Document Analysis</title>
 
     <style>
         * {
@@ -15,55 +15,48 @@
         }
 
         body {
+            min-height: 100vh;
             background: #f4f6fb;
             color: #20263a;
-            min-height: 100vh;
+            display: flex;
         }
 
         .sidebar {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 250px;
-            height: 100vh;
-            background: #172033;
+            width: 245px;
+            min-height: 100vh;
+            background: #171d32;
             color: white;
-            padding: 30px 20px;
+            padding: 28px 18px;
         }
 
         .logo {
             font-size: 25px;
-            margin-bottom: 45px;
+            font-weight: bold;
+            margin: 0 0 38px 10px;
         }
 
         .logo span {
-            color: #6c8cff;
+            color: #8295ff;
         }
 
-        .menu-title {
-            font-size: 11px;
-            color: #9ba8c0;
-            margin-bottom: 15px;
-            letter-spacing: 1px;
-        }
-
-        .sidebar a {
+        .nav a {
             display: block;
-            padding: 14px;
-            margin: 7px 0;
-            color: #d5dbea;
+            color: #cbd0df;
             text-decoration: none;
+            padding: 13px 14px;
+            margin-bottom: 8px;
             border-radius: 8px;
+            font-size: 14px;
         }
 
-        .sidebar a:hover,
-        .sidebar a.active {
-            background: #293957;
+        .nav a:hover,
+        .nav a.active {
+            background: #303b61;
             color: white;
         }
 
         .main {
-            margin-left: 250px;
+            flex: 1;
             padding: 35px;
         }
 
@@ -72,182 +65,181 @@
             justify-content: space-between;
             align-items: center;
             margin-bottom: 35px;
+            gap: 15px;
         }
 
         .topbar h1 {
             font-size: 27px;
         }
 
-        .topbar p {
-            color: #7c879d;
-            margin-top: 8px;
+        .plan {
+            background: white;
+            border: 1px solid #e5e8f0;
+            border-radius: 20px;
+            padding: 10px 17px;
+            font-size: 13px;
         }
 
-        .profile {
-            background: white;
-            padding: 12px 18px;
-            border-radius: 10px;
-            font-weight: bold;
+        .welcome {
+            margin-bottom: 25px;
+        }
+
+        .welcome h2 {
+            font-size: 23px;
+            margin-bottom: 9px;
+        }
+
+        .welcome p {
+            color: #737b91;
+            line-height: 1.6;
         }
 
         .upload-card {
-            background: white;
-            padding: 35px;
-            border-radius: 16px;
             max-width: 850px;
-            margin: 0 auto;
-            box-shadow: 0 5px 25px rgba(0,0,0,.04);
+            background: white;
+            border: 1px solid #e8eaf1;
+            border-radius: 16px;
+            padding: 30px;
+            box-shadow: 0 8px 25px rgba(20, 30, 60, 0.04);
         }
 
-        .upload-card h2 {
+        .upload-card h3 {
+            font-size: 19px;
             margin-bottom: 10px;
         }
 
-        .subtitle {
-            color: #7c879d;
-            margin-bottom: 30px;
+        .description {
+            color: #7b8295;
+            font-size: 14px;
+            margin-bottom: 25px;
+            line-height: 1.6;
         }
 
         .drop-area {
-            border: 2px dashed #aab8d5;
-            background: #f8faff;
-            border-radius: 14px;
-            padding: 55px 20px;
+            border: 2px dashed #b8c2e8;
+            border-radius: 13px;
+            padding: 45px 20px;
             text-align: center;
+            background: #fafbff;
             cursor: pointer;
-            transition: .2s;
-        }
-
-        .drop-area:hover {
-            border-color: #5578f5;
-            background: #f1f5ff;
         }
 
         .upload-icon {
-            font-size: 45px;
-            margin-bottom: 15px;
+            font-size: 42px;
+            margin-bottom: 14px;
         }
 
-        .drop-area h3 {
-            margin-bottom: 10px;
+        .drop-area h4 {
+            font-size: 17px;
+            margin-bottom: 9px;
         }
 
         .drop-area p {
-            color: #8792a8;
-            font-size: 14px;
+            color: #81889a;
+            font-size: 13px;
+            margin-bottom: 17px;
         }
 
-        .file-name {
-            margin-top: 18px;
-            color: #4569db;
-            font-weight: bold;
-            overflow-wrap: anywhere;
+        .browse {
+            display: inline-block;
+            background: #5369e8;
+            color: white;
+            padding: 11px 20px;
+            border-radius: 7px;
+            font-size: 13px;
         }
 
         input[type="file"] {
             display: none;
         }
 
-        .info {
-            display: flex;
-            justify-content: center;
-            gap: 15px;
-            flex-wrap: wrap;
-            margin-top: 22px;
-            color: #78849a;
+        .file-name {
+            margin-top: 17px;
             font-size: 13px;
+            color: #5369e8;
+            overflow-wrap: anywhere;
+        }
+
+        .formats {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-top: 20px;
+        }
+
+        .format {
+            padding: 8px 13px;
+            background: #f1f3fa;
+            border-radius: 6px;
+            color: #606980;
+            font-size: 12px;
         }
 
         .submit-btn {
             width: 100%;
-            padding: 16px;
+            margin-top: 25px;
             border: none;
-            border-radius: 10px;
-            background: #5275ed;
+            background: #5369e8;
             color: white;
-            font-size: 16px;
+            padding: 15px;
+            border-radius: 8px;
+            font-size: 15px;
             font-weight: bold;
             cursor: pointer;
-            margin-top: 28px;
         }
 
         .submit-btn:hover {
-            background: #3e60d5;
+            background: #4055d2;
         }
 
         .submit-btn:disabled {
-            opacity: .6;
+            opacity: 0.6;
             cursor: not-allowed;
         }
 
-        .flash {
-            padding: 14px 18px;
-            border-radius: 9px;
-            margin-bottom: 15px;
-            overflow-wrap: anywhere;
+        .note {
+            margin-top: 17px;
+            color: #9298a8;
+            font-size: 12px;
+            line-height: 1.6;
         }
 
-        .flash.error {
-            background: #ffe9e9;
-            color: #b42318;
-        }
+        @media (max-width: 750px) {
+            body {
+                display: block;
+            }
 
-        .flash.success {
-            background: #e5f8ec;
-            color: #16723c;
-        }
-
-        .flash.warning {
-            background: #fff5dc;
-            color: #8a5b00;
-        }
-
-        .features {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 15px;
-            margin-top: 30px;
-        }
-
-        .feature {
-            background: #f8faff;
-            padding: 20px;
-            border-radius: 12px;
-        }
-
-        .feature h4 {
-            margin-bottom: 8px;
-        }
-
-        .feature p {
-            color: #7c879d;
-            font-size: 13px;
-            line-height: 1.5;
-        }
-
-        @media(max-width: 850px) {
             .sidebar {
-                position: relative;
                 width: 100%;
-                height: auto;
+                min-height: auto;
+                padding: 18px;
             }
 
             .logo {
-                margin-bottom: 20px;
+                margin-bottom: 15px;
+            }
+
+            .nav {
+                display: flex;
+                overflow-x: auto;
+                gap: 5px;
+            }
+
+            .nav a {
+                white-space: nowrap;
             }
 
             .main {
-                margin-left: 0;
                 padding: 20px;
             }
 
-            .features {
-                grid-template-columns: 1fr;
+            .topbar {
+                align-items: flex-start;
+                flex-direction: column;
             }
 
-            .topbar {
-                gap: 15px;
-                flex-wrap: wrap;
+            .upload-card {
+                padding: 20px;
             }
         }
     </style>
@@ -255,228 +247,141 @@
 
 <body>
 
-<aside class="sidebar">
+    <aside class="sidebar">
+        <div class="logo">Write<span>Guard.</span></div>
 
-    <h2 class="logo">Write<span>Guard.</span></h2>
+        <nav class="nav">
+            <a href="/dashboard">Dashboard</a>
+            <a href="/" class="active">Plagiarism Checker</a>
+            <a href="/ai-detector">AI Detector</a>
+            <a href="/grammar">Grammar Checker</a>
+            <a href="/writing-assistant">Writing Assistant</a>
+            <a href="/live-editor">Live Writing Editor</a>
+            <a href="/documents">My Documents</a>
+            <a href="/history">Scan History</a>
+        </nav>
+    </aside>
 
-    <p class="menu-title">WORKSPACE</p>
+    <main class="main">
 
-    <a href="{{ url_for('dashboard') }}">▦ Dashboard</a>
-
-    <a href="{{ url_for('plagiarism') }}" class="active">
-        ✎ Plagiarism Checker
-    </a>
-
-    <a href="{{ url_for('grammar') }}">✓ Grammar Checker</a>
-
-    <a href="{{ url_for('history') }}">◷ Scan History</a>
-
-    <p class="menu-title" style="margin-top:35px;">TOOLS</p>
-
-    <a href="{{ url_for('ai_detector') }}">✧ AI Detector</a>
-
-    <a href="{{ url_for('writing_assistant') }}">
-        ✍ Writing Assistant
-    </a>
-
-</aside>
-
-
-<main class="main">
-
-    <div class="topbar">
-
-        <div>
+        <header class="topbar">
             <h1>Plagiarism Checker</h1>
-            <p>Check your document for originality and grammar issues.</p>
-        </div>
+            <div class="plan">Free Plan</div>
+        </header>
 
-        <div class="profile">WriteGuard User</div>
+        <section class="welcome">
+            <h2>Check your document</h2>
+            <p>
+                Upload your document to analyse plagiarism,
+                grammar, spelling and writing quality.
+            </p>
+        </section>
 
-    </div>
+        <section class="upload-card">
 
+            <h3>Upload Document</h3>
 
-    {% with messages = get_flashed_messages(with_categories=true) %}
+            <p class="description">
+                Select a document from your computer to begin
+                the writing analysis process.
+            </p>
 
-        {% for category, message in messages %}
+            <form id="uploadForm"
+                  action="/upload"
+                  method="POST"
+                  enctype="multipart/form-data">
 
-            <div class="flash {{ category }}">
-                {{ message }}
-            </div>
+                <label class="drop-area" for="document">
+                    <div class="upload-icon">📄</div>
 
-        {% endfor %}
+                    <h4>Drag and drop your document</h4>
 
-    {% endwith %}
+                    <p>
+                        Or browse files from your computer
+                    </p>
 
+                    <span class="browse">Choose File</span>
 
-    <section class="upload-card">
+                    <input
+                        type="file"
+                        id="document"
+                        name="file"
+                        accept=".pdf,.docx,.txt"
+                        required
+                    >
 
-        <h2>Upload your document</h2>
+                    <div class="file-name" id="fileName">
+                        No file selected
+                    </div>
+                </label>
 
-        <p class="subtitle">
-            Upload a document to start your plagiarism analysis.
-        </p>
+                <div class="formats">
+                    <span class="format">PDF</span>
+                    <span class="format">DOCX</span>
+                    <span class="format">TXT</span>
+                    <span class="format">Maximum 10 MB</span>
+                </div>
 
+                <button type="submit" class="submit-btn" id="submitBtn">
+                    Analyse Document
+                </button>
 
-        <form
-            id="uploadForm"
-            action="{{ url_for('upload_file') }}"
-            method="POST"
-            enctype="multipart/form-data"
-        >
+            </form>
 
-            <label class="drop-area" for="document">
+            <p class="note">
+                Your document will be processed for the analysis
+                features enabled in your WriteGuard application.
+            </p>
 
-                <div class="upload-icon">☁️</div>
+        </section>
 
-                <h3>Choose a document</h3>
+    </main>
 
-                <p>
-                    Click here to browse your files
-                </p>
+    <script>
+        const fileInput = document.getElementById("document");
+        const fileName = document.getElementById("fileName");
+        const uploadForm = document.getElementById("uploadForm");
+        const submitBtn = document.getElementById("submitBtn");
 
-                <p class="file-name" id="fileName">
-                    No file selected
-                </p>
-
-            </label>
-
-
-            <input
-                type="file"
-                id="document"
-                name="document"
-                accept=".txt,.pdf,.docx"
-                required
-            >
-
-
-            <div class="info">
-
-                <span>TXT supported</span>
-
-                <span>PDF supported</span>
-
-                <span>DOCX supported</span>
-
-                <span>Maximum 10 MB</span>
-
-            </div>
-
-
-            <button
-                type="submit"
-                class="submit-btn"
-                id="submitBtn"
-            >
-                Start Analysis →
-            </button>
-
-        </form>
-
-
-        <div class="features">
-
-            <div class="feature">
-                <h4>🔍 Plagiarism Scan</h4>
-                <p>
-                    Check document similarity using Copyleaks.
-                </p>
-            </div>
-
-            <div class="feature">
-                <h4>✓ Grammar Check</h4>
-                <p>
-                    Detect grammar and spelling issues.
-                </p>
-            </div>
-
-            <div class="feature">
-                <h4>📊 Detailed Report</h4>
-                <p>
-                    View plagiarism scores and matched sources.
-                </p>
-            </div>
-
-        </div>
-
-    </section>
-
-</main>
-
-
-<script>
-
-    const fileInput = document.getElementById("document");
-
-    const fileName = document.getElementById("fileName");
-
-    const uploadForm = document.getElementById("uploadForm");
-
-    const submitBtn = document.getElementById("submitBtn");
-
-
-    fileInput.addEventListener("change", function () {
-
-        if (this.files.length > 0) {
-
+        fileInput.addEventListener("change", function () {
             const file = this.files[0];
 
-            const allowedExtensions = [
-                "txt", "pdf", "docx"
-            ];
+            if (!file) {
+                fileName.textContent = "No file selected";
+                return;
+            }
 
-            const extension = file.name
-                .split(".")
-                .pop()
-                .toLowerCase();
+            const allowedExtensions = ["pdf", "docx", "txt"];
+            const extension = file.name.split(".").pop().toLowerCase();
 
             if (!allowedExtensions.includes(extension)) {
-
-                alert("Only TXT, PDF and DOCX files are allowed.");
-
+                alert("Only PDF, DOCX and TXT files are allowed.");
                 this.value = "";
-
                 fileName.textContent = "No file selected";
-
                 return;
             }
 
             if (file.size > 10 * 1024 * 1024) {
-
-                alert("File size must be below 10 MB.");
-
+                alert("File size must be 10 MB or less.");
                 this.value = "";
-
                 fileName.textContent = "No file selected";
-
                 return;
             }
 
-            fileName.textContent = file.name;
-        }
+            fileName.textContent = "Selected: " + file.name;
+        });
 
-    });
+        uploadForm.addEventListener("submit", function (event) {
+            if (!fileInput.files.length) {
+                event.preventDefault();
+                alert("Please select a document first.");
+                return;
+            }
 
-
-    uploadForm.addEventListener("submit", function (event) {
-
-        if (!fileInput.files.length) {
-
-            event.preventDefault();
-
-            alert("Please select a document first.");
-
-            return;
-        }
-
-        submitBtn.disabled = true;
-
-        submitBtn.textContent = "Uploading and checking...";
-
-    });
-
-</script>
+            submitBtn.disabled = true;
+            submitBtn.textContent = "Uploading...";
+        });
+    </script>
 
 </body>
 </html>

@@ -9,27 +9,44 @@ __pycache__/
 *.py[cod]
 *$py.class
 
-# Virtual environment
+# Virtual environments
 venv/
 .venv/
 env/
 
-# Uploaded documents
+# Uploaded documents and user files
 documents/*
 !documents/.gitkeep
 
-# Scan results and private reports
+uploads/*
+!uploads/.gitkeep
+
+# Generated scan results and reports
 scan_results/*
 !scan_results/.gitkeep
 
-# Temporary files
-*.tmp
-*.log
+# Generated PDF files
+*.generated.pdf
+*_annotated.pdf
+*_report.pdf
+*_corrected.pdf
 
-# Editor settings
+# Logs and temporary files
+*.log
+*.tmp
+temp/
+tmp/
+
+# IDE and editor files
 .vscode/
+.idea/
 
 # Operating system files
 .DS_Store
 Thumbs.db
 desktop.ini
+
+# Test and coverage files
+.pytest_cache/
+.coverage
+htmlcov/

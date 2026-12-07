@@ -1,0 +1,480 @@
+%PDF-1.4
+%‚„œ”
+1 0 obj
+<<
+/Producer (pypdf)
+>>
+endobj
+2 0 obj
+<<
+/Type /Pages
+/Count 4
+/Kids [ 4 0 R 12 0 R 14 0 R 19 0 R ]
+>>
+endobj
+3 0 obj
+<<
+/Type /Catalog
+/Pages 2 0 R
+>>
+endobj
+4 0 obj
+<<
+/Contents 5 0 R
+/MediaBox [ 0 0 595.2756 841.8898 ]
+/Resources <<
+/Font 6 0 R
+/ProcSet [ /ImageB /ImageC /ImageI /PDF /Text ]
+>>
+/Rotate 0
+/Trans <<
+>>
+/Type /Page
+/Parent 2 0 R
+>>
+endobj
+5 0 obj
+[ 10 0 R 11 0 R ]
+endobj
+6 0 obj
+<<
+/F1 7 0 R
+/F1-0 9 0 R
+/F2 8 0 R
+>>
+endobj
+7 0 obj
+<<
+/BaseFont /Helvetica
+/Encoding /WinAnsiEncoding
+/Name /F1
+/Subtype /Type1
+/Type /Font
+>>
+endobj
+8 0 obj
+<<
+/BaseFont /Helvetica-Bold
+/Encoding /WinAnsiEncoding
+/Name /F2
+/Subtype /Type1
+/Type /Font
+>>
+endobj
+9 0 obj
+<<
+/BaseFont /Helvetica
+/Encoding /WinAnsiEncoding
+/Name /F1
+/Subtype /Type1
+/Type /Font
+>>
+endobj
+10 0 obj
+<<
+/Length 4466
+>>
+stream
+q
+1 0 0 1 0 0 cm  BT /F1 12 Tf 14.4 TL ET
+q
+1 0 0 1 68.3622 754.1969 cm
+q
+BT 1 0 0 1 0 5 Tm 44.22559 0 Td 25 TL /F2 20 Tf .12549 .14902 .227451 rg (WriteGuard \226 Grammar & Spelling Test) Tj T* -44.22559 0 Td ET
+Q
+Q
+q
+1 0 0 1 68.3622 733.1969 cm
+q
+.407843 .439216 .52549 rg
+BT 1 0 0 1 0 4 Tm /F1 9 Tf 13 TL 64.45409 0 Td (Sample PDF for testing spelling, grammar, punctuation and capitalization detection) Tj T* -64.45409 0 Td ET
+Q
+Q
+q
+1 0 0 1 68.3622 698.1969 cm
+q
+.388235 .356863 1 rg
+BT 1 0 0 1 0 4 Tm /F2 13 Tf 17 TL (Instructions) Tj T* ET
+Q
+Q
+q
+1 0 0 1 68.3622 640.1969 cm
+q
+.12549 .14902 .227451 rg
+BT 1 0 0 1 0 40.5 Tm /F1 10.5 Tf 17 TL (Upload this PDF to your WriteGuard application. It intentionally contains several writing mistakes.) Tj T* (The purpose is to check whether the application can extract the text, identify issues, show their) Tj T* (locations, suggest corrections and create a separate corrected PDF.) Tj T* ET
+Q
+Q
+q
+1 0 0 1 68.3622 613.1969 cm
+q
+.388235 .356863 1 rg
+BT 1 0 0 1 0 4 Tm /F2 13 Tf 17 TL (1. Student Introduction) Tj T* ET
+Q
+Q
+q
+1 0 0 1 68.3622 555.1969 cm
+q
+.12549 .14902 .227451 rg
+BT 1 0 0 1 0 40.5 Tm /F1 10.5 Tf 17 TL (my name is rahul sen and i am a student of computer science. I lives in kolkata and studying in a) Tj T* (engineering college. I has a strong interest in programming, database and web development.) Tj T* (Every day i practice java and sql because it help me to improve my technical skill.) Tj T* ET
+Q
+Q
+q
+1 0 0 1 68.3622 528.1969 cm
+q
+.388235 .356863 1 rg
+BT 1 0 0 1 0 4 Tm /F2 13 Tf 17 TL (2. A Short Report About Technology) Tj T* ET
+Q
+Q
+q
+1 0 0 1 68.3622 470.1969 cm
+q
+.12549 .14902 .227451 rg
+BT 1 0 0 1 0 40.5 Tm /F1 10.5 Tf 17 TL (Technology have changed the way people communicate, learn and work. Many student uses) Tj T* (computers for complete there assignments. However, some people does not check there writing) Tj T* (before submitting it. This can create confusing sentences and reduce the quality of a report) Tj T* ET
+Q
+Q
+q
+1 0 0 1 68.3622 443.1969 cm
+q
+.388235 .356863 1 rg
+BT 1 0 0 1 0 4 Tm /F2 13 Tf 17 TL (3. Project Description) Tj T* ET
+Q
+Q
+q
+1 0 0 1 68.3622 368.1969 cm
+q
+.12549 .14902 .227451 rg
+BT 1 0 0 1 0 57.5 Tm /F1 10.5 Tf 17 TL (Our project is a document checking system. It analyse a uploaded file and find speling mistakes,) Tj T* (grammer errors and punctuation problem. The system should shows the wrong words inside the) Tj T* (document, and gives a correct suggestion. Users can apply each correction or replace all) Tj T* (suggestion at once.) Tj T* ET
+Q
+Q
+q
+1 0 0 1 68.3622 341.1969 cm
+q
+.388235 .356863 1 rg
+BT 1 0 0 1 0 4 Tm /F2 13 Tf 17 TL (4. Punctuation and Capitalization) Tj T* ET
+Q
+Q
+q
+1 0 0 1 68.3622 283.1969 cm
+q
+.12549 .14902 .227451 rg
+BT 1 0 0 1 0 40.5 Tm /F1 10.5 Tf 17 TL (there are many useful programming languages such as java, python and c. do you know why) Tj T* (writing clearly is important. good documentation helps the team understand a project, find errors,) Tj T* (and maintain the software. please review this paragraph carefully) Tj T* ET
+Q
+Q
+q
+1 0 0 1 68.3622 256.1969 cm
+q
+.388235 .356863 1 rg
+BT 1 0 0 1 0 4 Tm /F2 13 Tf 17 TL (5. Repeated and Awkward Sentences) Tj T* ET
+Q
+Q
+q
+1 0 0 1 68.3622 198.1969 cm
+q
+.12549 .14902 .227451 rg
+BT 1 0 0 1 0 40.5 Tm /F1 10.5 Tf 17 TL (The application are useful for students. The application are useful for teachers. It can helps users) Tj T* (to find mistake quickly. If a user correct the document, the corrected version should be saved as a) Tj T* (new file and the original file must not be deleted.) Tj T* ET
+Q
+Q
+q
+1 0 0 1 68.3622 181.1969 cm
+Q
+q
+1 0 0 1 68.3622 154.1969 cm
+q
+.388235 .356863 1 rg
+BT 1 0 0 1 0 4 Tm /F2 13 Tf 17 TL (Testing checklist) Tj T* ET
+Q
+Q
+q
+1 0 0 1 79.37008 66.19685 cm
+q
+.388235 .356863 1 rg
+n 0 81 436.5354 -27 re f*
+.972549 .976471 .988235 rg
+n 0 54 436.5354 -54 re f*
+1 1 1 rg
+BT /F2 9 Tf 13 TL ET
+BT 1 0 0 1 8 65 Tm (Test area) Tj T* ET
+BT 1 0 0 1 127.0551 65 Tm (Expected check) Tj T* ET
+0 0 0 rg
+BT /F1 9 Tf 13 TL ET
+BT 1 0 0 1 8 38 Tm (Spelling) Tj T* ET
+BT 1 0 0 1 127.0551 38 Tm (speling, grammer) Tj T* ET
+BT 1 0 0 1 8 11 Tm (Grammar) Tj T* ET
+BT 1 0 0 1 127.0551 11 Tm (I lives, Technology have, It can helps) Tj T* ET
+q
+1 J
+1 j
+.87451 .890196 .933333 RG
+.5 w
+n 0 81 m 436.5354 81 l S
+n 0 0 m 0 81 l S
+n 436.5354 0 m 436.5354 81 l S
+n 0 0 m 436.5354 0 l S
+n 0 54 m 436.5354 54 l S
+n 0 27 m 436.5354 27 l S
+n 119.0551 0 m 119.0551 81 l S
+Q
+Q
+Q
+ 
+
+Q
+
+endstream
+endobj
+11 0 obj
+<<
+/Length 1277
+>>
+stream
+q
+0.0 0.0 595.2756 841.8898 re
+W
+n
+1 0 0 1 0 0 cm
+BT
+/F1-0 12 Tf
+14.4 TL
+ET
+0 0 0 RG
+0.8 w
+n
+134.2917 594.1969 m
+156.4677 594.1969 l
+S
+n
+196.7457 594.1969 m
+202.5837 594.1969 l
+S
+n
+370.6572 594.1969 m
+392.2452 594.1969 l
+S
+n
+412.0902 594.1969 m
+443.0232 594.1969 l
+S
+n
+68.3622 577.1969 m
+74.2002 577.1969 l
+S
+n
+182.7597 577.1969 m
+196.7667 577.1969 l
+S
+n
+123.2142 560.1969 m
+129.0522 560.1969 l
+S
+n
+216.5907 560.1969 m
+227.6787 560.1969 l
+S
+n
+284.2947 560.1969 m
+304.1292 560.1969 l
+S
+n
+235.2042 530.6369 m
+302.8822 530.6369 l
+S
+n
+68.3622 509.1969 m
+131.3937 509.1969 l
+S
+n
+425.5302 509.1969 m
+482.7342 509.1969 l
+S
+n
+189.7422 492.1969 m
+213.6717 492.1969 l
+S
+n
+394.5762 492.1969 m
+414.4212 492.1969 l
+S
+n
+295.3722 424.1969 m
+328.6362 424.1969 l
+S
+n
+331.5552 424.1969 m
+337.3932 424.1969 l
+S
+n
+445.3752 424.1969 m
+479.2167 424.1969 l
+S
+n
+77.6967 407.1969 m
+119.1192 407.1969 l
+S
+n
+367.1397 407.1969 m
+391.6467 407.1969 l
+S
+n
+206.6472 305.1969 m
+227.0802 305.1969 l
+S
+n
+202.5942 288.1969 m
+231.7737 288.1969 l
+S
+n
+476.9067 237.1969 m
+499.0827 237.1969 l
+S
+n
+228.8442 220.1969 m
+255.6822 220.1969 l
+S
+n
+215.9292 102.6968 m
+239.9412 102.6968 l
+S
+n
+247.9422 102.6968 m
+282.7902 102.6968 l
+S
+n
+87.37008 75.69685 m
+94.37208 75.69685 l
+S
+n
+215.4252 75.69685 m
+234.4332 75.69685 l
+S
+Q
+
+endstream
+endobj
+12 0 obj
+<<
+/Contents 13 0 R
+/MediaBox [ 0 0 595.2756 841.8898 ]
+/Resources <<
+/Font 6 0 R
+/ProcSet [ /PDF /Text /ImageB /ImageC /ImageI ]
+>>
+/Rotate 0
+/Trans <<
+>>
+/Type /Page
+/Parent 2 0 R
+>>
+endobj
+13 0 obj
+<<
+/Filter [ /ASCII85Decode /FlateDecode ]
+/Length 776
+>>
+stream
+GasamgJZc[&:Ml+S4C_POF290H3%V=ZpS'DoNBfR1%>]U*h%P+=7QM^Bk\R-dI*U4/*39,E4U`"b\Q-bL9h6gi??rB"=uf]L%B,%^CaCUS2*=k4@'Yh-IO:g*2T'q,b?*0q-fLU4r*A;9k+c7)YamPr@l$d(IK]hO#JVL]eDuCcR=SQ4\,F'9#M')M\/@0NPo^.&#l&HT4XnW4Cj&.G#73I;n[b39"mT7L[=e=Sa^+._beS=k<D%n)c\$<WI2ItE!MalMgol06:^]7G,:=$q+I0^D-gp@@Hmq5=fW4#-SRVNS#4S/:p`3h"85Idn1mc@5B-hX6^+"uIl^>TcXl"#bq6@k<M;?gf0_G"mKYd3,!dgRrbjrR(cU/`4W`>Ma,=$1:69\`<@>12$Mf;!g[9T@f+(f3)hhMH-sKQM.'3h@d=&K48K89`92\M',k^s+Kl<:s(?/a7?N$fH]<(LM<`_FabTZBuPSaK1ba#n-Z@r!6^Ynq:3.KZYc[$b_nUt.r=fj'IneI>EF+QN^9$li@-!rH'*P]2OdFD+2r5eJ#M!8C6(\:tE2LWC$,k/VO5P50X%&*:bBTj<+GK?;gX`5!NFmK$7Y&MN$(L@ePkQ+1\>,0pugQaoo.moP\;2pj7XJuB)-EY'c;\s:7e<E-_duq[O6IMlL[:.!AripXF:ae[k.qku$fau(olYHUH,3*PR'(W+gB7b^2OX*#b\#lg4`Qc4[;WENbNOg+*/oX\0IZGG9n!.ap2+hBBW`BmOV-nZ8f_bsPh-9=~>
+endstream
+endobj
+14 0 obj
+<<
+/Contents 15 0 R
+/MediaBox [ 0 0 595.2756 841.8898 ]
+/Resources <<
+/Font 16 0 R
+/ProcSet [ /PDF /Text /ImageB /ImageC /ImageI ]
+>>
+/Rotate 0
+/Trans <<
+>>
+/Type /Page
+/Parent 2 0 R
+>>
+endobj
+15 0 obj
+<<
+/Filter [ /ASCII85Decode /FlateDecode ]
+/Length 1684
+>>
+stream
+Gb!#\gMYb*&:O:SbbMX4=Rd_1O6pghAC4$g)q^Lk0G\N3PpMckdUp7C6!Yn\[ULUBJdm=andO\$c66i?_%8j3\GEhi!5+l?lh;5MJb]p46O`*!iSAnPF&MmCi##>:-j:aq6q)W7Z'kN[THIh`7t<;2=G221&WC3RX3'+A"5s/6QuCpUHNH0M&;3)pks%XAoq@TsJN&uj*su;hXkMpWrW2WZ0Rr1DI%>XJaFj543+K1J8eJ7H0gtHsZJ+8-R*P=nVp]8U!&@2TA`RGJ%EOi'^')&K:i=`e-7XQl?^)LpSO/5IK]=b0Zjo/#_E49Z5O.iA9>mlJ?j+06bY#@$LJa'T77+q_!b]/A+f=Z4G$iL/P.>]t";V=iE6.!qKO>KF?O[Y9GRa6@DVf"Z!4/>!@erZ!UDH(N4[0PaLkRDH\_jE]9`%t2%dN(fQo3(%gaaVu[%F/[/5a0+"$T>lUZLNbc7Q]>QTCCUWHoc#W3U;KHC\2M11am[QY)qKkE5>ocJ]J#-HJo,Qg0:33mXD>a+l^2%h5!N1Ku1UZZ%.uauklM%sAF-*#rG;8dCua?*%&sb]=L=+m?)uh\-FU-RaTCp\)K-1&0jKkbbtemP0DuAIA9g@.80LY5Y6[1(jlATo!s/E52[TJ9d?7qA'Zg""/L!-f.)m>9PR!'%&aANeMsr$+_m9Yh!iP;*\eS>)[_<HA?R"0gTbg[&^tIDY+3#(.CCa-T86GEIi%]#fq$7.dX38h5_5Je[[6hQSJo,ZDGZB!kG;A>Hs8-,W^K-\$.ac]hVP5*"lhZ:()0\(;^nW4CFpEArM"jF)t"e$nl":nP71_$%"5Kca6?<:M?:jBdG%8.]RlrhqM*`ZqVW-42-%*7ZE0mOeg7./3j]SF@s].#_bU,d?N+9HA?Q?c4GBmj&#kqACK5ScYLS!%2-U-1.S4$0^;FQlrhdADhOWe(Ib<2rik3-p\Q8h0DS7D[BM-3C2NLj2F6?2:Ma%"l>1SOfIt&4YcI(Q]^]]h3#:!?@ltM__S5&C$X6XPs%$8,,T$p37H<p9ghJ?<rU21Tr@0Q<QaYntm)*`(hJ`/\0[6B5VA3R3>F?OsIh/Sc6Gb*llYt2bh;`5*g,k=:lWt^XL+Sg9/K'c2.am:oKAIPkc!Lmj[HP1Z)f14N"NUS8YfGLC_gJhNj#BAi7cS>*$gJbXX`kb9Y5rM!gH,g*6n+"<7&gV[BuHdq8f`']'Su>t_\EIfQ9#F6(`_3M.`At#Wo?q/IGN^u1Rbp-=*JOb"oekWSI.C4S\+VKc'O([@e<9*1'O_-O+4"G;1Je-/dGU[3!r/#L*B)>R+5?M>,bu/!q)Qu&C3e_]4h'NB10du5oR9de"cbF%.5Gq$LJ&%U=h#4FCF8A"j=R&&p.C4Mc';?6ZJ!pr8lJB(o0?qm)>X[CBa,6IdW*1f&Tt?Ao>hifA?jB:os7D:#O=q6Z/sK65JhhZ2%%N9eQ[[5N[r=I5/Z>h`oQH>.r#kiUGlZG<0631P&8'fLk6l-1FR^2+YgZm)lK=8Zq=\!mBA8>,Kbr#nlZk\NAb4ckjIp07W^LK_QcfIn2)N(P)N[AUc.G%h//r\!&tX7dG5nF,rC-]`3Ym:62RAH2/>+n9Ne,`5!KV"!8A)B;iQNZj-On5_RBjEb>?u;8[ueg,jBQ^9^]Lf7GugIq\6BKFa:H!:D*91]~>
+endstream
+endobj
+16 0 obj
+<<
+/F1 17 0 R
+/F2 18 0 R
+>>
+endobj
+17 0 obj
+<<
+/BaseFont /Helvetica
+/Encoding /WinAnsiEncoding
+/Name /F1
+/Subtype /Type1
+/Type /Font
+>>
+endobj
+18 0 obj
+<<
+/BaseFont /Helvetica-Bold
+/Encoding /WinAnsiEncoding
+/Name /F2
+/Subtype /Type1
+/Type /Font
+>>
+endobj
+19 0 obj
+<<
+/Contents 20 0 R
+/MediaBox [ 0 0 595.2756 841.8898 ]
+/Resources <<
+/Font 16 0 R
+/ProcSet [ /PDF /Text /ImageB /ImageC /ImageI ]
+>>
+/Rotate 0
+/Trans <<
+>>
+/Type /Page
+/Parent 2 0 R
+>>
+endobj
+20 0 obj
+<<
+/Filter [ /ASCII85Decode /FlateDecode ]
+/Length 2262
+>>
+stream
+Gb!l"h/h=/&qAM?YqJ&rG&2okLFDg:3c3SmEmng<Pde<@j@V`L"D@eBUAO7p(6g5pM'Ljt8uGUKa!S;-ITZRbMqo\t+GL`#s'+%S5H`qt$O//5eJ_O*A[)"GIU::eAmHJ_GoA:*78cBKUet=6%*Em>2iEtNrP6>NAi!?s6_;5X/W(t&QOIbp(_":XgDLG<;kG:PluA4b;'D"l"-O`cKno]?;2u`S+c15AeaVoo!X2l4rTM#5eS=""2mE-!<o4P2S(X8eTEU8E1saU#Gd!(Y#fS)Lr9,1*ArAVuZ:.%6Qe&U+/"/)rBTXSa+7-U_ZU*o1<fa!;O=gH53;*od5q.NA>imd]-GRW/<rA:dlqt"](?%WDUg/==Opm#L%XA5(9m7KTO<b-g27P6T>"bi=6>^,.9a0*fj"0PMgHn-dX*_NI$!+O8\d"*O;)aL:DO`+$dX]riHX#;E\e/5VTQ#td2[sqp&`o\tIkeU=\J\gC_'$5B?FHS9BWnhOi`78mNBsXC3C%)]+eB'T/UI<)jd(kHe?DAo@lVd^k<+.o`t8_Y>c'V#enU,iTWsqDS]5?>>NHmI9CGC;<k#Ad>D0G!d$3=G,!;EdE:sEf#K*omnhT;XpaW`X<M:2ZnUJr\DH/QK?T'dVl#Lel*Y*4KZFS%p34L']%_^%t_KFW*d;uq%0\&n,gu0=!D<JoQ\^MNM/bp"NLR[RBqMXV&%gKS]EiZRsRm!8o0AAi+I(d.?UVDGpDS]_5ggLBAa+.YZ0.,k0qRA*sj?L3/K6;$bl>df0B#2oGa!/#!BVRe0md)V`T+tJHg4IdmgF%MQV/DRY[hA]NV,gVrBV;b"D8,Vei`s+C:1Ni;0MSF*$,U+3$Ec%O:,'>Q7-.]ANP#W!h%g0*FkQL6aA"!/2kJkf"G<d4?;BgLALOa$'1_RT?"S.[mGR8@<t]1C2dI=4_EoJO_kg/mY+a9C6qH+ris'N+XZSbNfT/YP`#(-=:MhLO0teA/LWL9tH[FEVKL:,D4#g8kr.L)Ro:lmmfId$&2H&2p#R^nse'Sqm5Cj"!do@!Dln;F/%/5!:)po<%'B(WZ/Un)42l5U$.5HRGb@lpr-f?s$k(_k41m^4_^ES[c%gU`ro!gCoUtt=ljhNSj*p&?gY.3hU76Yeb"_#.X(qaX<60ku^l9KR\l1MgtrkhHQ2#m/DLsL>k*1,[Br/6Xa1C/`JdCQo*"i9+t>@G@BEi;S5b$@8HfBr?g%:>Z4%tI(2d#9,t4urGlPE?pq\WOs',R!'+s"O;UaluTup\hoNI=_AQmE$I6qb*OsKQ6pR#Bt"\Jl+MK;B(8Mj[sQtP0k"UJaY2e![&fc]W_5-.WPYF*UoplDTE6rlYW>BV'L@c]b9Taq_;\;Gs(j)eY-I;XKM>E!rg<"5>P,Qaf!GJnumi+l!O!D_+VX1Lf3#hGmt>/V>I#OV\;7Q:A?)2\(:BH4Vk(c3!W'VRmG;kI!Y8.obt>aoqUC?9tfD]2MZ#,]0Af-2\kTWQneAa(+l3VIJ_2=8orYXVo\2Q3HAk,Gh7d]'#fKMLHG%rcKTuO,NJF*L@TRKk#nl2r+A2jbkq"meDo'F0j0V\%Xq?3^=CEU@X1)79c[!R1JP2b!)LjGPRg4YR4')5dPDISMV(Lb/dES8p7gM&W7d*7TdVu9%9]Oi;3VKoW7d)`=Oc\+6S*!GU*1:0HdRpAC*#f[0b@3g(X7`0q3bnU%;PU2iA@KY'Fco`;g>80RCYb;chMp]lR+#>1rs"\UBqFSZ'Y1X2`/O,r67Ulbp"'s?CoE:FIjc=76]TPAUT?G=VNMF`YK,jN3Qh%;3DVrc9?5(l1(5KLMs9Th)?G@7N9C5UT2<Mp>ZfGbKn$)?Q]#n'a;5`[?0/L[g-,PEkYdYo\RegaTW\$dR&WsWX?-(T"3j@K0e*-Kb`D2rQRh&NSm:Y)D%>(;1@K2DQaUU/qY\HRs+;=4Vs7k&c"4/h0sCs>Ug;Bp(C^qK,sDQ8rZ-:1P+aHZmAd]co,'1oEf/;I.E%likLIMDNTZdX#p+[YBba)9$+1MCJf8t:pFi;G7(^?He<3*TZhs[@LYO[;O#&?4U;rsX9C>-m)/ep!M^fs0m_-'n9UC*.BK+tRW%]8lgstN(\UBD]R'RCcBS]/@=ffeH\*.m^(0Ytq:dWfVlRUsJ$1=Y;CK:.b3gYt):U5>?a$`1duUtb.!=?:r!7)?S@o-%SNdo^?ba1,\s6%GPZkN'!m12JV*;7C>LhGn96qYn0;'e;-.M(N[P7RhfU8us~>
+endstream
+endobj
+xref
+0 21
+0000000000 65535 f 
+0000000015 00000 n 
+0000000054 00000 n 
+0000000134 00000 n 
+0000000183 00000 n 
+0000000382 00000 n 
+0000000415 00000 n 
+0000000468 00000 n 
+0000000575 00000 n 
+0000000687 00000 n 
+0000000794 00000 n 
+0000005313 00000 n 
+0000006643 00000 n 
+0000006844 00000 n 
+0000007712 00000 n 
+0000007914 00000 n 
+0000009691 00000 n 
+0000009735 00000 n 
+0000009843 00000 n 
+0000009956 00000 n 
+0000010158 00000 n 
+trailer
+<<
+/Size 21
+/Root 3 0 R
+/Info 1 0 R
+>>
+startxref
+12513
+%%EOF

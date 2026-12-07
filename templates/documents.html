@@ -1,0 +1,316 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WriteGuard | My Documents</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            display: flex;
+            min-height: 100vh;
+            background: #f4f6fb;
+            color: #20263a;
+        }
+
+        .sidebar {
+            width: 245px;
+            flex-shrink: 0;
+            background: #171d32;
+            color: white;
+            padding: 28px 18px;
+        }
+
+        .logo {
+            font-size: 25px;
+            font-weight: bold;
+            margin: 0 0 38px 10px;
+        }
+
+        .logo span {
+            color: #8295ff;
+        }
+
+        .nav a {
+            display: block;
+            color: #cbd0df;
+            text-decoration: none;
+            padding: 13px 14px;
+            margin-bottom: 8px;
+            border-radius: 8px;
+            font-size: 14px;
+        }
+
+        .nav a:hover,
+        .nav a.active {
+            background: #303b61;
+            color: white;
+        }
+
+        .main {
+            flex: 1;
+            min-width: 0;
+            padding: 35px;
+        }
+
+        .topbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+
+        .topbar h1 {
+            font-size: 27px;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 11px 17px;
+            background: #5369e8;
+            color: white;
+            border-radius: 7px;
+            text-decoration: none;
+            font-size: 13px;
+        }
+
+        .summary {
+            background: white;
+            border: 1px solid #e8eaf1;
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 22px;
+        }
+
+        .summary p {
+            color: #7b8396;
+            font-size: 13px;
+            margin-bottom: 8px;
+        }
+
+        .summary h2 {
+            font-size: 28px;
+        }
+
+        .card {
+            background: white;
+            border: 1px solid #e8eaf1;
+            border-radius: 13px;
+            padding: 24px;
+        }
+
+        .card h3 {
+            font-size: 18px;
+            margin-bottom: 20px;
+        }
+
+        .table-wrap {
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 650px;
+        }
+
+        th, td {
+            padding: 14px 11px;
+            text-align: left;
+            border-bottom: 1px solid #edf0f5;
+            font-size: 13px;
+        }
+
+        th {
+            color: #7b8396;
+            font-weight: 600;
+        }
+
+        td {
+            color: #4c556b;
+        }
+
+        .file-name {
+            font-weight: bold;
+            color: #303950;
+            overflow-wrap: anywhere;
+        }
+
+        .file-type {
+            display: inline-block;
+            padding: 5px 9px;
+            background: #f0f2fa;
+            color: #5369e8;
+            border-radius: 5px;
+            font-size: 11px;
+        }
+
+        .empty {
+            text-align: center;
+            padding: 35px 10px;
+            color: #9299a8;
+            font-size: 13px;
+        }
+
+        .empty a {
+            display: inline-block;
+            margin-top: 12px;
+            color: #5369e8;
+            text-decoration: none;
+        }
+
+        @media (max-width: 750px) {
+            body {
+                display: block;
+            }
+
+            .sidebar {
+                width: 100%;
+                padding: 18px;
+            }
+
+            .logo {
+                margin-bottom: 15px;
+            }
+
+            .nav {
+                display: flex;
+                overflow-x: auto;
+                gap: 5px;
+            }
+
+            .nav a {
+                white-space: nowrap;
+            }
+
+            .main {
+                padding: 20px;
+            }
+
+            .topbar {
+                align-items: flex-start;
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <aside class="sidebar">
+        <div class="logo">Write<span>Guard.</span></div>
+
+        <nav class="nav">
+            <a href="/dashboard">Dashboard</a>
+            <a href="/">Plagiarism Checker</a>
+            <a href="/ai-detector">AI Detector</a>
+            <a href="/grammar">Grammar Checker</a>
+            <a href="/writing-assistant">Writing Assistant</a>
+            <a href="/live-editor">Live Writing Editor</a>
+            <a href="/documents" class="active">My Documents</a>
+            <a href="/history">Scan History</a>
+        </nav>
+    </aside>
+
+    <main class="main">
+
+        <header class="topbar">
+            <div>
+                <h1>My Documents</h1>
+                <p style="color:#81899b;font-size:13px;margin-top:7px;">
+                    Manage your uploaded documents.
+                </p>
+            </div>
+
+            <a href="/" class="btn">+ Upload Document</a>
+        </header>
+
+        {% set document_list = documents | default([], true) %}
+
+        <section class="summary">
+            <p>Total Uploaded Documents</p>
+            <h2>{{ document_list | length }}</h2>
+        </section>
+
+        <section class="card">
+
+            <h3>All Documents</h3>
+
+            <div class="table-wrap">
+                <table>
+
+                    <thead>
+                        <tr>
+                            <th>Document Name</th>
+                            <th>File Type</th>
+                            <th>Total Words</th>
+                            <th>Uploaded Date</th>
+                            <th>Document ID</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+
+                        {% for document in document_list %}
+
+                        {% set filename = document.get('filename', 'Untitled') %}
+                        {% set extension = filename.rsplit('.', 1)[-1] | upper if '.' in filename else 'FILE' %}
+
+                        <tr>
+                            <td class="file-name">
+                                {{ filename }}
+                            </td>
+
+                            <td>
+                                <span class="file-type">
+                                    {{ extension }}
+                                </span>
+                            </td>
+
+                            <td>
+                                {{ document.get('total_words', 0) }}
+                            </td>
+
+                            <td>
+                                {{ document.get('uploaded_at', 'N/A') }}
+                            </td>
+
+                            <td>
+                                {{ document.get('id', 'N/A') }}
+                            </td>
+                        </tr>
+
+                        {% else %}
+
+                        <tr>
+                            <td colspan="5" class="empty">
+                                No documents uploaded yet.
+
+                                <br>
+
+                                <a href="/">Upload your first document</a>
+                            </td>
+                        </tr>
+
+                        {% endfor %}
+
+                    </tbody>
+
+                </table>
+            </div>
+
+        </section>
+
+    </main>
+
+</body>
+</html>

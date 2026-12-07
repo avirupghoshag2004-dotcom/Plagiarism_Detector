@@ -2,407 +2,381 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WriteGuard | Scan History</title>
 
-<title>WriteGuard | Scan History</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
 
-<style>
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-    font-family: Arial, sans-serif;
-}
+        body {
+            display: flex;
+            min-height: 100vh;
+            background: #f4f6fb;
+            color: #20263a;
+        }
 
-body {
-    background: #f4f6fb;
-    color: #20263a;
-}
+        .sidebar {
+            width: 245px;
+            background: #171d32;
+            color: white;
+            padding: 28px 18px;
+            flex-shrink: 0;
+        }
 
-.sidebar {
-    position: fixed;
-    width: 250px;
-    height: 100vh;
-    background: #172033;
-    color: white;
-    padding: 30px 20px;
-}
+        .logo {
+            font-size: 25px;
+            font-weight: bold;
+            margin: 0 0 38px 10px;
+        }
 
-.logo {
-    font-size: 25px;
-    margin-bottom: 45px;
-}
+        .logo span {
+            color: #8295ff;
+        }
 
-.logo span {
-    color: #6c8cff;
-}
+        .nav a {
+            display: block;
+            color: #cbd0df;
+            text-decoration: none;
+            padding: 13px 14px;
+            margin-bottom: 8px;
+            border-radius: 8px;
+            font-size: 14px;
+        }
 
-.menu-title {
-    font-size: 11px;
-    color: #9ba8c0;
-    margin: 20px 0 12px;
-}
+        .nav a:hover,
+        .nav a.active {
+            background: #303b61;
+            color: white;
+        }
 
-.sidebar a {
-    display: block;
-    color: #d5dbea;
-    text-decoration: none;
-    padding: 14px;
-    margin: 7px 0;
-    border-radius: 8px;
-}
+        .main {
+            flex: 1;
+            min-width: 0;
+            padding: 35px;
+        }
 
-.sidebar a:hover,
-.sidebar a.active {
-    background: #293957;
-    color: white;
-}
+        .topbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 30px;
+        }
 
-.main {
-    margin-left: 250px;
-    padding: 35px;
-}
+        .topbar h1 {
+            font-size: 27px;
+        }
 
-.topbar {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 15px;
-    margin-bottom: 30px;
-}
+        .btn {
+            display: inline-block;
+            padding: 11px 17px;
+            background: #5369e8;
+            color: white;
+            border-radius: 7px;
+            text-decoration: none;
+            font-size: 13px;
+        }
 
-.topbar p {
-    color: #7c879d;
-    margin-top: 8px;
-}
+        .summary {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 18px;
+            margin-bottom: 25px;
+        }
 
-.profile {
-    background: white;
-    padding: 13px 18px;
-    border-radius: 10px;
-}
+        .summary-card {
+            background: white;
+            border: 1px solid #e8eaf1;
+            border-radius: 12px;
+            padding: 22px;
+        }
 
-.summary {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 18px;
-    margin-bottom: 25px;
-}
+        .summary-card p {
+            color: #7d8598;
+            font-size: 13px;
+            margin-bottom: 12px;
+        }
 
-.card {
-    background: white;
-    padding: 23px;
-    border-radius: 13px;
-}
+        .summary-card h2 {
+            font-size: 28px;
+        }
 
-.card h4 {
-    color: #7c879d;
-    font-size: 13px;
-    font-weight: normal;
-    margin-bottom: 13px;
-}
+        .card {
+            background: white;
+            border: 1px solid #e8eaf1;
+            border-radius: 13px;
+            padding: 24px;
+        }
 
-.card h2 {
-    font-size: 29px;
-}
+        .card h3 {
+            font-size: 18px;
+            margin-bottom: 20px;
+        }
 
-.section {
-    background: white;
-    padding: 25px;
-    border-radius: 13px;
-}
+        .table-wrap {
+            overflow-x: auto;
+        }
 
-.section-header {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 12px;
-    flex-wrap: wrap;
-    margin-bottom: 22px;
-}
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 750px;
+        }
 
-.section-header h2 {
-    font-size: 19px;
-}
+        th, td {
+            padding: 14px 11px;
+            text-align: left;
+            border-bottom: 1px solid #edf0f5;
+            font-size: 13px;
+            vertical-align: middle;
+        }
 
-.btn {
-    display: inline-block;
-    background: #5275ed;
-    color: white;
-    padding: 11px 16px;
-    border-radius: 8px;
-    text-decoration: none;
-    font-size: 13px;
-}
+        th {
+            color: #7b8396;
+            font-weight: 600;
+        }
 
-.table-wrap {
-    overflow-x: auto;
-}
+        td {
+            color: #4d566b;
+        }
 
-table {
-    width: 100%;
-    border-collapse: collapse;
-    min-width: 650px;
-}
+        .status {
+            display: inline-block;
+            padding: 6px 10px;
+            border-radius: 20px;
+            background: #f0f2f7;
+            font-size: 11px;
+        }
 
-th, td {
-    padding: 16px 12px;
-    border-bottom: 1px solid #edf0f5;
-    text-align: left;
-    font-size: 13px;
-}
+        .status.completed {
+            background: #e7f7ee;
+            color: #16834b;
+        }
 
-th {
-    color: #7c879d;
-    font-weight: normal;
-}
+        .status.pending {
+            background: #fff5df;
+            color: #a16b12;
+        }
 
-.status {
-    display: inline-block;
-    padding: 7px 11px;
-    border-radius: 20px;
-    font-size: 11px;
-    font-weight: bold;
-    text-transform: capitalize;
-}
+        .status.failed {
+            background: #fdeaea;
+            color: #c43e3e;
+        }
 
-.status.completed {
-    background: #dcf8e8;
-    color: #187544;
-}
+        .view-link {
+            color: #5369e8;
+            text-decoration: none;
+            font-weight: bold;
+        }
 
-.status.pending {
-    background: #fff2cf;
-    color: #956500;
-}
+        .empty {
+            text-align: center;
+            padding: 40px 15px;
+            color: #9299a8;
+            font-size: 13px;
+        }
 
-.status.error {
-    background: #ffe2e2;
-    color: #b42318;
-}
+        .empty a {
+            color: #5369e8;
+            display: inline-block;
+            margin-top: 12px;
+        }
 
-.report-link {
-    color: #5275ed;
-    text-decoration: none;
-    font-weight: bold;
-}
+        @media (max-width: 750px) {
+            body {
+                display: block;
+            }
 
-.empty {
-    text-align: center;
-    padding: 45px 10px;
-    color: #7c879d;
-    line-height: 1.8;
-}
+            .sidebar {
+                width: 100%;
+                padding: 18px;
+            }
 
-.footer {
-    text-align: center;
-    color: #8b95a8;
-    font-size: 12px;
-    margin-top: 25px;
-}
+            .logo {
+                margin-bottom: 15px;
+            }
 
-@media(max-width: 850px) {
-    .sidebar {
-        position: relative;
-        width: 100%;
-        height: auto;
-    }
+            .nav {
+                display: flex;
+                overflow-x: auto;
+                gap: 5px;
+            }
 
-    .main {
-        margin-left: 0;
-        padding: 20px;
-    }
-}
+            .nav a {
+                white-space: nowrap;
+            }
 
-@media(max-width: 600px) {
-    .summary {
-        grid-template-columns: 1fr;
-    }
-}
-</style>
+            .main {
+                padding: 20px;
+            }
+
+            .topbar {
+                align-items: flex-start;
+                flex-direction: column;
+            }
+        }
+
+        @media (max-width: 500px) {
+            .summary {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
 </head>
 
 <body>
 
-<aside class="sidebar">
+    <aside class="sidebar">
+        <div class="logo">Write<span>Guard.</span></div>
 
-    <h2 class="logo">Write<span>Guard.</span></h2>
+        <nav class="nav">
+            <a href="/dashboard">Dashboard</a>
+            <a href="/">Plagiarism Checker</a>
+            <a href="/ai-detector">AI Detector</a>
+            <a href="/grammar">Grammar Checker</a>
+            <a href="/writing-assistant">Writing Assistant</a>
+            <a href="/live-editor">Live Writing Editor</a>
+            <a href="/documents">My Documents</a>
+            <a href="/history" class="active">Scan History</a>
+        </nav>
+    </aside>
 
-    <p class="menu-title">WORKSPACE</p>
+    <main class="main">
 
-    <a href="{{ url_for('dashboard') }}">▦ Dashboard</a>
+        <header class="topbar">
+            <div>
+                <h1>Scan History</h1>
+                <p style="color:#81899b; font-size:13px; margin-top:7px;">
+                    View your previous document analysis records.
+                </p>
+            </div>
 
-    <a href="{{ url_for('plagiarism') }}">✎ Plagiarism Checker</a>
+            <a href="/" class="btn">+ New Scan</a>
+        </header>
 
-    <a href="{{ url_for('grammar') }}">✓ Grammar Checker</a>
+        {% set records = scans | default(history | default([], true), true) %}
 
-    <a href="{{ url_for('history') }}" class="active">◷ Scan History</a>
+        {% set total_count = records | length %}
+        {% set completed_count = records | selectattr('scan_status', 'equalto', 'completed') | list | length %}
+        {% set pending_count = records | selectattr('scan_status', 'equalto', 'pending') | list | length %}
 
-    <p class="menu-title">TOOLS</p>
+        <section class="summary">
 
-    <a href="{{ url_for('ai_detector') }}">✧ AI Detector</a>
+            <div class="summary-card">
+                <p>Total Scans</p>
+                <h2>{{ total_count }}</h2>
+            </div>
 
-    <a href="{{ url_for('writing_assistant') }}">✍ Writing Assistant</a>
+            <div class="summary-card">
+                <p>Completed Scans</p>
+                <h2>{{ completed_count }}</h2>
+            </div>
 
-</aside>
+            <div class="summary-card">
+                <p>Pending Scans</p>
+                <h2>{{ pending_count }}</h2>
+            </div>
 
+        </section>
 
-<main class="main">
+        <section class="card">
 
-    <header class="topbar">
+            <h3>Previous Scans</h3>
 
-        <div>
-            <h1>Scan History</h1>
-            <p>View all your previous document scans</p>
-        </div>
+            <div class="table-wrap">
+                <table>
 
-        <div class="profile">WriteGuard User</div>
+                    <thead>
+                        <tr>
+                            <th>Document Name</th>
+                            <th>Scan Date</th>
+                            <th>Status</th>
+                            <th>Plagiarism</th>
+                            <th>Grammar Issues</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
 
-    </header>
+                    <tbody>
 
+                        {% for scan in records %}
 
-    <section class="summary">
+                        {% set scan_status = scan.get('scan_status', scan.get('status', 'pending')) %}
+                        {% set scan_id = scan.get('scan_uuid', scan.get('scan_id', scan.get('id', ''))) %}
+                        {% set plagiarism = scan.get('plagiarism_score', scan.get('plagiarism_percentage', none)) %}
 
-        <div class="card">
-            <h4>Total Documents</h4>
-            <h2>{{ documents|length }}</h2>
-        </div>
+                        <tr>
 
-        <div class="card">
-            <h4>Completed Scans</h4>
-            <h2>
-                {{ documents|selectattr('status', 'equalto', 'completed')|list|length }}
-            </h2>
-        </div>
+                            <td>
+                                {{ scan.get('filename', scan.get('document_name', 'Untitled')) }}
+                            </td>
 
-        <div class="card">
-            <h4>Pending Scans</h4>
-            <h2>
-                {{ documents|selectattr('status', 'equalto', 'pending')|list|length }}
-            </h2>
-        </div>
+                            <td>
+                                {{ scan.get('scan_date', scan.get('uploaded_at', 'N/A')) }}
+                            </td>
 
-    </section>
+                            <td>
+                                <span class="status
+                                    {% if scan_status|string|lower == 'completed' %}completed
+                                    {% elif scan_status|string|lower in ['failed', 'error'] %}failed
+                                    {% else %}pending{% endif %}">
+                                    {{ scan_status | replace('_', ' ') | title }}
+                                </span>
+                            </td>
 
+                            <td>
+                                {% if plagiarism is not none %}
+                                    {{ plagiarism }}%
+                                {% else %}
+                                    N/A
+                                {% endif %}
+                            </td>
 
-    <section class="section">
+                            <td>
+                                {{ scan.get('grammar_errors', 0) }}
+                            </td>
 
-        <div class="section-header">
+                            <td>
+                                {% if scan_id %}
+                                    <a class="view-link"
+                                       href="/result/{{ scan_id }}">
+                                        View Report
+                                    </a>
+                                {% else %}
+                                    N/A
+                                {% endif %}
+                            </td>
 
-            <h2>All Documents</h2>
+                        </tr>
 
-            <a href="{{ url_for('plagiarism') }}" class="btn">
-                + New Scan
-            </a>
+                        {% else %}
 
-        </div>
+                        <tr>
+                            <td colspan="6" class="empty">
+                                No scan history found.
 
+                                <br>
 
-        {% if documents %}
+                                <a href="/">Upload your first document</a>
+                            </td>
+                        </tr>
 
-        <div class="table-wrap">
+                        {% endfor %}
 
-            <table>
+                    </tbody>
 
-                <thead>
-                    <tr>
-                        <th>Document Name</th>
-                        <th>Scan Status</th>
-                        <th>Plagiarism Score</th>
-                        <th>Total Words</th>
-                        <th>Created At</th>
-                        <th>Report</th>
-                    </tr>
-                </thead>
+                </table>
+            </div>
 
-                <tbody>
+        </section>
 
-                    {% for document in documents %}
-
-                    <tr>
-
-                        <td>
-                            {{ document.get('document_name', 'Unknown') }}
-                        </td>
-
-                        <td>
-                            {% set current_status = document.get('status', 'pending') %}
-
-                            <span class="status {{ current_status }}">
-                                {{ current_status }}
-                            </span>
-                        </td>
-
-                        <td>
-                            {% if document.get('plagiarism_percentage') is not none %}
-                                {{ "%.2f"|format(document.get('plagiarism_percentage')|float) }}%
-                            {% else %}
-                                N/A
-                            {% endif %}
-                        </td>
-
-                        <td>
-                            {{ document.get('total_words', 0) }}
-                        </td>
-
-                        <td>
-                            {{ document.get('created_at', 'Unknown') }}
-                        </td>
-
-                        <td>
-                            {% if document.get('scan_id') %}
-
-                                <a
-                                    class="report-link"
-                                    href="{{ url_for('report', scan_id=document.get('scan_id')) }}"
-                                >
-                                    View Report
-                                </a>
-
-                            {% else %}
-                                N/A
-                            {% endif %}
-                        </td>
-
-                    </tr>
-
-                    {% endfor %}
-
-                </tbody>
-
-            </table>
-
-        </div>
-
-        {% else %}
-
-        <div class="empty">
-
-            <h3>No Scan History Found</h3>
-
-            <p>
-                You have not scanned any documents yet.
-                Upload your first document to get started.
-            </p>
-
-            <a href="{{ url_for('plagiarism') }}" class="report-link">
-                Start Your First Scan →
-            </a>
-
-        </div>
-
-        {% endif %}
-
-    </section>
-
-
-    <div class="footer">
-        © 2026 WriteGuard. All rights reserved.
-    </div>
-
-</main>
+    </main>
 
 </body>
 </html>

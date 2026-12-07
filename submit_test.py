@@ -1,65 +1,87 @@
 
 import os
 import sys
+import json
+import uuid
 import base64
-import traceback
+import logging
+import argparse
 
 from pathlib import Path
+from datetime import datetime, timezone
+
+import requests
 from dotenv import load_dotenv
 
-from copyleaks.copyleaks import Copyleaks
-from copyleaks.models.submit.document import FileDocument
-from copyleaks.models.submit.properties.scan_properties import ScanProperties
 
-
-# ==========================================
+# =====================================================
 # CONFIGURATION
-# ==========================================
+# =====================================================
 
 BASE_DIR = Path(__file__).resolve().parent
-
 load_dotenv(BASE_DIR / ".env")
+
+logging.basicConfig(
+    level=logging.INFO,
+    format="%(asctime)s - %(levelname)s - %(message)s"
+)
+
+logger = logging.getLogger("WriteGuard-Copyleaks")
 
 EMAIL = os.getenv("COPYLEAKS_EMAIL", "").strip()
 API_KEY = os.getenv("COPYLEAKS_API_KEY", "").strip()
 
-WEBHOOK_BASE_URL = os.getenv(
-    "COPYLEAKS_WEBHOOK_BASE_URL", ""
+WEBHOOK_BASE_URL = (
+    os.getenv("COPYLEAKS_WEBHOOK_BASE_URL")
+    or os.getenv("WEBHOOK_BASE_URL")
+    or ""
 ).strip().rstrip("/")
 
-SANDBOX = os.getenv(
-    "COPYLEAKS_SANDBOX", "false"
-).strip().lower() in ("true", "1", "yes")
+SANDBOX = (
+    os.getenv("COPYLEAKS_SANDBOX", "false").lower()
+    in ("true", "1", "yes", "on")
+)
+
+MAX_FILE_SIZE = 10 * 1024 * 1024
+
+ALLOWED_EXTENSIONS = {
+    ".pdf",
+    ".txt",
+    ".docx"
+}
+
+AUTH_URL = (
+    "https://id.copyleaks.com/v3/account/login/api"
+)
+
+API_BASE_URL = (
+    "https://api.copyleaks.com/v3"
+)
+
+REQUEST_TIMEOUT = 60
 
 
-# ==========================================
-# MAIN SUBMISSION FUNCTION
-# ==========================================
+# =====================================================
+# VALIDATION
+# =====================================================
 
-def submit_document(file_path, scan_id):
+def validate_configuration():
 
-    file_path = Path(file_path)
+    missing = []
 
-    if not file_path.exists():
-        raise FileNotFoundError(
-            f"Document not found: {file_path}"
-        )
+    if not EMAIL:
+        missing.append("COPYLEAKS_EMAIL")
 
-    if file_path.suffix.lower() not in (
-        ".txt", ".pdf", ".docx"
-    ):
-        raise ValueError(
-            "Only TXT, PDF and DOCX files are supported."
-        )
-
-    if not EMAIL or not API_KEY:
-        raise ValueError(
-            "Copyleaks credentials are missing in .env"
-        )
+    if not API_KEY:
+        missing.append("COPYLEAKS_API_KEY")
 
     if not WEBHOOK_BASE_URL:
+        missing.append("COPYLEAKS_WEBHOOK_BASE_URL")
+
+    if missing:
         raise ValueError(
-            "COPYLEAKS_WEBHOOK_BASE_URL is missing in .env"
+            "Missing environment variables: "
+            + ", ".join(missing)
         )
 
     if not WEBHOOK_BASE_URL.startswith("https://"):
@@ -67,94 +89,233 @@ def submit_document(file_path, scan_id):
             "Webhook URL must use HTTPS."
         )
 
-    # ======================================
-    # READ AND ENCODE DOCUMENT
-    # ======================================
 
-    with open(file_path, "rb") as file:
-        file_content = file.read()
+def validate_file(file_path):
 
-    encoded_content = base64.b64encode(
-        file_content
-    ).decode("utf-8")
+    path = Path(file_path).resolve()
 
-    # ======================================
-    # LOGIN TO COPYLEAKS
-    # ======================================
+    if not path.is_file():
+        raise FileNotFoundError(
+            f"Document not found: {path}"
+        )
 
-    auth_token = Copyleaks.login(
-        EMAIL,
-        API_KEY
+    if path.suffix.lower() not in ALLOWED_EXTENSIONS:
+        raise ValueError(
+            "Only PDF, TXT and DOCX are supported."
+        )
+
+    if path.stat().st_size <= 0:
+        raise ValueError("Document is empty.")
+
+    if path.stat().st_size > MAX_FILE_SIZE:
+        raise ValueError(
+            "Maximum upload size is 10 MB."
+        )
+
+    if len(path.name) > 255:
+        raise ValueError(
+            "Filename must not exceed 255 characters."
+        )
+
+    return path
+
+
+def safe_error(response):
+
+    try:
+        return json.dumps(
+            response.json(),
+            ensure_ascii=False
+        )[:1000]
+
+    except Exception:
+        return response.text[:1000]
+
+
+# =====================================================
+# AUTHENTICATION
+# =====================================================
+
+def get_access_token():
+
+    validate_configuration()
+
+    response = requests.post(
+        AUTH_URL,
+        json={
+            "email": EMAIL,
+            "key": API_KEY
+        },
+        headers={
+            "Content-Type": "application/json",
+            "Accept": "application/json"
+        },
+        timeout=REQUEST_TIMEOUT
     )
 
-    # ======================================
-    # WEBHOOK CONFIGURATION
-    # ======================================
+    if not response.ok:
+        raise RuntimeError(
+            "Copyleaks authentication failed: "
+            + safe_error(response)
+        )
 
-    webhook_url = (
+    data = response.json()
+
+    token = (
+        data.get("access_token")
+        or data.get("accessToken")
+    )
+
+    if not token:
+        raise RuntimeError(
+            "Access token missing from response."
+        )
+
+    return token
+
+
+# =====================================================
+# WEBHOOK
+# =====================================================
+
+def build_webhook_url(scan_id):
+
+    validate_configuration()
+
+    # Copyleaks replaces {STATUS} with completed/error/etc.
+    return (
         f"{WEBHOOK_BASE_URL}"
         f"/webhook/{{STATUS}}/{scan_id}"
     )
 
-    scan_properties = ScanProperties(
-        webhook_url
+
+# =====================================================
+# DOCUMENT SUBMISSION
+# =====================================================
+
+def submit_document(file_path, scan_id=None):
+
+    path = validate_file(file_path)
+
+    if not scan_id:
+        scan_id = uuid.uuid4().hex
+
+    if not isinstance(scan_id, str) or not scan_id:
+        raise ValueError("Invalid scan ID.")
+
+    token = get_access_token()
+
+    with open(path, "rb") as file:
+        encoded_document = base64.b64encode(
+            file.read()
+        ).decode("ascii")
+
+    webhook_url = build_webhook_url(scan_id)
+
+    payload = {
+        "base64": encoded_document,
+        "filename": path.name,
+        "properties": {
+            "sandbox": SANDBOX,
+            "webhooks": {
+                "status": webhook_url
+            }
+        }
+    }
+
+    # Correct official Copyleaks file submission endpoint.
+    submit_url = (
+        f"{API_BASE_URL}/scans/submit/file/{scan_id}"
     )
 
-    scan_properties.set_sandbox(SANDBOX)
-
-    # ======================================
-    # DOCUMENT SUBMISSION
-    # ======================================
-
-    file_submission = FileDocument(
-        encoded_content,
-        file_path.name
+    response = requests.put(
+        submit_url,
+        json=payload,
+        headers={
+            "Authorization": f"Bearer {token}",
+            "Content-Type": "application/json",
+            "Accept": "application/json"
+        },
+        timeout=REQUEST_TIMEOUT
     )
 
-    file_submission.set_properties(
-        scan_properties
+    if not response.ok:
+        raise RuntimeError(
+            "Copyleaks submission failed: "
+            + safe_error(response)
+        )
+
+    try:
+        response_data = response.json()
+    except ValueError:
+        response_data = {
+            "message": response.text[:500]
+        }
+
+    return {
+        "success": True,
+        "scan_id": scan_id,
+        "filename": path.name,
+        "webhook_url": webhook_url,
+        "sandbox": SANDBOX,
+        "submitted_at": datetime.now(
+            timezone.utc
+        ).isoformat(),
+        "response": response_data
+    }
+
+
+# =====================================================
+# COMMAND LINE
+# =====================================================
+
+def main():
+
+    parser = argparse.ArgumentParser(
+        description="WriteGuard Copyleaks Submission"
     )
 
-    Copyleaks.submit_file(
-        auth_token,
-        scan_id,
-        file_submission
+    parser.add_argument(
+        "file_path",
+        help="PDF, TXT or DOCX file path"
     )
 
-    print(f"Scan ID: {scan_id}")
-    print(f"Filename: {file_path.name}")
-    print("Submission: Successful")
-    print(f"Sandbox: {SANDBOX}")
+    parser.add_argument(
+        "scan_id",
+        nargs="?",
+        default=None
+    )
 
-
-# ==========================================
-# SCRIPT ENTRY POINT
-# ==========================================
-
-if __name__ == "__main__":
+    args = parser.parse_args()
 
     try:
 
-        if len(sys.argv) < 3:
-            raise ValueError(
-                "Usage: python submit_test.py <file_path> <scan_id>"
-            )
-
-        document_path = sys.argv[1]
-        scan_id = sys.argv[2]
-
-        submit_document(
-            document_path,
-            scan_id
+        result = submit_document(
+            args.file_path,
+            args.scan_id
         )
+
+        print(json.dumps(
+            result,
+            indent=4,
+            ensure_ascii=False
+        ))
+
+        return 0
 
     except Exception as error:
 
-        print(
-            f"Copyleaks submission failed: {error}",
-            file=sys.stderr
+        logger.exception(
+            "Copyleaks submission failed"
         )
 
-        traceback.print_exc(file=sys.stderr)
+        print(json.dumps({
+            "success": False,
+            "error": str(error)
+        }, indent=4, ensure_ascii=False))
 
-        sys.exit(1)
+        return 1
+
+
+if __name__ == "__main__":
+    sys.exit(main())

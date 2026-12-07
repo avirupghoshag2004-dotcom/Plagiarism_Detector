@@ -1,0 +1,375 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WriteGuard | Writing Assistant</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            display: flex;
+            min-height: 100vh;
+            background: #f4f6fb;
+            color: #20263a;
+        }
+
+        .sidebar {
+            width: 245px;
+            flex-shrink: 0;
+            background: #171d32;
+            color: white;
+            padding: 28px 18px;
+        }
+
+        .logo {
+            font-size: 25px;
+            font-weight: bold;
+            margin: 0 0 38px 10px;
+        }
+
+        .logo span {
+            color: #8295ff;
+        }
+
+        .nav a {
+            display: block;
+            color: #cbd0df;
+            text-decoration: none;
+            padding: 13px 14px;
+            margin-bottom: 8px;
+            border-radius: 8px;
+            font-size: 14px;
+        }
+
+        .nav a:hover,
+        .nav a.active {
+            background: #303b61;
+            color: white;
+        }
+
+        .main {
+            flex: 1;
+            min-width: 0;
+            padding: 35px;
+        }
+
+        .header {
+            margin-bottom: 25px;
+        }
+
+        .header h1 {
+            font-size: 27px;
+        }
+
+        .header p {
+            color: #81899b;
+            font-size: 13px;
+            margin-top: 8px;
+        }
+
+        .card {
+            background: white;
+            border: 1px solid #e8eaf1;
+            border-radius: 13px;
+            padding: 25px;
+            margin-bottom: 22px;
+        }
+
+        .card h3 {
+            margin-bottom: 17px;
+            font-size: 17px;
+        }
+
+        .mode-label {
+            display: block;
+            font-size: 13px;
+            font-weight: bold;
+            margin-bottom: 9px;
+        }
+
+        select {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #dfe3ed;
+            border-radius: 8px;
+            background: white;
+            margin-bottom: 18px;
+            outline: none;
+        }
+
+        textarea {
+            width: 100%;
+            min-height: 210px;
+            resize: vertical;
+            padding: 16px;
+            border: 1px solid #dfe3ed;
+            border-radius: 9px;
+            outline: none;
+            font-size: 14px;
+            line-height: 1.7;
+        }
+
+        textarea:focus {
+            border-color: #5369e8;
+        }
+
+        button {
+            border: none;
+            border-radius: 7px;
+            padding: 12px 19px;
+            background: #5369e8;
+            color: white;
+            cursor: pointer;
+            font-size: 13px;
+        }
+
+        button:disabled {
+            opacity: .6;
+            cursor: wait;
+        }
+
+        .clear {
+            background: #e9ecf5;
+            color: #303950;
+        }
+
+        .actions {
+            display: flex;
+            gap: 12px;
+            margin-top: 16px;
+            flex-wrap: wrap;
+        }
+
+        .message {
+            color: #69738a;
+            font-size: 13px;
+            margin-top: 14px;
+        }
+
+        .result {
+            display: none;
+        }
+
+        .result-text {
+            white-space: pre-wrap;
+            overflow-wrap: anywhere;
+            line-height: 1.8;
+            font-size: 14px;
+            color: #414b61;
+            background: #f8f9fc;
+            border: 1px solid #edf0f5;
+            border-radius: 8px;
+            padding: 18px;
+            min-height: 120px;
+        }
+
+        @media(max-width: 750px) {
+            body {
+                display: block;
+            }
+
+            .sidebar {
+                width: 100%;
+                padding: 18px;
+            }
+
+            .logo {
+                margin-bottom: 15px;
+            }
+
+            .nav {
+                display: flex;
+                overflow-x: auto;
+                gap: 5px;
+            }
+
+            .nav a {
+                white-space: nowrap;
+            }
+
+            .main {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<aside class="sidebar">
+    <div class="logo">Write<span>Guard.</span></div>
+
+    <nav class="nav">
+        <a href="/dashboard">Dashboard</a>
+        <a href="/">Plagiarism Checker</a>
+        <a href="/ai-detector">AI Detector</a>
+        <a href="/grammar">Grammar Checker</a>
+        <a href="/writing-assistant" class="active">Writing Assistant</a>
+        <a href="/live-editor">Live Writing Editor</a>
+        <a href="/documents">My Documents</a>
+        <a href="/history">Scan History</a>
+    </nav>
+</aside>
+
+<main class="main">
+
+    <header class="header">
+        <h1>Writing Assistant</h1>
+        <p>Improve clarity, tone and readability of your writing.</p>
+    </header>
+
+    <section class="card">
+        <h3>Your Writing</h3>
+
+        <label class="mode-label" for="mode">Choose Writing Mode</label>
+
+        <select id="mode">
+            <option value="improve">Improve Writing</option>
+            <option value="professional">Professional Tone</option>
+            <option value="formal">Formal Writing</option>
+            <option value="simple">Simplify Language</option>
+            <option value="rewrite">Rewrite Text</option>
+            <option value="summarize">Summarize Text</option>
+        </select>
+
+        <textarea id="inputText"
+            placeholder="Paste or type your text here..."></textarea>
+
+        <div class="actions">
+            <button id="improveBtn" onclick="improveWriting()">
+                Improve Writing
+            </button>
+
+            <button class="clear" onclick="clearAll()">
+                Clear
+            </button>
+        </div>
+
+        <p class="message" id="message">
+            Enter your text and select a writing mode.
+        </p>
+    </section>
+
+    <section class="card result" id="resultCard">
+        <h3>Improved Writing</h3>
+
+        <div class="result-text" id="resultText"></div>
+
+        <div class="actions">
+            <button onclick="copyResult()">Copy Result</button>
+            <button class="clear" onclick="useResult()">Use This Text</button>
+        </div>
+    </section>
+
+</main>
+
+<script>
+    const input = document.getElementById("inputText");
+    const message = document.getElementById("message");
+    const improveBtn = document.getElementById("improveBtn");
+    const resultCard = document.getElementById("resultCard");
+    const resultText = document.getElementById("resultText");
+
+    function getImprovedText(data) {
+        return data.improved_text ??
+            data.suggestion ??
+            data.result ??
+            data.corrected_text ??
+            data.text ??
+            null;
+    }
+
+    async function improveWriting() {
+        const text = input.value.trim();
+        const mode = document.getElementById("mode").value;
+
+        if (!text) {
+            message.textContent = "Please enter some text first.";
+            return;
+        }
+
+        improveBtn.disabled = true;
+        improveBtn.textContent = "Improving...";
+        message.textContent = "Processing your writing. Please wait...";
+        resultCard.style.display = "none";
+
+        try {
+            const response = await fetch("/writing-assistant", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify({
+                    text: text,
+                    mode: mode
+                })
+            });
+
+            const data = await response.json();
+
+            if (!response.ok || data.success === false) {
+                throw new Error(
+                    data.error || data.message ||
+                    "Writing improvement failed."
+                );
+            }
+
+            const improved = getImprovedText(data);
+
+            if (typeof improved !== "string" || !improved.trim()) {
+                throw new Error(
+                    "The server did not return improved text."
+                );
+            }
+
+            resultText.textContent = improved;
+            resultCard.style.display = "block";
+            message.textContent = "Writing improvement completed.";
+
+        } catch (error) {
+            message.textContent = "Error: " + error.message;
+        } finally {
+            improveBtn.disabled = false;
+            improveBtn.textContent = "Improve Writing";
+        }
+    }
+
+    async function copyResult() {
+        const text = resultText.textContent;
+
+        if (!text) return;
+
+        try {
+            await navigator.clipboard.writeText(text);
+            message.textContent = "Result copied to clipboard.";
+        } catch (error) {
+            message.textContent = "Unable to copy. Please select the text manually.";
+        }
+    }
+
+    function useResult() {
+        if (!resultText.textContent) return;
+
+        input.value = resultText.textContent;
+        resultCard.style.display = "none";
+        message.textContent = "Improved text added to the editor.";
+    }
+
+    function clearAll() {
+        input.value = "";
+        resultText.textContent = "";
+        resultCard.style.display = "none";
+        message.textContent = "Text cleared.";
+    }
+</script>
+
+</body>
+</html>

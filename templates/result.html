@@ -20,710 +20,360 @@ body {
     color: #20263a;
 }
 
-.sidebar {
-    position: fixed;
-    width: 250px;
-    height: 100vh;
-    background: #172033;
-    color: white;
-    padding: 30px 20px;
-    overflow-y: auto;
+header {
+    background: #ffffff;
+    padding: 18px 6%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    box-shadow: 0 2px 10px rgba(0,0,0,.05);
 }
 
 .logo {
     font-size: 25px;
-    margin-bottom: 45px;
+    font-weight: 800;
+    color: #4c55d8;
 }
 
-.logo span {
-    color: #6c8cff;
-}
-
-.menu-title {
-    font-size: 11px;
-    color: #9ba8c0;
-    margin: 20px 0 12px;
-}
-
-.sidebar a {
-    display: block;
-    color: #d5dbea;
+header a {
     text-decoration: none;
-    padding: 14px;
-    margin: 7px 0;
-    border-radius: 8px;
+    color: #4c55d8;
+    font-weight: 600;
 }
 
-.sidebar a:hover,
-.sidebar a.active {
-    background: #293957;
-    color: white;
+.container {
+    max-width: 1150px;
+    margin: 35px auto;
+    padding: 0 20px;
 }
 
-.main {
-    margin-left: 250px;
-    padding: 35px;
+.page-title {
+    margin-bottom: 8px;
+    font-size: 28px;
 }
 
-.topbar {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 15px;
-    margin-bottom: 30px;
-    flex-wrap: wrap;
-}
-
-.topbar p {
-    color: #7c879d;
-    margin-top: 8px;
-}
-
-.profile {
-    background: white;
-    padding: 12px 18px;
-    border-radius: 10px;
+.filename {
+    color: #777;
+    margin-bottom: 25px;
+    word-break: break-word;
 }
 
 .status {
     display: inline-block;
     padding: 8px 14px;
     border-radius: 20px;
-    font-size: 12px;
+    font-size: 13px;
     font-weight: bold;
-    text-transform: uppercase;
-}
-
-.status.pending {
-    background: #fff2cf;
-    color: #956500;
+    background: #fff1d6;
+    color: #986100;
+    margin-bottom: 20px;
 }
 
 .status.completed {
-    background: #dcf8e8;
-    color: #187544;
+    background: #dff8e9;
+    color: #16834a;
 }
 
 .status.error {
-    background: #ffe2e2;
-    color: #b42318;
+    background: #ffe1e1;
+    color: #c62828;
 }
 
-.cards {
+.grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+    grid-template-columns: repeat(3, 1fr);
     gap: 18px;
     margin-bottom: 25px;
 }
 
 .card {
     background: white;
+    border-radius: 14px;
     padding: 23px;
-    border-radius: 13px;
-    box-shadow: 0 4px 18px rgba(0,0,0,.03);
+    box-shadow: 0 3px 15px rgba(0,0,0,.04);
 }
 
-.card h4 {
-    color: #7c879d;
-    font-size: 13px;
-    font-weight: normal;
-    margin-bottom: 14px;
+.card h3 {
+    font-size: 14px;
+    color: #777;
+    margin-bottom: 15px;
 }
 
-.card h2 {
-    font-size: 29px;
-    overflow-wrap: anywhere;
+.metric {
+    font-size: 32px;
+    font-weight: 800;
+    color: #4c55d8;
 }
 
-.card p {
-    color: #8b95a8;
+.metric.green {
+    color: #15965a;
+}
+
+.metric.orange {
+    color: #dc8c24;
+}
+
+.note {
     font-size: 12px;
-    margin-top: 9px;
+    color: #888;
+    margin-top: 10px;
+    line-height: 1.5;
 }
 
 .section {
-    background: white;
+    background: #fff;
     padding: 25px;
-    border-radius: 13px;
+    border-radius: 14px;
     margin-bottom: 22px;
+    box-shadow: 0 3px 15px rgba(0,0,0,.04);
 }
 
 .section h2 {
-    font-size: 19px;
-    margin-bottom: 20px;
+    font-size: 20px;
+    margin-bottom: 18px;
 }
 
-.info-grid {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 18px;
-}
-
-.info-item {
-    background: #f8faff;
-    padding: 15px;
+.issue {
+    padding: 14px;
+    border: 1px solid #eee;
     border-radius: 9px;
-    overflow-wrap: anywhere;
-}
-
-.info-item span {
-    display: block;
-    color: #7c879d;
-    font-size: 12px;
-    margin-bottom: 8px;
-}
-
-.info-item strong {
-    font-size: 14px;
-    overflow-wrap: anywhere;
-}
-
-.notice {
-    padding: 18px;
-    border-radius: 10px;
-    margin-top: 18px;
-    line-height: 1.6;
-    background: #fff5dc;
-    color: #805800;
-    overflow-wrap: anywhere;
-}
-
-.error-notice {
-    background: #ffe9e9;
-    color: #a51f1f;
-}
-
-.source {
-    border: 1px solid #e8edf5;
-    border-radius: 10px;
-    padding: 17px;
     margin-bottom: 12px;
-    overflow-wrap: anywhere;
+    line-height: 1.6;
 }
 
-.source h3 {
-    font-size: 15px;
-    margin-bottom: 8px;
-}
-
-.source a {
-    color: #5275ed;
-    text-decoration: none;
-    overflow-wrap: anywhere;
-}
-
-.source p {
-    font-size: 13px;
-    color: #7c879d;
-    margin-top: 8px;
-}
-
-.grammar-item {
-    padding: 17px;
-    border: 1px solid #e8edf5;
-    border-radius: 10px;
-    margin-bottom: 13px;
-    overflow-wrap: anywhere;
-}
-
-.grammar-item h3 {
-    font-size: 15px;
-    margin-bottom: 9px;
-}
-
-.wrong {
-    color: #c0392b;
+.issue-word {
+    color: #d93025;
+    text-decoration: underline wavy #d93025;
     font-weight: bold;
 }
 
-.suggestion {
-    color: #16804a;
-    margin-top: 9px;
+.issue-type {
+    display: inline-block;
+    background: #fff0ed;
+    color: #c0392b;
+    font-size: 11px;
+    padding: 4px 8px;
+    border-radius: 5px;
+    margin-right: 8px;
+}
+
+.issue-message {
+    color: #555;
+    margin-top: 5px;
     font-size: 14px;
 }
 
-.muted {
-    color: #7c879d;
-    font-size: 13px;
-    line-height: 1.6;
+.source {
+    border-bottom: 1px solid #eee;
+    padding: 12px 0;
+    overflow-wrap: anywhere;
+}
+
+.source:last-child {
+    border-bottom: none;
+}
+
+.empty {
+    color: #888;
+    padding: 15px 0;
 }
 
 .actions {
     display: flex;
-    gap: 12px;
     flex-wrap: wrap;
-    margin-bottom: 25px;
+    gap: 12px;
+    margin-top: 20px;
 }
 
 .btn {
     display: inline-block;
     padding: 12px 18px;
     border-radius: 8px;
-    background: #5275ed;
-    color: white;
     text-decoration: none;
+    font-size: 13px;
+    font-weight: bold;
+    background: #4c55d8;
+    color: white;
     border: none;
     cursor: pointer;
 }
 
 .btn.secondary {
-    background: white;
-    color: #33415c;
-    border: 1px solid #dfe5ef;
+    background: #e9ebff;
+    color: #4149c4;
 }
 
-.similarity-number {
-    font-size: 30px;
-    font-weight: bold;
-    margin-bottom: 8px;
+.btn.dark {
+    background: #263047;
 }
 
-.similarity-bar {
-    width: 100%;
-    height: 12px;
-    background: #e8edf5;
-    border-radius: 20px;
-    overflow: hidden;
-    margin: 15px 0;
+.btn:hover {
+    opacity: .88;
 }
 
-.similarity-fill {
-    height: 100%;
-    width: 0%;
-    background: #5275ed;
-    border-radius: 20px;
-    transition: width .4s ease;
-}
-
-.similarity-details {
-    display: flex;
-    justify-content: space-between;
-    flex-wrap: wrap;
-    gap: 10px;
-    color: #7c879d;
-    font-size: 13px;
-}
-
-.word-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
-    gap: 14px;
-    margin-top: 18px;
-}
-
-.word-box {
-    background: #f8faff;
-    padding: 17px;
-    border-radius: 10px;
-}
-
-.word-box span {
-    display: block;
-    color: #7c879d;
+.footer {
+    text-align: center;
+    color: #999;
     font-size: 12px;
-    margin-bottom: 8px;
+    padding: 25px;
 }
 
-.word-box strong {
-    font-size: 23px;
-}
-
-@media(max-width: 850px) {
-    .sidebar {
-        position: relative;
-        width: 100%;
-        height: auto;
-    }
-
-    .main {
-        margin-left: 0;
-        padding: 20px;
-    }
-
-    .info-grid {
+@media(max-width: 750px) {
+    .grid {
         grid-template-columns: 1fr;
     }
-}
 
-@media(max-width: 500px) {
-    .main {
-        padding: 14px;
+    header {
+        padding: 16px 20px;
     }
 
-    .section {
-        padding: 18px;
-    }
-}
-
-@media print {
-    .sidebar,
-    .actions {
-        display: none;
-    }
-
-    .main {
-        margin: 0;
-        padding: 10px;
-    }
-
-    body {
-        background: white;
+    .container {
+        margin-top: 22px;
     }
 }
 </style>
 </head>
 
-<body
-    data-scan-id="{{ scan_id }}"
-    data-scan-status="{{ result.get('status', 'pending') }}"
->
+<body>
 
-{% set scan_status = result.get('status', 'pending') %}
-{% set grammar_errors = result.get('grammar_errors', []) %}
-{% set sources = result.get('sources', []) %}
-{% set plagiarism_score = result.get('plagiarism_percentage') %}
-{% set grammar_count = result.get('grammar_count', 0)|int %}
-{% set writing_score = result.get('writing_score') %}
+<header>
+    <div class="logo">WriteGuard.</div>
+    <a href="{{ url_for('dashboard') }}">← Dashboard</a>
+</header>
 
-{% set total_words = result.get('total_words', 0)|int %}
-{% set identical_words = result.get('identical_words', 0)|int %}
-{% set minor_words = result.get('minor_changed_words', 0)|int %}
-{% set related_words = result.get('related_meaning_words', 0)|int %}
+<main class="container">
 
-{% set matched_words = identical_words + minor_words + related_words %}
+    <h1 class="page-title">Analysis Report</h1>
 
-{% if total_words > 0 and scan_status == 'completed' %}
-    {% set word_similarity = (matched_words / total_words * 100) %}
-{% else %}
-    {% set word_similarity = none %}
-{% endif %}
+    <p class="filename">
+        Document: {{ filename or result.get('filename', 'Uploaded Document') }}
+    </p>
 
-<aside class="sidebar">
+    {% set status_value = scan_status or result.get('status', 'pending') %}
 
-    <h2 class="logo">Write<span>Guard.</span></h2>
+    <span class="status {{ 'completed' if status_value == 'completed' else ('error' if status_value == 'error' else '') }}">
+        Scan Status: {{ status_value|upper }}
+    </span>
 
-    <p class="menu-title">WORKSPACE</p>
+    {% set official_score = result.get('plagiarism_score') %}
+    {% set free_score = result.get('free_plagiarism_score') %}
+    {% set grammar_count = grammar_issues|length if grammar_issues else 0 %}
 
-    <a href="{{ url_for('dashboard') }}">▦ Dashboard</a>
-
-    <a href="{{ url_for('plagiarism') }}" class="active">
-        ✎ Plagiarism Checker
-    </a>
-
-    <a href="{{ url_for('grammar') }}">✓ Grammar Checker</a>
-
-    <a href="{{ url_for('history') }}">◷ Scan History</a>
-
-    <p class="menu-title">TOOLS</p>
-
-    <a href="{{ url_for('ai_detector') }}">✧ AI Detector</a>
-
-    <a href="{{ url_for('writing_assistant') }}">
-        ✍ Writing Assistant
-    </a>
-
-</aside>
-
-<main class="main">
-
-    <div class="topbar">
-
-        <div>
-            <h1>Analysis Report</h1>
-            <p>Your document analysis results</p>
-        </div>
-
-        <div class="profile">WriteGuard User</div>
-
-    </div>
-
-    <div class="actions">
-
-        <a href="{{ url_for('plagiarism') }}" class="btn">
-            + New Scan
-        </a>
-
-        <a href="{{ url_for('dashboard') }}" class="btn secondary">
-            Dashboard
-        </a>
-
-        <button onclick="window.print()" class="btn secondary">
-            Print Report
-        </button>
-
-    </div>
-
-    <!-- STATUS -->
-
-    <section class="section">
-
-        <h2>Document Analysis Status</h2>
-
-        <span class="status {{ scan_status }}" id="statusBadge">
-            {{ scan_status }}
-        </span>
-
-        {% if scan_status == 'pending' %}
-
-        <div class="notice" id="pendingMessage">
-            Your Copyleaks scan is processing.
-            This page will automatically refresh when the result arrives.
-        </div>
-
-        {% elif scan_status == 'error' %}
-
-        <div class="notice error-notice">
-            <strong>Scan Error</strong><br>
-            {{ result.get('error', 'An error occurred during scanning.') }}
-        </div>
-
-        {% endif %}
-
-    </section>
-
-    <!-- STATISTICS -->
-
-    <section class="cards">
+    <div class="grid">
 
         <div class="card">
-            <h4>Plagiarism Score</h4>
+            <h3>Official Copyleaks Score</h3>
 
-            <h2>
-                {% if plagiarism_score is not none %}
-                    {{ "%.2f"|format(plagiarism_score|float) }}%
-                {% else %}
-                    N/A
-                {% endif %}
-            </h2>
-
-            <p>Copyleaks document similarity</p>
-        </div>
-
-        <div class="card">
-            <h4>Word Similarity</h4>
-
-            <h2>
-                {% if word_similarity is not none %}
-                    {{ "%.2f"|format(word_similarity) }}%
-                {% else %}
-                    N/A
-                {% endif %}
-            </h2>
-
-            <p>Based on reported matched-word counts</p>
-        </div>
-
-        <div class="card">
-            <h4>Grammar Errors</h4>
-
-            <h2>{{ grammar_count }}</h2>
-
-            <p>Issues detected</p>
-        </div>
-
-        <div class="card">
-            <h4>Writing Quality</h4>
-
-            <h2>
-                {% if writing_score is not none %}
-                    {{ writing_score }}
-                {% else %}
-                    N/A
-                {% endif %}
-            </h2>
-
-            <p>Copyleaks writing feedback</p>
-        </div>
-
-        <div class="card">
-            <h4>Total Words</h4>
-
-            <h2>{{ total_words }}</h2>
-
-            <p>Document word count</p>
-        </div>
-
-    </section>
-
-    <!-- WORD SIMILARITY -->
-
-    <section class="section">
-
-        <h2>Word Similarity Analysis</h2>
-
-        {% if word_similarity is not none %}
-
-            <div class="similarity-number">
-                {{ "%.2f"|format(word_similarity) }}%
-            </div>
-
-            <p class="muted">
-                This percentage is calculated from the reported matched-word
-                categories. It is separate from the Copyleaks score.
-            </p>
-
-            <div class="similarity-bar">
-
-                <div
-                    class="similarity-fill"
-                    data-similarity="{{ [word_similarity, 100]|min }}"
-                ></div>
-
-            </div>
-
-            <div class="similarity-details">
-                <span>Matched Words: {{ matched_words }}</span>
-                <span>Total Words: {{ total_words }}</span>
-            </div>
-
-            <div class="word-grid">
-
-                <div class="word-box">
-                    <span>Identical Words</span>
-                    <strong>{{ identical_words }}</strong>
+            {% if official_score is not none %}
+                <div class="metric">
+                    {{ "%.2f"|format(official_score|float) }}%
                 </div>
-
-                <div class="word-box">
-                    <span>Minor Changed Words</span>
-                    <strong>{{ minor_words }}</strong>
-                </div>
-
-                <div class="word-box">
-                    <span>Related Meaning Words</span>
-                    <strong>{{ related_words }}</strong>
-                </div>
-
-                <div class="word-box">
-                    <span>Total Matched Words</span>
-                    <strong>{{ matched_words }}</strong>
-                </div>
-
-            </div>
-
-            {% if matched_words > total_words %}
-
-                <div class="notice">
-                    Reported matched-word categories exceed the document
-                    word count. Please verify the Copyleaks webhook data.
-                    This percentage may be inflated.
-                </div>
-
+            {% else %}
+                <div class="metric orange">Pending</div>
             {% endif %}
 
-        {% elif scan_status == 'completed' %}
-
-            <p class="muted">
-                Word similarity is unavailable because the document has
-                no words or its word count is missing.
+            <p class="note">
+                Official result from Copyleaks.
+                Not the free local estimate.
             </p>
-
-        {% else %}
-
-            <p class="muted">
-                Word similarity will be available after the scan is completed.
-            </p>
-
-        {% endif %}
-
-    </section>
-
-    <!-- DOCUMENT INFORMATION -->
-
-    <section class="section">
-
-        <h2>Document Information</h2>
-
-        <div class="info-grid">
-
-            <div class="info-item">
-                <span>Document Name</span>
-                <strong>
-                    {{ result.get('document_name', 'Unknown') }}
-                </strong>
-            </div>
-
-            <div class="info-item">
-                <span>Analysis Status</span>
-                <strong>
-                    {{ scan_status|capitalize }}
-                </strong>
-            </div>
-
-            <div class="info-item">
-                <span>Scan ID</span>
-                <strong>{{ scan_id }}</strong>
-            </div>
-
-            <div class="info-item">
-                <span>Total Characters</span>
-                <strong>
-                    {{ result.get('total_characters', 0) }}
-                </strong>
-            </div>
-
-            <div class="info-item">
-                <span>Created At</span>
-                <strong>
-                    {{ result.get('created_at', 'Unknown') }}
-                </strong>
-            </div>
-
         </div>
 
-    </section>
+        <div class="card">
+            <h3>Free Similarity Score</h3>
 
-    <!-- GRAMMAR ANALYSIS -->
+            {% if free_score is not none %}
+                <div class="metric green">
+                    {{ "%.2f"|format(free_score|float) }}%
+                </div>
+            {% else %}
+                <div class="metric orange">N/A</div>
+            {% endif %}
+
+            <p class="note">
+                Local similarity estimate.
+                This is not an official Copyleaks score.
+            </p>
+        </div>
+
+        <div class="card">
+            <h3>Grammar & Spelling Issues</h3>
+
+            <div class="metric">
+                {{ grammar_count }}
+            </div>
+
+            <p class="note">
+                Issues returned by the grammar checker.
+            </p>
+        </div>
+
+    </div>
+
+    <div class="grid">
+
+        <div class="card">
+            <h3>Total Words</h3>
+            <div class="metric">
+                {{ result.get('total_words', 0) }}
+            </div>
+        </div>
+
+        <div class="card">
+            <h3>Scan ID</h3>
+            <p style="font-size:13px;word-break:break-all;">
+                {{ scan_id }}
+            </p>
+        </div>
+
+        <div class="card">
+            <h3>Copyleaks Status</h3>
+            <div style="font-weight:bold;margin-top:8px;">
+                {{ result.get('copyleaks_status', 'Not configured')|upper }}
+            </div>
+        </div>
+
+    </div>
 
     <section class="section">
+        <h2>Grammar & Spelling Report</h2>
 
-        <h2>Grammar & Spelling Analysis</h2>
+        {% if grammar_issues %}
 
-        {% if not result.get('grammar_success', false) %}
+            {% for issue in grammar_issues %}
 
-            <p class="muted">
-                Grammar checking was unsuccessful.
-                {{ result.get(
-                    'grammar_error',
-                    'Please check your internet connection or try again.'
-                ) }}
-            </p>
+                <div class="issue">
 
-        {% elif grammar_errors %}
+                    <span class="issue-type">
+                        {{ issue.get('type', issue.get('category', 'Grammar')) }}
+                    </span>
 
-            {% for error in grammar_errors %}
-
-                <div class="grammar-item">
-
-                    <h3>
-                        {{ error.get('category', 'Grammar Issue') }}
-                    </h3>
-
-                    <p class="muted">
-                        {{ error.get('message', '') }}
-                    </p>
-
-                    <p style="margin-top:10px;">
-                        Incorrect:
-                        <span class="wrong">
-                            {{ error.get('original', error.get('error_text', '')) }}
+                    {% if issue.get('word') %}
+                        <span class="issue-word">
+                            {{ issue.get('word') }}
                         </span>
-                    </p>
-
-                    {% if error.get('suggestions') %}
-
-                        <p class="suggestion">
-                            Suggestions:
-                            {{ error.get('suggestions')|join(', ') }}
-                        </p>
-
+                    {% elif issue.get('context') %}
+                        <span class="issue-word">
+                            {{ issue.get('context') }}
+                        </span>
+                    {% else %}
+                        <span class="issue-word">
+                            {{ issue.get('message', 'Issue detected') }}
+                        </span>
                     {% endif %}
 
-                    {% if error.get('context') %}
+                    <div class="issue-message">
+                        {{ issue.get('message', 'Please review this issue.') }}
+                    </div>
 
-                        <p class="muted" style="margin-top:10px;">
-                            Context: {{ error.get('context') }}
+                    {% set replacements = issue.get('replacements', []) %}
+
+                    {% if replacements %}
+                        <p class="note">
+                            Suggested correction:
+                            {% for replacement in replacements[:5] %}
+                                <strong>{{ replacement }}</strong>{% if not loop.last %}, {% endif %}
+                            {% endfor %}
                         </p>
-
                     {% endif %}
 
                 </div>
@@ -732,164 +382,101 @@ body {
 
         {% else %}
 
-            <p class="muted">
-                No grammar or spelling issues were detected.
+            <p class="empty">
+                No grammar issues were returned, or grammar checking is not available.
             </p>
 
         {% endif %}
 
     </section>
 
-    <!-- MATCHED SOURCES -->
-
     <section class="section">
+        <h2>Plagiarism Sources</h2>
 
-        <h2>Matched Sources</h2>
+        {% set sources = result.get('copyleaks_sources', {}) %}
 
         {% if sources %}
 
-            {% for source in sources %}
+            {% for category, items in sources.items() %}
 
-                <div class="source">
+                {% if items is sequence and items is not string and items is not mapping %}
 
-                    <h3>
-                        {{ source.get('title', 'Matched Source') }}
-                    </h3>
+                    {% for item in items %}
 
-                    {% if source.get('url') %}
+                        <div class="source">
 
-                        <a
-                            href="{{ source.get('url') }}"
-                            target="_blank"
-                            rel="noopener noreferrer"
-                        >
-                            {{ source.get('url') }}
-                        </a>
+                            <strong>
+                                {{ item.get('title', item.get('name', category)) if item is mapping else category }}
+                            </strong>
 
-                    {% endif %}
+                            {% if item is mapping %}
+                                <p class="note">
+                                    {{ item.get('url', item.get('link', '')) }}
+                                </p>
+                            {% endif %}
 
-                    <p>
-                        Matched Words:
-                        {{ source.get('matched_words', 0) }}
-                    </p>
+                        </div>
 
-                    <p>
-                        Identical Words:
-                        {{ source.get('identical_words', 0) }}
-                    </p>
+                    {% endfor %}
 
-                    <p>
-                        Similar Words:
-                        {{ source.get('similar_words', 0) }}
-                    </p>
-
-                </div>
+                {% endif %}
 
             {% endfor %}
 
-        {% elif scan_status == 'completed' %}
-
-            <p class="muted">
-                No matched sources were returned by this scan.
-            </p>
-
         {% else %}
 
-            <p class="muted">
-                Matched sources will appear after the scan is completed.
+            <p class="empty">
+                No source details are available yet.
             </p>
 
         {% endif %}
 
     </section>
 
-    <p class="muted">
-        Report generated by WriteGuard.
-    </p>
+    <section class="section">
+
+        <h2>Download Reports</h2>
+
+        <p class="note">
+            Download options depend on the document type and available scan results.
+        </p>
+
+        <div class="actions">
+
+            <a class="btn"
+               href="{{ url_for('download_report', scan_id=scan_id) }}">
+                Download Detailed PDF Report
+            </a>
+
+            <a class="btn secondary"
+               href="{{ url_for('download_annotated', scan_id=scan_id) }}">
+                Download Combined PDF
+            </a>
+
+            <a class="btn dark"
+               href="{{ url_for('download_corrected', scan_id=scan_id) }}">
+                Download Corrected Document
+            </a>
+
+        </div>
+
+    </section>
+
+    <div class="actions">
+        <a class="btn secondary" href="{{ url_for('history') }}">
+            View Scan History
+        </a>
+
+        <a class="btn" href="{{ url_for('plagiarism') }}">
+            Scan Another Document
+        </a>
+    </div>
 
 </main>
 
-<script>
-document.addEventListener("DOMContentLoaded", function () {
-
-    // Set word similarity progress bar width.
-    const similarityBar = document.querySelector(".similarity-fill");
-
-    if (similarityBar) {
-
-        const value = Number(similarityBar.dataset.similarity);
-
-        if (Number.isFinite(value)) {
-
-            const safeValue = Math.max(0, Math.min(100, value));
-
-            similarityBar.style.width = safeValue + "%";
-
-        }
-    }
-
-    // Automatic Copyleaks scan status checking.
-    const scanId = document.body.dataset.scanId;
-    const initialStatus = document.body.dataset.scanStatus;
-
-    let attempts = 0;
-    const maxAttempts = 120;
-
-    async function checkScanStatus() {
-
-        if (initialStatus !== "pending") {
-            return;
-        }
-
-        if (attempts >= maxAttempts) {
-
-            const message = document.getElementById("pendingMessage");
-
-            if (message) {
-                message.textContent =
-                    "The scan is taking longer than expected. Please refresh later.";
-            }
-
-            return;
-        }
-
-        attempts++;
-
-        try {
-
-            const response = await fetch(
-                `/scan-status/${encodeURIComponent(scanId)}`,
-                { cache: "no-store" }
-            );
-
-            if (!response.ok) {
-                throw new Error("Unable to retrieve scan status.");
-            }
-
-            const data = await response.json();
-
-            if (
-                data.status === "completed" ||
-                data.status === "error"
-            ) {
-
-                window.location.reload();
-                return;
-            }
-
-        } catch (error) {
-
-            console.error("Scan status error:", error);
-
-        }
-
-        setTimeout(checkScanStatus, 5000);
-    }
-
-    checkScanStatus();
-
-});
-</script>
+<footer class="footer">
+    WriteGuard. | Document Analysis Platform
+</footer>
 
 </body>
 </html>
